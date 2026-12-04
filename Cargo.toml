@@ -59,6 +59,7 @@ router = { path = "./crates/router" }
 rustls = { version = "0.23.46", default-features = false, features = ["ring"] }
 schema-org = { path = "./crates/schema-org", default-features = false }
 scraper = "0.29.0"
+secrets = { path = "./crates/secrets" }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 strum = { version = "0.28.0", features = ["derive"] }

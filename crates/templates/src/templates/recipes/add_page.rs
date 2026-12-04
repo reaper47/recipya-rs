@@ -22,13 +22,13 @@ pub fn add_page(
             title hx-swap-oob="true" {
                 (messages.add_recipe_page_tab_title())
             }
-            (render_add_page(messages))
+            (render_add_page(messages, data))
         } @else {
             (layouts::main(
                 &messages.add_recipe_page_title(),
                 path,
                 data,
-                &render_add_page(messages),
+                &render_add_page(messages, data),
                 messages,
                 user_setting,
             ))
@@ -36,7 +36,7 @@ pub fn add_page(
         (pagination(&PaginationData::hidden(), messages))
     }
 }
-fn render_add_page(messages: &Messages) -> Markup {
+fn render_add_page(messages: &Messages, data: &Data) -> Markup {
     html! {
         div class="grid w-full h-full grid-cols-1 gap-4 p-4 md:grid-cols-2 md:grid-rows-[auto_1fr] xl:m-auto xl:max-w-6xl md:grid-flow-col" {
             div class="card card-border bg-base-200 h-96 shadow-sm rounded-xl" {
@@ -52,7 +52,7 @@ fn render_add_page(messages: &Messages) -> Markup {
                 (render_import_apps_card(messages))
             }
         }
-        (add_ocr_dialog(messages))
+        (add_digitise_dialog(messages, data))
         (import_recipes_dialog(messages))
         (supported_websites_dialog(messages))
         (supported_apps_import_dialog(messages))
@@ -208,36 +208,83 @@ fn render_ocr_card(messages: &Messages) -> Markup {
                 (messages.scan_card_description())
             }
             div .card-actions {
-                button type="button" class="btn btn-outline btn-sm btn-block"
-                // onclick="document.querySelector('#add-ocr-dialog').showModal()"
-                _="on click call alert('Not implemented yet')" {
-                    (messages.action_upload())
+                button type="button" class="btn btn-outline btn-sm btn-block" onclick="document.querySelector('#digitise-recipes-dialog').showModal()" {
+                    (messages.action_digitise())
                 }
             }
         }
     }
 }
 
-fn add_ocr_dialog(messages: &Messages) -> Markup {
+fn add_digitise_dialog(messages: &Messages, data: &Data) -> Markup {
     html! {
-        dialog #add-ocr-dialog .modal {
-            div .modal-box {
+        dialog #digitise-recipes-dialog .modal {
+            div #digitise-recipes-dialog-container class="modal-box max-w-none w-96 max-h-[92vh] p-4 flex flex-col" {
                 form method="dialog" {
                     button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2" { "✕" }
                 }
                 h3 class="font-bold text-lg" {
-                    (messages.scan_card_dialog_title())
+                    (messages.add_digitise_dialog_title())
                 }
-                form .py-4 hx-post="/recipes/add/ocr" hx-encoding="multipart/form-data" hx-indicator="#fullscreen-loader" hx-swap="none" _="on submit call document.querySelector('#add-ocr-dialog').close()" {
-                    div class="grid mb-4" {
-                        label for="add-ocr-files-input" class="floating-label text-sm font-medium mb-1" {
-                            (messages.scan_card_dialog_description())
-                        }
-                        input #add-ocr-files-input type="file" name="files" accept=".jpg, .jpeg, .png, .bmp, .tiff, .heif, .pdf" multiple
-                            class="p-2 border border-gray-300 rounded-lg shadow focus:ring-2 focus:ring-purple-600 dark:bg-gray-900 dark:border-none";
+                div class="tabs tabs-lift pt-4" {
+                    // Tab #1: Digitise recipes using an LLM (AI)
+                    label .tab title=(messages.add_digitise_dialog_ai_tab_description()) {
+                        input type="radio" name="digitise-recipe-tab" checked _="on click set #digitise-recipes-dialog-container.style.width to ''";
+                        (messages.ai())
                     }
-                    button class="btn btn-block btn-primary btn-sm" {
-                        (messages.action_submit())
+                    div class="tab-content bg-base-100 border-base-300 p-3" {
+                        form .space-y-4 enctype="multipart/form-data"
+                                hx-post="/recipes/add/digitise/ai"
+                                hx-indicator="#fullscreen-loader"
+                                hx-swap="none"
+                                hx-on:htmx:before-request="if(!this.checkValidity()) return false; document.querySelector('#add-digitise-dialog').close()" {
+                            div {
+                                // fieldset .fieldset {
+                                //     legend .fieldset-legend {
+                                //         (messages.import_recipes_dialog_app())
+                                //     }
+                                //     select #app-select name="app" .select.block {
+                                //         option disabled selected {
+                                //             (messages.import_recipes_dialog_app_placeholder())
+                                //         }
+                                //         @for app in all_apps() {
+                                //             option value=(app) { (app) }
+                                //         }
+                                //     }
+                                // }
+                                // fieldset .fieldset {
+                                //     legend .fieldset-legend {
+                                //         (messages.import_recipes_dialog_select_file())
+                                //     }
+                                //     input #import-dialog-file type="file" name="file" required class="file-input w-full" accept=(FileFormat::extensions().join(",")) multiple;
+                                // }
+                            }
+                            button type="submit" class="btn btn-block btn-sm btn-primary w-full" {
+                                (messages.action_submit())
+                            }
+                        }
+                    }
+
+                    // Tab #2: Digitise recipes using traditional OCR technology
+                    label .tab title=(messages.add_digitise_dialog_ocr_tab_description()) {
+                        input type="radio" name="digitise-recipe-tab" _="on click set #digitise-recipes-dialog-container.style.width to ''";
+                        (messages.import_recipes_dialog_api())
+                    }
+                    div class="tab-content bg-base-100 border-base-300 p-3" {
+                        form .space-y-4
+                                hx-post="/recipes/add/digitise/ocr"
+                                hx-indicator="#fullscreen-loader"
+                                hx-swap="none"
+                                hx-on:htmx:before-request="if(!this.checkValidity()) return false; document.querySelector('#digitise-recipes-dialog').close()" {
+                            div {
+                                p .text-sm {
+                                    "Feature not implemented yet."
+                                }
+                            }
+                            button type="submit" class="btn btn-block btn-sm btn-primary w-full" {
+                                (messages.action_submit())
+                            }
+                        }
                     }
                 }
             }

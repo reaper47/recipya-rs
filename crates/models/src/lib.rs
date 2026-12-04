@@ -1,5 +1,6 @@
 mod error;
 
+pub mod ai;
 pub mod data;
 pub mod download;
 pub mod export;

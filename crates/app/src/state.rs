@@ -30,10 +30,10 @@ pub struct AppState {
     pub email_service: Option<EmailClient>,
     pub fs_support: Arc<dyn FsSupport + Send + Sync>,
     pub mm: ModelManager,
+    pub secrets: AppSecrets,
     pub scraper: Scraper,
 
     recipe_cache: Arc<Mutex<RecipeCache>>,
-    secrets: AppSecrets,
 }
 
 #[derive(Clone)]
@@ -155,7 +155,7 @@ impl AppState {
         fs_support: Arc<dyn FsSupport + Send + Sync>,
     ) -> Result<Self> {
         let master_key_reader = Cursor::new(
-            r#"{"active_version": 1, "keys": {"1": "PmJnTYKSH33+zz5XlEFAKz5Q6148etzJIZ/7Z+Pg+Dw="}}"#,
+            r#"{"currentVersion": 1, "keys": {"1": "PmJnTYKSH33+zz5XlEFAKz5Q6148etzJIZ/7Z+Pg+Dw="}}"#,
         );
 
         Ok(Self {

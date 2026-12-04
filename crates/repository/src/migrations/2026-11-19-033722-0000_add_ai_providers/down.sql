@@ -1,3 +1,5 @@
+DROP TRIGGER IF EXISTS update_users_updated_at ON user_api_keys;
+
 -- safety-assured:start
 DROP TABLE IF EXISTS user_api_providers_endpoints RESTRICT;
 -- safety-assured:end

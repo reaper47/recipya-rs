@@ -7,8 +7,17 @@ use config::{DemoState, States};
 use l10n::Messages;
 use math::cooking::units::system::MeasurementSystem;
 use models::{
-    Recipe, data::Data, language::Language, recipe::structs::recipe::Category,
-    settings::UserSettingDetails, theme::Theme, user::User,
+    Recipe,
+    ai::{
+        AnyProviderCredentials, ConfigureProviders, CredentialComponents, Provider,
+        UnconfiguredProviders,
+    },
+    data::Data,
+    language::Language,
+    recipe::structs::recipe::Category,
+    settings::UserSettingDetails,
+    theme::Theme,
+    user::User,
 };
 use nutrition::NutritionDataSource;
 
@@ -499,7 +508,7 @@ fn all_tz() -> Vec<String> {
 
 fn settings_connections(config: &SettingsForView, messages: &Messages) -> Markup {
     html! {
-        div #settings-connections class="p-3 overflow-y-auto max-h-96 hidden" {
+        div #settings-connections class="p-3 overflow-y-auto hidden" {
             div class="flex justify-between items-center text-sm" {
                 details .w-full {
                     summary class="font-semibold cursor-default select-none" {
@@ -553,35 +562,22 @@ fn settings_connections(config: &SettingsForView, messages: &Messages) -> Markup
                 }
             }
             div class="divider m-0" {}
-            div class="flex justify-between items-center text-sm" {
+            div  class="flex justify-between items-center text-sm" {
                 details .w-full {
-                    summary class="font-semibold cursor-default select-none" {
-                        (messages.settings_connections_azure_ai_document_intelligence())
+                    summary class="font-semibold cursor-default select-none" hx-get="/providers/ai" hx-target="#settings-connections-ai-providers" hx-trigger="mousedown" hx-trigger="click once"
+                    hx-indicator="#spinner-connections" {
+                        (messages.settings_connections_ai_providers())
                         br;
                         span class="text-xs font-normal" {
-                            (messages.settings_connections_azure_ai_document_intelligence_description())
+                            (messages.settings_connections_ai_providers_description())
                         }
                     }
-                    form class="grid w-full" hx-put="/settings/config" hx-swap="none" {
-                        fieldset .fieldset {
-                            legend .fieldset-legend {
-                                (messages.settings_connections_resource_key())
-                            }
-                            input name="integrations.ocr.key" type="text" placeholder=(messages.settings_connections_resource_key_placeholder()) value="{ data.Settings.Config.Integrations.AzureDI.Key }" autocomplete="off" class="input input-bordered input-sm";
-                        }
-                        fieldset .fieldset {
-                            legend .fieldset-legend {
-                                (messages.settings_connections_endpoint())
-                            }
-                            input name="integrations.ocr.url" type="url" placeholder=(messages.settings_connections_vision_placeholder()) value="{ data.Settings.Config.Integrations.AzureDI.Endpoint }" autocomplete="off" class="input input-bordered input-sm";
-                        }
-                        button class="btn btn-soft btn-sm mt-2" {
-                            (messages.action_update())
+                    div #settings-connections-ai-providers class="grid w-full" {
+                        img #spinner-connections class="htmx-indicator mr-1" src="/public/img/bars.svg" alt=(messages.action_loading());
+                        p class="text-sm place-self-center" {
+                            (messages.action_loading())
                         }
                     }
-                }
-                button type="button" title=(messages.settings_connections_test()) class="btn btn-xs float-right self-baseline hover:text-secondary" hx-get="/integrations/test-connection?api=azure-di" hx-swap="none" {
-                    (icons::arrow_path())
                 }
             }
         }
@@ -1298,6 +1294,207 @@ fn render_shortcuts_table(title: &Message, shortcuts: &[(&[&str], &Message)]) ->
                                 }
                             }
                         }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// Renders the configured and unconfigured lists of AI providers.
+pub fn render_ai_providers_config(
+    messages: &Messages,
+    configured: &ConfigureProviders,
+    unconfigured: UnconfiguredProviders,
+) -> Markup {
+    html! {
+        @if !configured.is_empty() {
+            (configured_providers(messages, configured))
+        }
+
+        @if !unconfigured.is_empty() {
+            (unconfigured_providers(messages, unconfigured))
+        }
+    }
+}
+
+fn configured_providers(messages: &Messages, configured: &ConfigureProviders) -> Markup {
+    html! {
+        div .py-2 {
+            p class="font-semibold pb-2" {
+                (messages.settings_connections_ai_providers_select_configured())
+            }
+            ul class="list bg-base-100 rounded-box shadow-md" {
+                @for (idx, (provider, credentials)) in configured.iter().enumerate() {
+                    @let id = provider.id();
+                    li class="list-row" {
+                        div class="text-4xl font-thin opacity-30 tabular-nums" { (idx + 1) }
+                        div class="list-col-grow" {
+                            div { (provider.name()) }
+                            div .description {
+                                @match credentials {
+                                    AnyProviderCredentials::ApiKeyOnly(credentials) => {
+                                        (render_provider_credentials_key_only(messages, id, credentials.api_key.as_deref().unwrap_or_default()))
+                                    },
+                                    AnyProviderCredentials::EndpointOnly(credentials) => {
+                                        (render_provider_credentials_endpoint_only(messages, id, credentials.endpoint.as_deref().unwrap_or_default()))
+                                    },
+                                    AnyProviderCredentials::ApiKeyAndEndpoint(credentials) => {
+                                        (render_provider_credentials_key_and_endpoint(messages, id, credentials.api_key.as_deref().unwrap_or_default(), credentials.endpoint.as_deref().unwrap_or_default()))
+                                    },
+                                }
+                            }
+                        }
+                        div class="form-container w-full hidden p-0" {
+                            form hx-put={ "/providers/api-keys/" (id) }
+                                hx-target="previous div.description"
+                                hx-target={ "#provider-credentials-" (id) }
+                                hx-on::after-request="if (event.detail.successful) cancelConfigureProvider(event)" {
+                                input type="hidden" name="provider-id" value=(id);
+                                @match credentials {
+                                    AnyProviderCredentials::ApiKeyOnly(credentials) => {
+                                        fieldset class="fieldset" {
+                                            legend class="fieldset-legend" {
+                                                (messages.api_key())
+                                            }
+                                            input required type="password" class="input input-sm rounded border p-2" name="key" placeholder=(messages.api_key()) value=(credentials.api_key.as_deref().unwrap()) autocomplete="off" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other";
+                                        }
+                                    },
+                                    AnyProviderCredentials::EndpointOnly(credentials) => {
+                                        fieldset class="fieldset" {
+                                            legend class="fieldset-legend" {
+                                                (messages.endpoint_url())
+                                            }
+                                            input required type="text" class="input input-sm rounded border p-2" name="endpoint" placeholder=(messages.endpoint_url()) value=(credentials.endpoint.as_deref().unwrap()) autocomplete="off" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other";
+                                        }
+                                    },
+                                    AnyProviderCredentials::ApiKeyAndEndpoint(credentials) => {
+                                        fieldset class="fieldset" {
+                                            legend class="fieldset-legend" {
+                                                (messages.api_key())
+                                            }
+                                            input required type="password" class="input input-sm rounded border p-2" name="key" placeholder=(messages.api_key()) value=(credentials.api_key.as_deref().unwrap()) autocomplete="off" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other";
+                                        }
+                                        fieldset class="fieldset" {
+                                            legend class="fieldset-legend" {
+                                                (messages.endpoint_url())
+                                            }
+                                            input required type="text" class="input input-sm rounded border p-2" name="endpoint" placeholder=(messages.endpoint_url()) value=(credentials.endpoint.as_deref().unwrap()) autocomplete="off" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other";
+                                        }
+                                    },
+                                }
+                                div class="join join-vertical pt-1 float-right lg:join-horizontal" {
+                                    button type="button" class="btn btn-sm btn-error join-item" onclick="cancelConfigureProvider(event)" {
+                                        (icons::x_mark())
+                                    }
+                                    button type="submit" class="btn btn-sm btn-success join-item" {
+                                        (icons::check())
+                                    }
+                                }
+                            }
+                        }
+                        (configured_provider_actions(messages, provider))
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// Lists the provider's credentials (key only).
+pub fn render_provider_credentials_key_only(messages: &Messages, id: i64, key: &str) -> Markup {
+    html! {
+        div id={ "provider-credentials-" (id) } class="text-xs uppercase font-semibold opacity-60" {
+             p { (messages.api_key()) ": *****" (key) }
+        }
+    }
+}
+
+/// Lists the provider's credentials (endpoint only).
+pub fn render_provider_credentials_endpoint_only(
+    messages: &Messages,
+    id: i64,
+    endpoint: &str,
+) -> Markup {
+    html! {
+        div id={ "provider-credentials-" (id) } class="text-xs uppercase font-semibold opacity-60" {
+             p { (messages.endpoint_url()) ": " (endpoint) }
+        }
+    }
+}
+
+/// Lists the provider's credentials.
+pub fn render_provider_credentials_key_and_endpoint(
+    messages: &Messages,
+    id: i64,
+    key: &str,
+    endpoint: &str,
+) -> Markup {
+    html! {
+        div id={ "provider-credentials-" (id) } class="text-xs uppercase font-semibold opacity-60" {
+            p { (messages.api_key()) ": *****" (key) }
+            p { (messages.endpoint_url()) ": " (endpoint) }
+        }
+    }
+}
+
+fn configured_provider_actions(messages: &Messages, provider: &Provider) -> Markup {
+    html! {
+        div {
+            button type="button" class="btn btn-square btn-ghost" title=(messages.settings_connections_test()) hx-get="/integrations/test-connection?api=azure-di" hx-swap="none" {
+                (icons::arrow_path())
+            }
+            button class="btn btn-square btn-ghost" title=(messages.action_edit()) onclick="editConfiguredProvider(event)" {
+                (icons::pencil(false))
+            }
+            button class="btn btn-square btn-ghost"
+                title=(messages.action_delete())
+                hx-confirm=(messages.settings_connections_delete_provider_confirm(provider.name()))
+                hx-delete={ "/providers/api-keys/" (provider.id()) }
+                hx-target="#settings-connections-ai-providers" {
+                (icons::trash())
+            }
+        }
+    }
+}
+
+fn unconfigured_providers(messages: &Messages, unconfigured: UnconfiguredProviders) -> Markup {
+    html! {
+        div class="py-2" {
+            p class="font-semibold pb-2" {
+                (messages.settings_connections_ai_providers_select_unconfigured())
+            }
+            div class="grid grid-cols-3 gap-2" {
+                select #ai-provider-type name="type" class="select select-sm w-fit col-span-1" onchange="switchAiProviderConfig(event)" {
+                    option value="" disabled selected { "Please choose a provider" }
+                    @for c in &unconfigured {
+                        option value={ "provider-" (c.id()) } { (c.name()) }
+                    }
+                }
+                div class="col-span-2 flex gap-1" {
+                    @for c in unconfigured {
+                        @let id = format!("provider-{}", c.id());
+                        form id={ (id) "-form" } class="w-full hidden" data-provider=(id) hx-post="/providers/api-keys" hx-target="#settings-connections-ai-providers" {
+                            input type="hidden" name="provider-id" value=(c.id());
+                            @match c.credential_components() {
+                                CredentialComponents::ApiKeyOnly => {
+                                    input required type="password" class="input input-sm rounded border p-2" name="key" placeholder=(messages.api_key()) autocomplete="off" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other";
+                                },
+                                CredentialComponents::EndpointOnly => {
+                                    input required type="text" class="input input-sm rounded border p-2" name="endpoint" placeholder=(messages.endpoint_url()) autocomplete="off" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other";
+                                },
+                                CredentialComponents::ApiKeyAndEndpoint => {
+                                    input required type="password" class="input input-sm rounded border p-2 mb-1" name="key" placeholder=(messages.api_key()) autocomplete="off" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other";
+                                    input required type="text" class="input input-sm rounded border p-2" name="endpoint" placeholder=(messages.endpoint_url()) autocomplete="off" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other";
+                                },
+                            }
+                        }
+                    }
+                    button class="hidden btn btn-sm btn-outline btn-error" onclick="cancelSwitchAiProviderConfig(event)" {
+                        (icons::x_mark())
+                    }
+                    button class="hidden btn btn-sm btn-outline btn-primary" onclick="submitNewAiProviderConfig(event)" {
+                        (icons::check())
                     }
                 }
             }

@@ -26,7 +26,7 @@ diesel::table! {
     use diesel_full_text_search::TsVector as Tsvector;
 
     api_providers (id) {
-        id -> Int4,
+        id -> Int8,
         name -> Text,
         category_id -> Int2,
     }
@@ -661,10 +661,13 @@ diesel::table! {
     user_api_keys (id) {
         id -> Int8,
         user_id -> Uuid,
-        provider_id -> Int4,
-        key_ciphertext -> Bytea,
+        provider_id -> Int8,
         key_version -> Int2,
+        nonce -> Bytea,
+        ciphertext -> Bytea,
+        key_hint -> Text,
         created_at -> Timestamptz,
+        updated_at -> Timestamptz,
     }
 }
 
@@ -675,7 +678,7 @@ diesel::table! {
     user_api_providers_endpoints (id) {
         id -> Int8,
         user_id -> Uuid,
-        provider_id -> Int4,
+        provider_id -> Int8,
         endpoint_url -> Text,
     }
 }

@@ -4,9 +4,12 @@
 
 ## Shared vocabulary
 
+ai = AI
+api-key = API key
 categorise = Categorise
 cookbooks = Cookbooks
 cookbook = Cookbook
+endpoint-url = Endpoint URL
 recipes = Recipes
 reports = Reports
 settings = Settings
@@ -224,8 +227,15 @@ toast-timeline-components-fetch-failed = Failed to fetch timeline components.
 
 ## Toasts: settings
 
+toast-add-provider-success = Provider has been added successfully.
+toast-delete-provider-success = Provider has been deleted.
+toast-settings-failed-delete-provider = Failed to delete the provider.
+toast-settings-fetch-ai-providers-configured-failed = Error fetching configured AI providers.
+toast-settings-fetch-ai-providers-unconfigured-failed = Error fetching unconfigured AI providers.
 toast-settings-fetch-categories-failed = Error fetching categories.
 toast-settings-fetch-languages-failed = Error fetching languages.
+toast-settings-insert-provider-credentials-failed = Failed to insert provider credentials.
+toast-settings-edit-provider-credentials-failed = Failed to edit provider credentials.
 toast-settings-invalid-nutrition-source = Nutrition source '{ $name }' is invalid.
 toast-settings-invalid-timezone = Invalid timezone.
 toast-settings-invalid-theme = Theme '{ $name }' is invalid.
@@ -264,6 +274,7 @@ toast-shopping-write-list-failed = Failed to write shopping list.
 
 ## Toasts: states
 
+toast-failed-get-database-connection = Failed to acquire database connection.
 toast-failed-verify-import-state = Failed to verify import state.
 toast-failed-update-import-state = Failed to set import state.
 toast-import-in-progress = Import in progress. Please try again later.
@@ -404,9 +415,9 @@ manual-recipe-card-image-alt = Writing on a piece of paper with a traditional pe
 manual-recipe-card-description = Add a new recipe by filling out its content manually.
 manual-recipe-card-fill-in = Fill in
 
-scan-card-title = Scan
+scan-card-title = Digitise
 scan-card-image-alt = A cellphone used as a camera.
-scan-card-description = Upload the image files or PDF of the recipe you want to add or take a picture using your device's camera.
+scan-card-description = Upload image files or a PDF of the recipe you want to add, or take a picture using your device's camera to digitise an analog recipe.
 scan-card-dialog-title = Scan recipe
 scan-card-dialog-description = Select your recipe's images ordered by page or a recipe document in the PDF format.
 
@@ -429,7 +440,7 @@ import-apps-card-file-formats = File formats
 import-apps-card-search =
     .placeholder = Search an application
 
-import-recipes-dialog-title = Import Recipes
+import-recipes-dialog-title = Import recipes
 import-recipes-dialog-software = Software
 import-recipes-dialog-app = Choose an application
     .placeholder = Pick an application
@@ -450,6 +461,10 @@ raw-json-dialog-fetching = Fetching…
 raw-json-dialog-schema = Schema
 raw-json-dialog-fetch-schema = Fetching schema…
 raw-json-dialog-fetch-wait = Please wait while schema is being fetched…
+
+add-digitise-dialog-title = Digitise recipes
+add-digitise-dialog-ai-tab-description = Digitise recipes using a large language model (AI).
+add-digitise-dialog-ocr-tab-description = Digitise recipes using optical character recognition (OCR).
 
 bookmarklet-name = { -brand } Bookmarklet
     .data-tip = Simply drag this link to your bookmarks bar, and click the bookmark while on a recipe website. If a recipe schema downloads successfully, you can import it here.
@@ -486,6 +501,7 @@ action-clear = Clear
 action-close = Close
 action-copy = Copy
 action-delete = Delete
+action-digitise = Digitise
 action-download = Download
 action-duplicate = Duplicate
 action-edit = Edit
@@ -685,7 +701,11 @@ settings-connections-vision-placeholder = Vision endpoint URL
 settings-connections-resource-key = Resource key
     .placeholder = Resource key
 settings-connections-test = Test connection
-
+settings-connections-ai-providers = AI configuration
+    .description = Enter the API key and endpoint for each AI provider you want to use.
+settings-connections-ai-providers-select-unconfigured = Unconfigured providers
+settings-connections-ai-providers-select-configured = Configured providers
+settings-connections-delete-provider-confirm = Are you sure you want to delete the '{ $name }' provider?
 settings-general-no-edit-runtime = Cannot be edited at runtime.
 settings-general-language = Language
     .description = Choose the language for the UI.
@@ -766,3 +786,6 @@ update-div-last-checked-at = Last checked: { $date }
 update-div-last-updated-at = Last updated: { $date }
 update-div-read-release-notes = Read the { $link }
 update-div-release-notes = release notes
+
+## Providers
+provider-reconfigured = Provider credentials have been updated.

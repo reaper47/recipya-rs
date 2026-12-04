@@ -3783,6 +3783,7 @@ dependencies = [
  "reqwest",
  "schema-org",
  "scraper",
+ "secrets",
  "serde",
  "serde_json",
  "simd-json",
@@ -3799,6 +3800,7 @@ dependencies = [
  "uuid",
  "whatlang",
  "winnow 1.0.5",
+ "zeroize",
  "zip 9.7.0",
 ]
 

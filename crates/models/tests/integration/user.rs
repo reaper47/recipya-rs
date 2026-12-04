@@ -34,6 +34,100 @@ mod test_all {
     }
 }
 
+mod api_providers {
+    use models::{ai::ProviderCategory, types::NonEmptyString};
+
+    use super::*;
+
+    #[tokio::test]
+    async fn test_configure_api_provider_with_key_ok() -> Result<()> {
+        let state = create_app_state(default_config()).await;
+        let user = insert_user(&state.mm).await?;
+        let key = NonEmptyString::try_from(
+            "sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQ-XXXXXXXX",
+        )?;
+        let (num_before, _) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
+
+        user.configure_api_provider_with_key(
+            &mut *state.mm.pool.get().await?,
+            &state.secrets,
+            1,
+            &key,
+        )
+        .await?;
+
+        let (num_after, _) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
+        assert_eq!(num_after.len(), num_before.len() + 1);
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn test_configure_api_provider_with_endpoint_ok() -> Result<()> {
+        let state = create_app_state(default_config()).await;
+        let user = insert_user(&state.mm).await?;
+        let endpoint = NonEmptyString::try_from("http://localhost:14432/api")?;
+        let (num_before, _) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
+
+        user.configure_api_provider_with_endpoint(&mut *state.mm.pool.get().await?, 1, &endpoint)
+            .await?;
+
+        let (num_after, _) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
+        assert_eq!(num_after.len(), num_before.len() + 1);
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn test_configure_api_provider_with_key_and_endpoint_ok() -> Result<()> {
+        let state = create_app_state(default_config()).await;
+        let user = insert_user(&state.mm).await?;
+        let key = NonEmptyString::try_from(
+            "sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQ-XXXXXXXX",
+        )?;
+        let endpoint = NonEmptyString::try_from("http://localhost:14432/api")?;
+        let (num_before, _) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
+
+        user.configure_api_provider_with_key_and_endpoint(
+            &mut *state.mm.pool.get().await?,
+            &state.secrets,
+            1,
+            &key,
+            &endpoint,
+        )
+        .await?;
+
+        let (num_after, _) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
+        assert_eq!(num_after.len(), num_before.len() + 1);
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn test_delete_user_provider_ok() -> Result<()> {
+        let state = create_app_state(default_config()).await;
+        let user = insert_user(&state.mm).await?;
+        let provider_id = 1;
+        let key = NonEmptyString::try_from(
+            "sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQ-XXXXXXXX",
+        )?;
+        let endpoint = NonEmptyString::try_from("http://localhost:14432/api")?;
+        user.configure_api_provider_with_key_and_endpoint(
+            &mut *state.mm.pool.get().await?,
+            &state.secrets,
+            provider_id,
+            &key,
+            &endpoint,
+        )
+        .await?;
+        let (num_before, _) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
+
+        user.delete_provider(&mut *state.mm.pool.get().await?, provider_id)
+            .await?;
+
+        let (num_after, _) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
+        assert_eq!(num_after.len(), num_before.len() - 1);
+        Ok(())
+    }
+}
+
 mod test_categories {
     use itertools::Itertools;
 

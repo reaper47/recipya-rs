@@ -120,7 +120,7 @@ mod tests_settings {
                 r#"<div id="settings-blocks" class="w-full md:h-[50vh] md:max-h-[50vh]" style="padding-right: 1rem">"#,
                 r#"<div id="settings-recipes" class="p-3 md:h-[50vh] overflow-y-auto">"#,
                 r#"<div id="settings-general" class="p-3 max-h-96 hidden">"#,
-                r#"<div id="settings-connections" class="p-3 overflow-y-auto max-h-96 hidden">"#,
+                r#"<div id="settings-connections" class="p-3 overflow-y-auto hidden">"#,
                 r#"<div id="settings-server" class="hidden p-3 md:max-h-96">"#,
                 r#"<div id="settings-data" class="hidden p-3">"#,
                 r#"<div id="settings-admin" class="hidden p-3 md:max-h-96">"#,

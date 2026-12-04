@@ -1,7 +1,11 @@
-use config::States;
+use std::collections::BTreeMap;
+
 use jiff::civil::DateTime;
 
+use config::States;
+
 use crate::RecipeDetails;
+use crate::ai::{AnyProviderCredentials, Provider};
 use crate::params::SearchParams;
 use crate::reports::ViewReport;
 use crate::shopping::{ShoppingList, ShoppingListDetails};
@@ -19,6 +23,7 @@ pub struct Data {
     pub is_preview: bool,
 
     pub about: AboutData,
+    pub ai: AiData,
     pub pagination: Option<PaginationData>,
     pub searchbar: Option<SearchbarData>,
     pub share: Option<ShareData>,
@@ -51,6 +56,12 @@ impl AboutData {
             last_updated_at,
         }
     }
+}
+
+#[derive(Default)]
+pub struct AiData {
+    pub providers_not_configured: BTreeMap<Provider, AnyProviderCredentials>,
+    pub providers_configured: Vec<Provider>,
 }
 
 #[derive(Debug, Eq, PartialEq)]
