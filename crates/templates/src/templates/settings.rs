@@ -64,7 +64,7 @@ fn empty_recipe_category(messages: &Messages) -> Markup {
     }
 }
 
-/// Renders the settings dialog.
+// render the setting dialog
 pub fn settings(
     data: &Data,
     users: Option<Vec<User>>,
@@ -1225,6 +1225,9 @@ fn settings_about(data: &Data, messages: &Messages) -> Markup {
                 }
                 a href="https://github.com/reaper47/recipya" target="_blank" {
                     img alt="Github repo" src="https://img.shields.io/github/stars/reaper47/recipya-rs?style=social&label=Star on Github";
+                }
+                a href="https://translate.recipya.ca/" target="_blank" rel="noopener noreferrer" {
+                    img alt="Help improve translations" src="https://img.shields.io/badge/Translations-Help%20improve%20translations-blue?logo=mozilla&logoColor=white";
                 }
             }
             div class="divider m-0" {}
