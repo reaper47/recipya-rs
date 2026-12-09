@@ -2,12 +2,14 @@ use diesel::prelude::*;
 use diesel_async::RunQueryDsl;
 use uuid::Uuid;
 
+use ai::provider::ProviderCategory;
 use auth::types::Password;
 use models::Recipe;
 use models::recipe::structs::recipe::Keyword;
 use models::settings::UserSettingDetails;
 use models::{recipe::structs::recipe::Category, user::User};
 use repository::schema;
+use support::types::nonempty::NonEmptyString;
 use test_db::default_config;
 use test_fixtures::{insert_other_user, insert_user, test_user_email};
 use test_harness::{build_server_logged_in, create_app_state};
@@ -35,8 +37,6 @@ mod test_all {
 }
 
 mod api_providers {
-    use models::{ai::ProviderCategory, types::NonEmptyString};
-
     use super::*;
 
     #[tokio::test]

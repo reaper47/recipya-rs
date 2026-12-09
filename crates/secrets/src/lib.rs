@@ -3,11 +3,13 @@ mod keyring;
 mod master_key;
 
 use std::{
+    fmt,
     io::Read,
     sync::{Arc, RwLock},
 };
 
 use uuid::Uuid;
+use zeroize::{Zeroize, ZeroizeOnDrop};
 
 use crate::keyring::KeyRing;
 pub use error::{Error, Result};
@@ -19,6 +21,7 @@ pub struct AppSecrets {
 }
 
 /// Output of an encryption operation, storable as-is for later decryption.
+#[derive(Clone, PartialEq, Eq, Zeroize, ZeroizeOnDrop)]
 pub struct EncryptedPayload {
     /// Unique per-encryption nonce. Must be stored alongside the ciphertext.
     pub nonce: Vec<u8>,
@@ -26,6 +29,21 @@ pub struct EncryptedPayload {
     pub ciphertext: Vec<u8>,
     /// Version identifier of the master key used to encrypt `ciphertext`.
     pub key_version: u16,
+    pub key_hint: String,
+}
+
+impl fmt::Debug for EncryptedPayload {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("EncryptedPayload")
+            .field("nonce", &format_args!("[{} bytes]", self.nonce.len()))
+            .field(
+                "ciphertext",
+                &format_args!("[{} bytes]", self.ciphertext.len()),
+            )
+            .field("key_version", &self.key_version)
+            .field("key_hint", &self.key_hint)
+            .finish()
+    }
 }
 
 impl AppSecrets {
@@ -40,12 +58,13 @@ impl AppSecrets {
     pub fn encrypt_with_master_key(
         &self,
         plaintext: &str,
+        key_hint: &str,
         user_id: Uuid,
     ) -> Result<EncryptedPayload> {
         self.master_key
             .read()
             .map_err(|_| Error::MasterKeyLockPoisoned)?
-            .encrypt(plaintext, user_id)
+            .encrypt(plaintext, key_hint, user_id)
     }
 
     /// Decrypts a payload produced by [`encrypt_with_master_key`](Self::encrypt_with_master_key).
@@ -86,7 +105,8 @@ mod tests {
         let app_secrets = AppSecrets::try_new(file)?;
 
         // Encrypt
-        let got_encrypted = app_secrets.encrypt_with_master_key(API_KEY, TEST_USER_ID)?;
+        let key_hint = &API_KEY[API_KEY.len().saturating_sub(4)..];
+        let got_encrypted = app_secrets.encrypt_with_master_key(API_KEY, key_hint, TEST_USER_ID)?;
         assert_eq!(got_encrypted.key_version, 1);
         assert_eq!(got_encrypted.nonce.len(), 12);
         assert_ne!(got_encrypted.ciphertext, [] as [u8; 0]);
@@ -103,7 +123,8 @@ mod tests {
     fn test_decrypt_wrong_user_err() -> Result<()> {
         let file = Cursor::new(MASTER_KEY_FILE);
         let app_secrets = AppSecrets::try_new(file)?;
-        let encrypted = app_secrets.encrypt_with_master_key(API_KEY, TEST_USER_ID)?;
+        let key_hint = &API_KEY[API_KEY.len().saturating_sub(4)..];
+        let encrypted = app_secrets.encrypt_with_master_key(API_KEY, key_hint, TEST_USER_ID)?;
 
         let got = app_secrets.decrypt_with_master_key(&encrypted, Uuid::new_v4());
 

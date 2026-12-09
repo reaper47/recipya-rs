@@ -1,12 +1,10 @@
 use reqwest::{Method, StatusCode};
 use url::Url;
 
-use models::{
-    ai::{AnyProviderCredentials, ProviderCategory},
-    types::NonEmptyString,
-    user::User,
-};
+use ::ai::provider::{AnyProviderCredentials, ProviderCategory};
+use models::user::User;
 use router::schemas::settings::ProviderCredentialsForm;
+use support::types::nonempty::NonEmptyString;
 use test_db::default_config;
 use test_harness::{
     assert_html, assert_must_be_logged_in, assert_not_in_html, assert_sse_message,
@@ -93,21 +91,19 @@ mod ai {
             &res,
             &[
                 // Configured providers: heading
-                r##"<p class="font-semibold pb-2">Configured providers</p>"##,
+                r#"<p class="font-semibold pb-2">Configured providers</p>"#,
                 // Configured providers: row index and name
-                r##"<div class="text-4xl font-thin opacity-30 tabular-nums">1</div><div class="list-col-grow"><div>Anthropic</div>"##,
+                r#"<div class="text-4xl font-thin opacity-30 tabular-nums">1</div><div class="list-col-grow"><div>Anthropic</div>"#,
                 // Configured providers: masked credentials
-                r##"<div class="description"><div id="provider-credentials-1" class="text-xs uppercase font-semibold opacity-60"><p>API key: *****obye</p></div></div>"##,
+                r#"<div class="description"><div id="provider-credentials-1" class="text-xs uppercase font-semibold opacity-60"><p>API key: *****obye</p></div></div>"#,
                 // Configured providers: edit form
                 r##"<div class="form-container w-full hidden p-0"><form hx-put="/providers/api-keys/1" hx-target="previous div.description" hx-target="#provider-credentials-1" hx-on::after-request="if (event.detail.successful) cancelConfigureProvider(event)"><input type="hidden" name="provider-id" value="1"><fieldset class="fieldset"><legend class="fieldset-legend">API key</legend><input required type="password" class="input input-sm rounded border p-2" name="key" placeholder="API key" value="obye" autocomplete="off" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other"></fieldset>"##,
                 // Configured providers: edit form cancel button
-                r##"<button type="button" class="btn btn-sm btn-error join-item" onclick="cancelConfigureProvider(event)"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>"##,
+                r#"<button type="button" class="btn btn-sm btn-error join-item" onclick="cancelConfigureProvider(event)"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>"#,
                 // Configured providers: edit form submit button
-                r##"<button type="submit" class="btn btn-sm btn-success join-item"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"></svg></button>"##,
-                // Configured providers: test connection button
-                r##"<button type="button" class="btn btn-square btn-ghost" title="Test connection" hx-get="/integrations/test-connection?api=azure-di" hx-swap="none"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"></path></svg></button>"##,
+                r#"<button type="submit" class="btn btn-sm btn-success join-item"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"></svg></button>"#,
                 // Configured providers: edit button
-                r##"<button class="btn btn-square btn-ghost" title="Edit" onclick="editConfiguredProvider(event)"><svg xmlns="http://www.w3.org/2000/svg" class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button>"##,
+                r#"<button class="btn btn-square btn-ghost" title="Edit" onclick="editConfiguredProvider(event)"><svg xmlns="http://www.w3.org/2000/svg" class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button>"#,
                 // Configured providers: delete button
                 &format!(
                     r##"<button class="btn btn-square btn-ghost" title="Delete" hx-confirm="Are you sure you want to delete the '{FSI}Anthropic{PDI}' provider?" hx-delete="/providers/api-keys/1" hx-target="#settings-connections-ai-providers"><svg xmlns="http://www.w3.org/2000/svg" class="size-6 hover:text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"></path></svg></button>"##
@@ -173,21 +169,19 @@ mod api_keys {
             &res,
             &[
                 // Configured providers: heading
-                r##"<p class="font-semibold pb-2">Configured providers</p>"##,
+                r#"<p class="font-semibold pb-2">Configured providers</p>"#,
                 // Configured providers: row index and name
-                r##"<div class="text-4xl font-thin opacity-30 tabular-nums">1</div><div class="list-col-grow"><div>Anthropic</div>"##,
+                r#"<div class="text-4xl font-thin opacity-30 tabular-nums">1</div><div class="list-col-grow"><div>Anthropic</div>"#,
                 // Configured providers: masked credentials
-                r##"<div class="description"><div id="provider-credentials-1" class="text-xs uppercase font-semibold opacity-60"><p>API key: *****XXXX</p></div></div>"##,
+                r#"<div class="description"><div id="provider-credentials-1" class="text-xs uppercase font-semibold opacity-60"><p>API key: *****XXXX</p></div></div>"#,
                 // Configured providers: edit form
                 r##"<div class="form-container w-full hidden p-0"><form hx-put="/providers/api-keys/1" hx-target="previous div.description" hx-target="#provider-credentials-1" hx-on::after-request="if (event.detail.successful) cancelConfigureProvider(event)"><input type="hidden" name="provider-id" value="1"><fieldset class="fieldset"><legend class="fieldset-legend">API key</legend><input required type="password" class="input input-sm rounded border p-2" name="key" placeholder="API key" value="XXXX" autocomplete="off" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other"></fieldset>"##,
                 // Configured providers: edit form cancel button
-                r##"<button type="button" class="btn btn-sm btn-error join-item" onclick="cancelConfigureProvider(event)"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>"##,
+                r#"<button type="button" class="btn btn-sm btn-error join-item" onclick="cancelConfigureProvider(event)"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>"#,
                 // Configured providers: edit form submit button
-                r##"<button type="submit" class="btn btn-sm btn-success join-item"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"></svg></button>"##,
-                // Configured providers: test connection button
-                r##"<button type="button" class="btn btn-square btn-ghost" title="Test connection" hx-get="/integrations/test-connection?api=azure-di" hx-swap="none"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"></path></svg></button>"##,
+                r#"<button type="submit" class="btn btn-sm btn-success join-item"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"></svg></button>"#,
                 // Configured providers: edit button
-                r##"<button class="btn btn-square btn-ghost" title="Edit" onclick="editConfiguredProvider(event)"><svg xmlns="http://www.w3.org/2000/svg" class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button>"##,
+                r#"<button class="btn btn-square btn-ghost" title="Edit" onclick="editConfiguredProvider(event)"><svg xmlns="http://www.w3.org/2000/svg" class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button>"#,
                 // Configured providers: delete button
                 &format!(
                     r##"<button class="btn btn-square btn-ghost" title="Delete" hx-confirm="Are you sure you want to delete the '{FSI}Anthropic{PDI}' provider?" hx-delete="/providers/api-keys/1" hx-target="#settings-connections-ai-providers"><svg xmlns="http://www.w3.org/2000/svg" class="size-6 hover:text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"></path></svg></button>"##
@@ -216,21 +210,19 @@ mod api_keys {
             &res,
             &[
                 // Configured providers: heading
-                r##"<p class="font-semibold pb-2">Configured providers</p>"##,
+                r#"<p class="font-semibold pb-2">Configured providers</p>"#,
                 // Configured providers: row index and name
-                r##"<div class="text-4xl font-thin opacity-30 tabular-nums">1</div><div class="list-col-grow"><div>Anthropic</div>"##,
+                r#"<div class="text-4xl font-thin opacity-30 tabular-nums">1</div><div class="list-col-grow"><div>Anthropic</div>"#,
                 // Configured providers: credentials
-                r##"<div class="description"><div id="provider-credentials-1" class="text-xs uppercase font-semibold opacity-60"><p>Endpoint URL: http://localhost:11434/</p></div></div>"##,
+                r#"<div class="description"><div id="provider-credentials-1" class="text-xs uppercase font-semibold opacity-60"><p>Endpoint URL: http://localhost:11434/</p></div></div>"#,
                 // Configured providers: edit form
                 r##"<div class="form-container w-full hidden p-0"><form hx-put="/providers/api-keys/1" hx-target="previous div.description" hx-target="#provider-credentials-1" hx-on::after-request="if (event.detail.successful) cancelConfigureProvider(event)"><input type="hidden" name="provider-id" value="1"><fieldset class="fieldset"><legend class="fieldset-legend">Endpoint URL</legend><input required type="text" class="input input-sm rounded border p-2" name="endpoint" placeholder="Endpoint URL" value="http://localhost:11434/" autocomplete="off" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other"></fieldset>"##,
                 // Configured providers: edit form cancel button
-                r##"<button type="button" class="btn btn-sm btn-error join-item" onclick="cancelConfigureProvider(event)"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>"##,
+                r#"<button type="button" class="btn btn-sm btn-error join-item" onclick="cancelConfigureProvider(event)"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>"#,
                 // Configured providers: edit form submit button
-                r##"<button type="submit" class="btn btn-sm btn-success join-item"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"></svg></button>"##,
-                // Configured providers: test connection button
-                r##"<button type="button" class="btn btn-square btn-ghost" title="Test connection" hx-get="/integrations/test-connection?api=azure-di" hx-swap="none"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"></path></svg></button>"##,
+                r#"<button type="submit" class="btn btn-sm btn-success join-item"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"></svg></button>"#,
                 // Configured providers: edit button
-                r##"<button class="btn btn-square btn-ghost" title="Edit" onclick="editConfiguredProvider(event)"><svg xmlns="http://www.w3.org/2000/svg" class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button>"##,
+                r#"<button class="btn btn-square btn-ghost" title="Edit" onclick="editConfiguredProvider(event)"><svg xmlns="http://www.w3.org/2000/svg" class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button>"#,
                 // Configured providers: delete button
                 &format!(
                     r##"<button class="btn btn-square btn-ghost" title="Delete" hx-confirm="Are you sure you want to delete the '{FSI}Anthropic{PDI}' provider?" hx-delete="/providers/api-keys/1" hx-target="#settings-connections-ai-providers"><svg xmlns="http://www.w3.org/2000/svg" class="size-6 hover:text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"></path></svg></button>"##
@@ -259,21 +251,19 @@ mod api_keys {
             &res,
             &[
                 // Configured providers: heading
-                r##"<p class="font-semibold pb-2">Configured providers</p>"##,
+                r#"<p class="font-semibold pb-2">Configured providers</p>"#,
                 // Configured providers: row index and name
-                r##"<div class="text-4xl font-thin opacity-30 tabular-nums">1</div><div class="list-col-grow"><div>Anthropic</div>"##,
+                r#"<div class="text-4xl font-thin opacity-30 tabular-nums">1</div><div class="list-col-grow"><div>Anthropic</div>"#,
                 // Configured providers: credentials (API key and endpoint)
-                r##"<div class="description"><div id="provider-credentials-1" class="text-xs uppercase font-semibold opacity-60"><p>API key: *****XXXX</p><p>Endpoint URL: http://localhost:11434/</p></div></div>"##,
+                r#"<div class="description"><div id="provider-credentials-1" class="text-xs uppercase font-semibold opacity-60"><p>API key: *****XXXX</p><p>Endpoint URL: http://localhost:11434/</p></div></div>"#,
                 // Configured providers: edit form (API key and endpoint fields)
                 r##"<div class="form-container w-full hidden p-0"><form hx-put="/providers/api-keys/1" hx-target="previous div.description" hx-target="#provider-credentials-1" hx-on::after-request="if (event.detail.successful) cancelConfigureProvider(event)"><input type="hidden" name="provider-id" value="1"><fieldset class="fieldset"><legend class="fieldset-legend">API key</legend><input required type="password" class="input input-sm rounded border p-2" name="key" placeholder="API key" value="XXXX" autocomplete="off" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other"></fieldset><fieldset class="fieldset"><legend class="fieldset-legend">Endpoint URL</legend><input required type="text" class="input input-sm rounded border p-2" name="endpoint" placeholder="Endpoint URL" value="http://localhost:11434/" autocomplete="off" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other"></fieldset>"##,
                 // Configured providers: edit form cancel button
-                r##"<button type="button" class="btn btn-sm btn-error join-item" onclick="cancelConfigureProvider(event)"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>"##,
+                r#"<button type="button" class="btn btn-sm btn-error join-item" onclick="cancelConfigureProvider(event)"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>"#,
                 // Configured providers: edit form submit button
-                r##"<button type="submit" class="btn btn-sm btn-success join-item"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"></svg></button>"##,
-                // Configured providers: test connection button
-                r##"<button type="button" class="btn btn-square btn-ghost" title="Test connection" hx-get="/integrations/test-connection?api=azure-di" hx-swap="none"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"></path></svg></button>"##,
+                r#"<button type="submit" class="btn btn-sm btn-success join-item"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"></svg></button>"#,
                 // Configured providers: edit button
-                r##"<button class="btn btn-square btn-ghost" title="Edit" onclick="editConfiguredProvider(event)"><svg xmlns="http://www.w3.org/2000/svg" class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button>"##,
+                r#"<button class="btn btn-square btn-ghost" title="Edit" onclick="editConfiguredProvider(event)"><svg xmlns="http://www.w3.org/2000/svg" class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button>"#,
                 // Configured providers: delete button
                 &format!(
                     r##"<button class="btn btn-square btn-ghost" title="Delete" hx-confirm="Are you sure you want to delete the '{FSI}Anthropic{PDI}' provider?" hx-delete="/providers/api-keys/1" hx-target="#settings-connections-ai-providers"><svg xmlns="http://www.w3.org/2000/svg" class="size-6 hover:text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"></path></svg></button>"##
@@ -386,7 +376,7 @@ mod api_key {
         let AnyProviderCredentials::ApiKeyOnly(creds) = first.1 else {
             panic!("must have api key");
         };
-        assert!(creds.api_key.as_deref().unwrap().ends_with("dbye"));
+        assert!(creds.api_key.as_ref().unwrap().key_hint.ends_with("dbye"));
         assert_html(
             &res,
             &[
@@ -459,7 +449,7 @@ mod api_key {
         let AnyProviderCredentials::ApiKeyAndEndpoint(creds) = first.1 else {
             panic!("must have a key and endpoint");
         };
-        assert!(creds.api_key.as_deref().unwrap().ends_with("dbye"));
+        assert!(creds.api_key.as_ref().unwrap().key_hint.ends_with("dbye"));
         assert!(creds.endpoint.as_deref().unwrap().ends_with("/api"));
         assert_html(
             &res,

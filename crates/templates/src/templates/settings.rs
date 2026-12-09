@@ -3,21 +3,16 @@ use jiff::tz;
 use maud::{Markup, PreEscaped, html};
 use strum::IntoEnumIterator;
 
+use ai::provider::{
+    AnyProviderCredentials, ConfiguredProviders, CredentialComponents, Provider,
+    UnconfiguredProviders,
+};
 use config::{DemoState, States};
 use l10n::Messages;
 use math::cooking::units::system::MeasurementSystem;
 use models::{
-    Recipe,
-    ai::{
-        AnyProviderCredentials, ConfigureProviders, CredentialComponents, Provider,
-        UnconfiguredProviders,
-    },
-    data::Data,
-    language::Language,
-    recipe::structs::recipe::Category,
-    settings::UserSettingDetails,
-    theme::Theme,
-    user::User,
+    Recipe, data::Data, language::Language, recipe::structs::recipe::Category,
+    settings::UserSettingDetails, theme::Theme, user::User,
 };
 use nutrition::NutritionDataSource;
 
@@ -113,53 +108,53 @@ pub fn settings(
                _=(PreEscaped("on click remove .menu-active from .setting-tab then add .menu-active to closest <a/> to event.target")) {
 
                 li {
-                    a class="setting-tab menu-active" _=(onclick("recipes")) {
+                    a #settings-recipes-tab class="setting-tab menu-active" _=(onclick("recipes")) {
                         (icons::cube_transparent())
                         (messages.recipes())
                     }
                 }
                 li {
-                    a class="setting-tab" _=(onclick("general")) {
+                    a #settings-general-tab class="setting-tab" _=(onclick("general")) {
                         (icons::cpu())
                         (messages.settings_tabs_general())
                     }
                 }
                 @if data.is_admin {
                     li {
-                        a class="setting-tab" _=(onclick("connections")) {
+                        a #settings-connections-tab class="setting-tab" _=(onclick("connections")) {
                             (icons::cloud())
                             (messages.settings_tabs_connections())
                         }
                     }
                 }
                 li {
-                    a class="setting-tab" _=(onclick("data")) {
+                    a #settings-data-tab class="setting-tab" _=(onclick("data")) {
                         (icons::circle_stack())
                         (messages.settings_tabs_data())
                     }
                 }
                 @if data.is_admin {
                     li {
-                        a class="setting-tab" _=(onclick("server")) {
+                        a #settings-server-tab class="setting-tab" _=(onclick("server")) {
                             (icons::server())
                             (messages.settings_tabs_server())
                         }
                     }
                     li {
-                        a class="setting-tab" _=(onclick("admin")) {
+                        a #settings-admin-tab class="setting-tab" _=(onclick("admin")) {
                             (icons::building_library())
                             (messages.settings_tabs_admin())
                         }
                     }
                 }
                 li {
-                    a class="setting-tab" _=(onclick("account")) {
+                    a #settings-account-tab class="setting-tab" _=(onclick("account")) {
                         (icons::user_circle())
                         (messages.settings_tabs_account())
                     }
                 }
                 li {
-                    a class="setting-tab" _=(onclick("about")) {
+                    a #settings-about-tab class="setting-tab" _=(onclick("about")) {
                         (icons::information_circle(false))
                         (messages.settings_tabs_about())
                     }
@@ -1304,7 +1299,7 @@ fn render_shortcuts_table(title: &Message, shortcuts: &[(&[&str], &Message)]) ->
 /// Renders the configured and unconfigured lists of AI providers.
 pub fn render_ai_providers_config(
     messages: &Messages,
-    configured: &ConfigureProviders,
+    configured: &ConfiguredProviders,
     unconfigured: UnconfiguredProviders,
 ) -> Markup {
     html! {
@@ -1318,7 +1313,7 @@ pub fn render_ai_providers_config(
     }
 }
 
-fn configured_providers(messages: &Messages, configured: &ConfigureProviders) -> Markup {
+fn configured_providers(messages: &Messages, configured: &ConfiguredProviders) -> Markup {
     html! {
         div .py-2 {
             p class="font-semibold pb-2" {
@@ -1334,13 +1329,13 @@ fn configured_providers(messages: &Messages, configured: &ConfigureProviders) ->
                             div .description {
                                 @match credentials {
                                     AnyProviderCredentials::ApiKeyOnly(credentials) => {
-                                        (render_provider_credentials_key_only(messages, id, credentials.api_key.as_deref().unwrap_or_default()))
+                                        (render_provider_credentials_key_only(messages, id, &credentials.api_key.as_ref().unwrap().key_hint))
                                     },
                                     AnyProviderCredentials::EndpointOnly(credentials) => {
                                         (render_provider_credentials_endpoint_only(messages, id, credentials.endpoint.as_deref().unwrap_or_default()))
                                     },
                                     AnyProviderCredentials::ApiKeyAndEndpoint(credentials) => {
-                                        (render_provider_credentials_key_and_endpoint(messages, id, credentials.api_key.as_deref().unwrap_or_default(), credentials.endpoint.as_deref().unwrap_or_default()))
+                                        (render_provider_credentials_key_and_endpoint(messages, id, &credentials.api_key.as_ref().unwrap().key_hint, credentials.endpoint.as_deref().unwrap_or_default()))
                                     },
                                 }
                             }
@@ -1357,7 +1352,7 @@ fn configured_providers(messages: &Messages, configured: &ConfigureProviders) ->
                                             legend class="fieldset-legend" {
                                                 (messages.api_key())
                                             }
-                                            input required type="password" class="input input-sm rounded border p-2" name="key" placeholder=(messages.api_key()) value=(credentials.api_key.as_deref().unwrap()) autocomplete="off" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other";
+                                            input required type="password" class="input input-sm rounded border p-2" name="key" placeholder=(messages.api_key()) value=(credentials.api_key.as_ref().unwrap().key_hint) autocomplete="off" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other";
                                         }
                                     },
                                     AnyProviderCredentials::EndpointOnly(credentials) => {
@@ -1373,7 +1368,7 @@ fn configured_providers(messages: &Messages, configured: &ConfigureProviders) ->
                                             legend class="fieldset-legend" {
                                                 (messages.api_key())
                                             }
-                                            input required type="password" class="input input-sm rounded border p-2" name="key" placeholder=(messages.api_key()) value=(credentials.api_key.as_deref().unwrap()) autocomplete="off" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other";
+                                            input required type="password" class="input input-sm rounded border p-2" name="key" placeholder=(messages.api_key()) value=(&credentials.api_key.as_ref().unwrap().key_hint.as_str()) autocomplete="off" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other";
                                         }
                                         fieldset class="fieldset" {
                                             legend class="fieldset-legend" {
@@ -1441,15 +1436,12 @@ pub fn render_provider_credentials_key_and_endpoint(
 fn configured_provider_actions(messages: &Messages, provider: &Provider) -> Markup {
     html! {
         div {
-            button type="button" class="btn btn-square btn-ghost" title=(messages.settings_connections_test()) hx-get="/integrations/test-connection?api=azure-di" hx-swap="none" {
-                (icons::arrow_path())
-            }
             button class="btn btn-square btn-ghost" title=(messages.action_edit()) onclick="editConfiguredProvider(event)" {
                 (icons::pencil(false))
             }
             button class="btn btn-square btn-ghost"
                 title=(messages.action_delete())
-                hx-confirm=(messages.settings_connections_delete_provider_confirm(provider.name()))
+                hx-confirm=(messages.settings_connections_delete_provider_confirm(provider.name().to_string()))
                 hx-delete={ "/providers/api-keys/" (provider.id()) }
                 hx-target="#settings-connections-ai-providers" {
                 (icons::trash())

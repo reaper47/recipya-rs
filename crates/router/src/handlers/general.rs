@@ -12,6 +12,7 @@ use axum::{
         sse::{Event, KeepAlive},
     },
 };
+use axum_htmx::HX_TRIGGER;
 use fluent_static::support::axum::RequestLanguage;
 use futures::Stream;
 use reqwest::header::{CONTENT_DISPOSITION, CONTENT_TYPE};
@@ -23,21 +24,21 @@ use tracing::{Instrument, Span, error, warn};
 use url::Url;
 use uuid::Uuid;
 
+use ai::provider::{AnyProviderCredentials, ProviderCategory};
 use app::message::ToastCtx;
 use app::state::AppState;
 use l10n::Messages;
 use models::{
     Recipe,
-    ai::{AnyProviderCredentials, ProviderCategory},
     download::Download,
     paper::PaperSize,
     params::{DownloadParams, FetchParams, SearchParams},
-    types::NonEmptyString,
     user::User,
 };
 use support::{
     net::{SsrfSafeClient, validate_ip},
     states::AuthenticatedState,
+    types::nonempty::NonEmptyString,
 };
 
 use crate::{Error, Result};
@@ -164,6 +165,7 @@ pub async fn providers_api_keys_post_handler(
 
     (
         StatusCode::CREATED,
+        [(HX_TRIGGER, "providers-changed")],
         templates::settings::render_ai_providers_config(&messages, &configured, unconfigured),
     )
         .into_response()
@@ -208,6 +210,7 @@ pub async fn providers_api_keys_delete_handler(
 
             (
                 StatusCode::OK,
+                [(HX_TRIGGER, "providers-changed")],
                 templates::settings::render_ai_providers_config(
                     &messages,
                     &configured,
@@ -270,7 +273,7 @@ pub async fn providers_api_keys_put_handler(
                     templates::settings::render_provider_credentials_key_only(
                         &messages,
                         id,
-                        creds.api_key.as_deref().unwrap(),
+                        &creds.api_key.as_ref().unwrap().key_hint,
                     )
                     .into_response()
                 }
@@ -286,7 +289,7 @@ pub async fn providers_api_keys_put_handler(
                     templates::settings::render_provider_credentials_key_and_endpoint(
                         &messages,
                         id,
-                        creds.api_key.as_deref().unwrap(),
+                        &creds.api_key.as_ref().unwrap().key_hint,
                         creds.endpoint.as_deref().unwrap(),
                     )
                     .into_response()

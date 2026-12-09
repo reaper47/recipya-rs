@@ -715,6 +715,12 @@ function cancelSwitchAiProviderConfig(event) {
   });
 }
 
+document.body.addEventListener("providers-changed", () => {
+  if (window.location.pathname === "/recipes/add") {
+    htmx.ajax("GET", "/recipes/add", { target: "#content", swap: "innerHTML" });
+  }
+});
+
 function submitNewAiProviderConfig(event) {
   Array.from(
     event.target.closest("div.grid").querySelectorAll("[data-provider]"),
@@ -734,4 +740,30 @@ function cancelConfigureProvider(event) {
   const formDiv = event.target.closest("div.form-container");
   formDiv.classList.add("hidden");
   formDiv.nextElementSibling.classList.remove("hidden");
+}
+
+function openSettingsTab(event, activeTab = "recipes") {
+  event.target.closest("dialog").close();
+
+  document.getElementById("settings-dialog-content").addEventListener(
+    "htmx:afterSettle",
+    () => {
+      document
+        .querySelectorAll("#settings-blocks > *")
+        .forEach((c) => {
+          c.classList.add("hidden");
+        });
+
+      const tabs = document.querySelectorAll("a.setting-tab");
+      tabs.forEach((c) => {
+        c.classList.remove("menu-active");
+      })
+      document.getElementById(`settings-${activeTab}-tab`).classList.add("menu-active");
+      document.getElementById("settings-connections")?.classList.remove("hidden");
+      document.getElementById("settings-dialog").show();
+    },
+    { once: true }
+  );
+
+  htmx.ajax("GET", "/settings", { target: "#settings-dialog-content" });
 }

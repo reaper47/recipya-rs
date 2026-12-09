@@ -1,18 +1,16 @@
-use std::collections::BTreeMap;
-
 use jiff::civil::DateTime;
 
+use ai::provider::ConfiguredProvidersWithModels;
 use config::States;
 
 use crate::RecipeDetails;
-use crate::ai::{AnyProviderCredentials, Provider};
 use crate::params::SearchParams;
 use crate::reports::ViewReport;
 use crate::shopping::{ShoppingList, ShoppingListDetails};
 use crate::time::FormattedTimes;
 use crate::view::ViewMode;
 
-/// Data holds data to pass on to the templates.
+/// Holds data to pass on to the templates.
 #[derive(Default)]
 #[allow(clippy::struct_excessive_bools)]
 pub struct Data {
@@ -58,10 +56,10 @@ impl AboutData {
     }
 }
 
+/// Holds the data for the AI settings,
 #[derive(Default)]
 pub struct AiData {
-    pub providers_not_configured: BTreeMap<Provider, AnyProviderCredentials>,
-    pub providers_configured: Vec<Provider>,
+    pub configured_providers: ConfiguredProvidersWithModels,
 }
 
 #[derive(Debug, Eq, PartialEq)]

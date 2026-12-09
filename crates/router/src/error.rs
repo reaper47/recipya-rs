@@ -8,6 +8,8 @@ use uuid::Uuid;
 
 use support::impl_display_as_debug;
 
+use crate::Error::FailFetch;
+
 /// Result type for errors related to the server.
 pub type Result<T> = core::result::Result<T, Error>;
 
@@ -121,7 +123,7 @@ impl Error {
                     id: "-1".into(),
                 },
             ),
-            FailParse | InvalidPayload | InvalidQuery => {
+            FailParse | FailFetch | InvalidPayload | InvalidQuery => {
                 (StatusCode::BAD_REQUEST, ClientError::InvalidPayload)
             }
             FileExists => (

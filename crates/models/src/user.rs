@@ -1,5 +1,9 @@
 use std::collections::BTreeMap;
 
+use ai::provider::{
+    AnyProviderCredentials, ConfiguredProviders, Provider, ProviderCategory, ProviderCredentials,
+    UnconfiguredProviders,
+};
 use diesel::NullableExpressionMethods;
 use diesel::dsl::count_star;
 use diesel::prelude::*;
@@ -7,6 +11,7 @@ use diesel_async::{AsyncConnection, AsyncPgConnection, RunQueryDsl};
 use jiff::tz::TimeZone;
 use num_traits::ToPrimitive;
 use serde::{Deserialize, Serialize};
+use support::types::nonempty::NonEmptyString;
 use uuid::Uuid;
 
 use auth::{
@@ -14,16 +19,11 @@ use auth::{
     types::{Email, Password},
 };
 use repository::{ModelManager, schema};
-use secrets::AppSecrets;
+use secrets::{AppSecrets, EncryptedPayload};
 
 use crate::{
     Error, Recipe, Result,
-    ai::{
-        AnyProviderCredentials, ConfigureProviders, Provider, ProviderCategory,
-        ProviderCredentials, UnconfiguredProviders,
-    },
     recipe::structs::recipe::{Category, Keyword},
-    types::NonEmptyString,
 };
 
 /// Represents a user in the system.
@@ -118,6 +118,52 @@ struct UserApiEndpointForInsert<'a> {
     user_id: Uuid,
     provider_id: i64,
     endpoint_url: &'a str,
+}
+
+#[derive(Queryable)]
+struct ProviderRow {
+    id: i64,
+    name: String,
+    key: Option<StoredKey>,
+    endpoint_url: Option<String>,
+}
+
+#[derive(Queryable)]
+struct StoredKey {
+    key_hint: String,
+    ciphertext: Vec<u8>,
+    nonce: Vec<u8>,
+    key_version: i16,
+}
+
+impl ProviderRow {
+    fn encrypted_key(&self) -> Option<EncryptedPayload> {
+        let key = self.key.as_ref()?;
+
+        Some(EncryptedPayload {
+            ciphertext: key.ciphertext.clone(),
+            nonce: key.nonce.clone(),
+            key_version: key.key_version.to_u16()?,
+            key_hint: key.key_hint.clone(),
+        })
+    }
+
+    fn credentials(&self) -> Result<Option<AnyProviderCredentials>> {
+        let endpoint = self
+            .endpoint_url
+            .as_deref()
+            .map(|url| NonEmptyString::try_from(url).map_err(|_| Error::EmptyInput))
+            .transpose()?;
+
+        Ok(match (self.encrypted_key(), endpoint) {
+            (None, None) => None,
+            (None, Some(endpoint)) => Some(ProviderCredentials::new_endpoint(&endpoint).into()),
+            (Some(key), None) => Some(ProviderCredentials::new_api_key(key).into()),
+            (Some(key), Some(endpoint)) => {
+                Some(ProviderCredentials::new_api_key_and_endpoint(key, &endpoint).into())
+            }
+        })
+    }
 }
 
 impl User {
@@ -422,7 +468,7 @@ impl User {
         &self,
         mm: &ModelManager,
         provider_category: &ProviderCategory,
-    ) -> Result<(ConfigureProviders, UnconfiguredProviders)> {
+    ) -> Result<(ConfiguredProviders, UnconfiguredProviders)> {
         let mut conn = mm.pool.get().await?;
 
         let configured = self
@@ -440,70 +486,35 @@ impl User {
         &self,
         conn: &mut AsyncPgConnection,
         provider_category: &ProviderCategory,
-    ) -> Result<ConfigureProviders> {
-        let rows: Vec<(i64, String, Option<String>, Option<String>)> = schema::api_providers::table
-            .inner_join(schema::api_provider_category::table)
-            .left_join(
-                schema::user_api_keys::table.on(schema::user_api_keys::provider_id
-                    .eq(schema::api_providers::id)
-                    .and(schema::user_api_keys::user_id.eq(self.id))),
-            )
-            .left_join(
-                schema::user_api_providers_endpoints::table.on(
-                    schema::user_api_providers_endpoints::provider_id
-                        .eq(schema::api_providers::id)
-                        .and(schema::user_api_providers_endpoints::user_id.eq(self.id)),
-                ),
-            )
-            .filter(schema::api_provider_category::name.eq(provider_category.as_str()))
-            .order(schema::api_providers::name)
+    ) -> Result<ConfiguredProviders> {
+        use schema::{
+            api_provider_category as cat, api_providers as p, user_api_keys as k,
+            user_api_providers_endpoints as e,
+        };
+
+        let rows: Vec<ProviderRow> = p::table
+            .inner_join(cat::table)
+            .left_join(k::table.on(k::provider_id.eq(p::id).and(k::user_id.eq(self.id))))
+            .left_join(e::table.on(e::provider_id.eq(p::id).and(e::user_id.eq(self.id))))
+            .filter(cat::name.eq(provider_category.as_str()))
+            .order(p::name)
             .select((
-                schema::api_providers::id,
-                schema::api_providers::name,
-                schema::user_api_keys::key_hint.nullable(),
+                p::id,
+                p::name,
+                (k::key_hint, k::ciphertext, k::nonce, k::key_version).nullable(),
                 schema::user_api_providers_endpoints::endpoint_url.nullable(),
             ))
             .load(conn)
             .await?;
 
         let mut map = BTreeMap::new();
-        for (provider_id, provider_name, key, endpoint) in rows {
-            let provider = Provider::new(provider_id, &provider_name);
-
-            match (key, endpoint) {
-                (None, None) => continue,
-                (None, Some(endpoint)) => {
-                    let endpoint: NonEmptyString = NonEmptyString::try_from(endpoint.as_str())
-                        .map_err(|_| Error::EmptyInput)?;
-
-                    map.insert(
-                        provider,
-                        ProviderCredentials::new_endpoint(&endpoint).into(),
-                    )
-                }
-                (Some(key), None) => {
-                    let key: NonEmptyString =
-                        NonEmptyString::try_from(key.as_str()).map_err(|_| Error::EmptyInput)?;
-
-                    map.insert(provider, ProviderCredentials::new_api_key(&key).into())
-                }
-
-                (Some(key), Some(endpoint)) => {
-                    let key: NonEmptyString =
-                        NonEmptyString::try_from(key.as_str()).map_err(|_| Error::EmptyInput)?;
-
-                    let endpoint: NonEmptyString = NonEmptyString::try_from(endpoint.as_str())
-                        .map_err(|_| Error::EmptyInput)?;
-
-                    map.insert(
-                        provider,
-                        ProviderCredentials::new_api_key_and_endpoint(&key, &endpoint).into(),
-                    )
-                }
-            };
+        for row in rows {
+            if let Some(credentials) = row.credentials()? {
+                map.insert(Provider::new(row.id, &row.name), credentials);
+            }
         }
 
-        Ok(map)
+        Ok(ConfiguredProviders::new(map))
     }
 
     async fn api_providers_not_configured(
@@ -573,7 +584,7 @@ impl User {
             })
             .await?;
 
-        let AnyProviderCredentials::ApiKeyOnly(key) = key else {
+        let AnyProviderCredentials::ApiKeyOnly(mut key) = key else {
             unreachable!("key is always returned");
         };
 
@@ -581,13 +592,12 @@ impl User {
             unreachable!("endpoint is always returned");
         };
 
-        let key = NonEmptyString::try_from(key.api_key.as_deref().unwrap_or_default())
-            .unwrap_or_else(|_| NonEmptyString::try_from("*****").unwrap());
+        let api_key = key.api_key.take().ok_or(Error::EmptyInput)?;
 
         let endpoint = NonEmptyString::try_from(endpoint.endpoint.as_deref().unwrap_or_default())
             .unwrap_or_else(|_| NonEmptyString::try_from("*****").unwrap());
 
-        Ok(ProviderCredentials::new_api_key_and_endpoint(&key, &endpoint).into())
+        Ok(ProviderCredentials::new_api_key_and_endpoint(api_key, &endpoint).into())
     }
 
     /// Update the API key and endpoint of a provider for the user.
@@ -635,9 +645,9 @@ impl User {
     ) -> Result<AnyProviderCredentials> {
         let key = key.as_ref();
         let key_hint = &key[key.len().saturating_sub(4)..];
-        let payload = secrets.encrypt_with_master_key(key, self.id)?;
+        let payload = secrets.encrypt_with_master_key(key, key_hint, self.id)?;
 
-        let key_hint: String = diesel::insert_into(schema::user_api_keys::table)
+        diesel::insert_into(schema::user_api_keys::table)
             .values(UserApiKeyForInsert {
                 user_id: self.id,
                 provider_id,
@@ -647,12 +657,10 @@ impl User {
                 key_hint,
             })
             .returning(schema::user_api_keys::key_hint)
-            .get_result(conn)
+            .execute(conn)
             .await?;
 
-        let key_hint = NonEmptyString::try_from(key_hint.as_str())
-            .unwrap_or_else(|_| NonEmptyString::try_from("*****").unwrap());
-        Ok(ProviderCredentials::new_api_key(&key_hint).into())
+        Ok(ProviderCredentials::new_api_key(payload).into())
     }
 
     /// Updates the API key of a provider for the user.

@@ -15,6 +15,7 @@ repository.workspace = true
 rust-version.workspace = true
 
 [dependencies]
+ai.workspace = true
 async-trait.workspace = true
 auth.workspace = true
 axum.workspace = true

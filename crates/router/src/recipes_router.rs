@@ -57,6 +57,10 @@ pub fn recipes_routes(state: &AppState) -> Router<AppState> {
         .layer(DefaultBodyLimit::max(FIFTY_MB))
         .route("/add", get(h::add::add_recipes_handler))
         .route(
+            "/add/digitise-dialog",
+            get(h::add::digitise_dialog_content_handler),
+        )
+        .route(
             "/add/import/api",
             post(h::add::add_recipe_import_api_handler),
         )

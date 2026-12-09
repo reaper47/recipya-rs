@@ -110,7 +110,12 @@ impl KeyRing {
     }
 
     /// Encrypts `plaintext` with the active key using AES-256-GCM.
-    pub fn encrypt(&self, plaintext: &str, user_id: Uuid) -> Result<EncryptedPayload> {
+    pub fn encrypt(
+        &self,
+        plaintext: &str,
+        key_hint: &str,
+        user_id: Uuid,
+    ) -> Result<EncryptedPayload> {
         let version = self.active_version;
         let key = self.active_key()?;
 
@@ -129,6 +134,7 @@ impl KeyRing {
             nonce: nonce.to_vec(),
             ciphertext,
             key_version: version,
+            key_hint: key_hint.into(),
         })
     }
 

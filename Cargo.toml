@@ -16,6 +16,7 @@ rust-version = "1.100.0"
 version = "0.1.0"
 
 [workspace.dependencies]
+ai = { path = "./crates/ai" }
 app = { path = "./crates/app" }
 async-stream = "0.3.6"
 async-trait = "0.1.92"

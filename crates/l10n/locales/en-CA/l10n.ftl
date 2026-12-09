@@ -16,6 +16,7 @@ settings = Settings
 shopping = Shopping
 login = Log in
 logout = Log out
+model = Model
 signup = Sign up
 unknown = Unknown
 of = of
@@ -463,12 +464,17 @@ raw-json-dialog-fetch-schema = Fetching schema…
 raw-json-dialog-fetch-wait = Please wait while schema is being fetched…
 
 add-digitise-dialog-title = Digitise recipes
-add-digitise-dialog-ai-tab-description = Digitise recipes using a large language model (AI).
+add-digitise-dialog-ai-tab-placeholder = Digitise recipes using a large language model (AI).
+add-digitise-dialog-ai-tab-setup = Set up an AI provider
+    .description = Recipe digitising uses a large language model (LLM) to turn your recipe into a structured format. To get started, connect an AI provider.
 add-digitise-dialog-ocr-tab-description = Digitise recipes using optical character recognition (OCR).
 
 bookmarklet-name = { -brand } Bookmarklet
     .data-tip = Simply drag this link to your bookmarks bar, and click the bookmark while on a recipe website. If a recipe schema downloads successfully, you can import it here.
 bookmarklet-description = You may also download recipe schema files directly using the { $bookmarklet }.
+
+ai-failed-client-init = Failed to initialise AI client. Please verify credentials for configured AI providers.
+llm-model-select = Choose a model
 
 ## Nutrition
 
@@ -496,6 +502,7 @@ nutrition-sources-dialog-last-updated = Last updated
 
 action-actions = Actions
 action-add = Add
+action-configure-ai-provider = Configure AI provider
 action-cancel = Cancel
 action-clear = Clear
 action-close = Close
