@@ -14,7 +14,7 @@ use test_harness::{
     HIDDEN_SSE_NOTIFICATION, assert_must_be_logged_in, assert_sse_message, build_server_sse,
 };
 
-type Result<T> = core::result::Result<T, Box<dyn std::error::Error>>;
+use crate::Result;
 
 const BASE_URI: &str = "/recipes/add/website";
 

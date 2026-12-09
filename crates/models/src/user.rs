@@ -1,8 +1,17 @@
+use std::collections::BTreeMap;
+
+use ai::provider::{
+    AnyProviderCredentials, ConfiguredProviders, Provider, ProviderCategory, ProviderCredentials,
+    UnconfiguredProviders,
+};
+use diesel::NullableExpressionMethods;
 use diesel::dsl::count_star;
 use diesel::prelude::*;
-use diesel_async::RunQueryDsl;
+use diesel_async::{AsyncConnection, AsyncPgConnection, RunQueryDsl};
 use jiff::tz::TimeZone;
+use num_traits::ToPrimitive;
 use serde::{Deserialize, Serialize};
+use support::types::nonempty::NonEmptyString;
 use uuid::Uuid;
 
 use auth::{
@@ -10,6 +19,7 @@ use auth::{
     types::{Email, Password},
 };
 use repository::{ModelManager, schema};
+use secrets::{AppSecrets, EncryptedPayload};
 
 use crate::{
     Error, Recipe, Result,
@@ -89,6 +99,71 @@ pub struct UserForAuth {
     pub token_salt: Uuid,
     pub is_remember_me: bool,
     pub is_admin: bool,
+}
+
+#[derive(Insertable)]
+#[diesel(table_name = schema::user_api_keys)]
+struct UserApiKeyForInsert<'a> {
+    user_id: Uuid,
+    provider_id: i64,
+    key_version: i16,
+    nonce: &'a [u8],
+    ciphertext: &'a [u8],
+    key_hint: &'a str,
+}
+
+#[derive(Insertable)]
+#[diesel(table_name = schema::user_api_providers_endpoints)]
+struct UserApiEndpointForInsert<'a> {
+    user_id: Uuid,
+    provider_id: i64,
+    endpoint_url: &'a str,
+}
+
+#[derive(Queryable)]
+struct ProviderRow {
+    id: i64,
+    name: String,
+    key: Option<StoredKey>,
+    endpoint_url: Option<String>,
+}
+
+#[derive(Queryable)]
+struct StoredKey {
+    key_hint: String,
+    ciphertext: Vec<u8>,
+    nonce: Vec<u8>,
+    key_version: i16,
+}
+
+impl ProviderRow {
+    fn encrypted_key(&self) -> Option<EncryptedPayload> {
+        let key = self.key.as_ref()?;
+
+        Some(EncryptedPayload {
+            ciphertext: key.ciphertext.clone(),
+            nonce: key.nonce.clone(),
+            key_version: key.key_version.to_u16()?,
+            key_hint: key.key_hint.clone(),
+        })
+    }
+
+    fn credentials(&self) -> Result<Option<AnyProviderCredentials>> {
+        let endpoint = self
+            .endpoint_url
+            .as_deref()
+            .map(|url| NonEmptyString::try_from(url).map_err(|_| Error::EmptyInput))
+            .transpose()?;
+
+        Ok(match (self.encrypted_key(), endpoint) {
+            (None, None) => None,
+            (None, Some(endpoint)) => Some(ProviderCredentials::new_endpoint(&endpoint).into()),
+            (Some(key), None) => Some(ProviderCredentials::new_api_key(key).into()),
+            (Some(key), Some(endpoint)) => {
+                Some(ProviderCredentials::new_api_key_and_endpoint(key, &endpoint).into())
+            }
+        })
+    }
 }
 
 impl User {
@@ -374,6 +449,7 @@ impl User {
         Ok(())
     }
 
+    /// Updates the user's timezone.
     pub async fn update_timezone(&self, mm: &ModelManager, new_tz: &TimeZone) -> Result<()> {
         use schema::user_settings::dsl::{timezone, user_id, user_settings};
 
@@ -383,6 +459,307 @@ impl User {
             .set(timezone.eq(name))
             .execute(&mut mm.pool.get().await?)
             .await?;
+
+        Ok(())
+    }
+
+    /// Gets the API providers configured and not configured by the user.
+    pub async fn api_providers(
+        &self,
+        mm: &ModelManager,
+        provider_category: &ProviderCategory,
+    ) -> Result<(ConfiguredProviders, UnconfiguredProviders)> {
+        let mut conn = mm.pool.get().await?;
+
+        let configured = self
+            .api_providers_configured(&mut conn, provider_category)
+            .await?;
+
+        let unconfigured = self
+            .api_providers_not_configured(&mut conn, provider_category)
+            .await?;
+
+        Ok((configured, unconfigured))
+    }
+
+    async fn api_providers_configured(
+        &self,
+        conn: &mut AsyncPgConnection,
+        provider_category: &ProviderCategory,
+    ) -> Result<ConfiguredProviders> {
+        use schema::{
+            api_provider_category as cat, api_providers as p, user_api_keys as k,
+            user_api_providers_endpoints as e,
+        };
+
+        let rows: Vec<ProviderRow> = p::table
+            .inner_join(cat::table)
+            .left_join(k::table.on(k::provider_id.eq(p::id).and(k::user_id.eq(self.id))))
+            .left_join(e::table.on(e::provider_id.eq(p::id).and(e::user_id.eq(self.id))))
+            .filter(cat::name.eq(provider_category.as_str()))
+            .order(p::name)
+            .select((
+                p::id,
+                p::name,
+                (k::key_hint, k::ciphertext, k::nonce, k::key_version).nullable(),
+                schema::user_api_providers_endpoints::endpoint_url.nullable(),
+            ))
+            .load(conn)
+            .await?;
+
+        let mut map = BTreeMap::new();
+        for row in rows {
+            if let Some(credentials) = row.credentials()? {
+                map.insert(Provider::new(row.id, &row.name), credentials);
+            }
+        }
+
+        Ok(ConfiguredProviders::new(map))
+    }
+
+    async fn api_providers_not_configured(
+        &self,
+        conn: &mut AsyncPgConnection,
+        provider_category: &ProviderCategory,
+    ) -> Result<UnconfiguredProviders> {
+        let rows: Vec<(i64, String)> = schema::api_providers::table
+            .inner_join(schema::api_provider_category::table)
+            .left_join(
+                schema::user_api_keys::table.on(schema::user_api_keys::provider_id
+                    .eq(schema::api_providers::id)
+                    .and(schema::user_api_keys::user_id.eq(self.id))),
+            )
+            .left_join(
+                schema::user_api_providers_endpoints::table.on(
+                    schema::user_api_providers_endpoints::provider_id
+                        .eq(schema::api_providers::id)
+                        .and(schema::user_api_providers_endpoints::user_id.eq(self.id)),
+                ),
+            )
+            .filter(schema::api_provider_category::name.eq(provider_category.as_str()))
+            .filter(
+                schema::user_api_keys::id
+                    .is_null()
+                    .and(schema::user_api_providers_endpoints::id.is_null()),
+            )
+            .order(schema::api_providers::name)
+            .select((schema::api_providers::id, schema::api_providers::name))
+            .load(conn)
+            .await?;
+
+        Ok(rows
+            .into_iter()
+            .map(|(id, name)| Provider::new(id, &name))
+            .collect())
+    }
+
+    /// Encrypts and adds the API key and endpoint of a provider for the user.
+    ///
+    /// It is basically a convenient function that calls [`configure_api_provider_with_endpoint`]
+    /// and [`configure_api_provider_with_key`].
+    ///
+    /// # Panics
+    ///
+    /// An unwrap is called when creating a [`NonEmptyString`] from the string "*****".
+    /// However, the operation will never fail because the string is not empty.
+    pub async fn configure_api_provider_with_key_and_endpoint(
+        &self,
+        conn: &mut AsyncPgConnection,
+        secrets: &AppSecrets,
+        provider_id: i64,
+        key: &NonEmptyString,
+        endpoint: &NonEmptyString,
+    ) -> Result<AnyProviderCredentials> {
+        let (key, endpoint) = conn
+            .transaction::<_, Error, _>(async |conn| {
+                let key = self
+                    .configure_api_provider_with_key(conn, secrets, provider_id, key)
+                    .await?;
+
+                let endpoint = self
+                    .configure_api_provider_with_endpoint(conn, provider_id, endpoint)
+                    .await?;
+
+                Ok((key, endpoint))
+            })
+            .await?;
+
+        let AnyProviderCredentials::ApiKeyOnly(mut key) = key else {
+            unreachable!("key is always returned");
+        };
+
+        let AnyProviderCredentials::EndpointOnly(endpoint) = endpoint else {
+            unreachable!("endpoint is always returned");
+        };
+
+        let api_key = key.api_key.take().ok_or(Error::EmptyInput)?;
+
+        let endpoint = NonEmptyString::try_from(endpoint.endpoint.as_deref().unwrap_or_default())
+            .unwrap_or_else(|_| NonEmptyString::try_from("*****").unwrap());
+
+        Ok(ProviderCredentials::new_api_key_and_endpoint(api_key, &endpoint).into())
+    }
+
+    /// Update the API key and endpoint of a provider for the user.
+    pub async fn reconfigure_api_provider_with_key_and_endpoint(
+        &self,
+        mm: &ModelManager,
+        secrets: &AppSecrets,
+        provider_id: i64,
+        key: &NonEmptyString,
+        endpoint: &NonEmptyString,
+    ) -> Result<AnyProviderCredentials> {
+        let mut conn = mm.pool.get().await?;
+
+        let creds = conn
+            .transaction::<_, Error, _>(async |conn| {
+                self.delete_provider(conn, provider_id).await?;
+                let creds = self
+                    .configure_api_provider_with_key_and_endpoint(
+                        conn,
+                        secrets,
+                        provider_id,
+                        key,
+                        endpoint,
+                    )
+                    .await?;
+                Ok(creds)
+            })
+            .await?;
+
+        Ok(creds)
+    }
+
+    /// Encrypts and adds the API key of a provider for the user.
+    ///
+    /// # Panics
+    ///
+    /// An unwrap is called when creating a [`NonEmptyString`] from the string "*****".
+    /// However, the operation will never fail because the string is not empty.
+    pub async fn configure_api_provider_with_key(
+        &self,
+        conn: &mut AsyncPgConnection,
+        secrets: &AppSecrets,
+        provider_id: i64,
+        key: &NonEmptyString,
+    ) -> Result<AnyProviderCredentials> {
+        let key = key.as_ref();
+        let key_hint = &key[key.len().saturating_sub(4)..];
+        let payload = secrets.encrypt_with_master_key(key, key_hint, self.id)?;
+
+        diesel::insert_into(schema::user_api_keys::table)
+            .values(UserApiKeyForInsert {
+                user_id: self.id,
+                provider_id,
+                key_version: payload.key_version.to_i16().unwrap_or(1),
+                nonce: &payload.nonce,
+                ciphertext: &payload.ciphertext,
+                key_hint,
+            })
+            .returning(schema::user_api_keys::key_hint)
+            .execute(conn)
+            .await?;
+
+        Ok(ProviderCredentials::new_api_key(payload).into())
+    }
+
+    /// Updates the API key of a provider for the user.
+    pub async fn reconfigure_api_provider_with_key(
+        &self,
+        mm: &ModelManager,
+        secrets: &AppSecrets,
+        provider_id: i64,
+        key: &NonEmptyString,
+    ) -> Result<AnyProviderCredentials> {
+        let mut conn = mm.pool.get().await?;
+
+        let creds = conn
+            .transaction::<_, Error, _>(async |conn| {
+                self.delete_provider(conn, provider_id).await?;
+                let creds = self
+                    .configure_api_provider_with_key(conn, secrets, provider_id, key)
+                    .await?;
+                Ok(creds)
+            })
+            .await?;
+
+        Ok(creds)
+    }
+
+    /// Adds the API endpoint of a provider for the user.
+    ///
+    /// # Panics
+    ///
+    /// An unwrap is called when creating a [`NonEmptyString`] from the string "*****".
+    /// However, the operation will never fail because the string is not empty.
+    pub async fn configure_api_provider_with_endpoint(
+        &self,
+        conn: &mut AsyncPgConnection,
+        provider_id: i64,
+        endpoint: &NonEmptyString,
+    ) -> Result<AnyProviderCredentials> {
+        let endpoint: String = diesel::insert_into(schema::user_api_providers_endpoints::table)
+            .values(UserApiEndpointForInsert {
+                user_id: self.id,
+                provider_id,
+                endpoint_url: endpoint.as_ref(),
+            })
+            .returning(schema::user_api_providers_endpoints::endpoint_url)
+            .get_result(conn)
+            .await?;
+
+        let endpoint = NonEmptyString::try_from(endpoint.as_str())
+            .unwrap_or_else(|_| NonEmptyString::try_from("*****").unwrap());
+        Ok(ProviderCredentials::new_endpoint(&endpoint).into())
+    }
+
+    /// Updates the API endpoint of a provider for the user.
+    pub async fn reconfigure_api_provider_with_endpoint(
+        &self,
+        mm: &ModelManager,
+        provider_id: i64,
+        endpoint: &NonEmptyString,
+    ) -> Result<AnyProviderCredentials> {
+        let mut conn = mm.pool.get().await?;
+
+        let creds = conn
+            .transaction::<_, Error, _>(async |conn| {
+                self.delete_provider(conn, provider_id).await?;
+                let creds = self
+                    .configure_api_provider_with_endpoint(conn, provider_id, endpoint)
+                    .await?;
+                Ok(creds)
+            })
+            .await?;
+
+        Ok(creds)
+    }
+
+    /// Deletes the user's configured provider.
+    pub async fn delete_provider(
+        &self,
+        conn: &mut AsyncPgConnection,
+        provider_id: i64,
+    ) -> Result<()> {
+        diesel::delete(
+            schema::user_api_keys::table.filter(
+                schema::user_api_keys::user_id
+                    .eq(self.id)
+                    .and(schema::user_api_keys::provider_id.eq(provider_id)),
+            ),
+        )
+        .execute(conn)
+        .await?;
+
+        diesel::delete(
+            schema::user_api_providers_endpoints::table.filter(
+                schema::user_api_providers_endpoints::user_id
+                    .eq(self.id)
+                    .and(schema::user_api_providers_endpoints::provider_id.eq(provider_id)),
+            ),
+        )
+        .execute(conn)
+        .await?;
 
         Ok(())
     }

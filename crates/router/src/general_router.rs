@@ -1,7 +1,7 @@
 use axum::Router;
 use axum::extract::DefaultBodyLimit;
 use axum::middleware::from_fn_with_state;
-use axum::routing::{get, post};
+use axum::routing::{delete, get, post};
 
 use app::state::AppState;
 
@@ -15,6 +15,15 @@ pub fn general_routes(state: &AppState) -> Router<AppState> {
         .route("/download", get(h::download_handler))
         .route("/fetch", get(h::fetch_handler))
         .route("/paper-sizes", get(h::paper_sizes_handler))
+        .route("/providers/ai", get(h::providers_ai_handler))
+        .route(
+            "/providers/api-keys",
+            post(h::providers_api_keys_post_handler),
+        )
+        .route(
+            "/providers/api-keys/{provider_id}",
+            delete(h::providers_api_keys_delete_handler).put(h::providers_api_keys_put_handler),
+        )
         .route("/search-suggestions", get(h::search_suggestions_handler))
         .route("/sse", get(h::sse_handler))
         .route(

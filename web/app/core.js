@@ -1,5 +1,5 @@
 let currentMode = {
-  select: false
+  select: false,
 };
 
 document.addEventListener("htmx:afterSettle", () => {
@@ -648,25 +648,122 @@ function focusListItemInput(li) {
 }
 
 function switchShoppingList(list_id) {
-  document.querySelectorAll('#shopping-lists li, #shopping-lists-mobile li').forEach((el) => el.classList.remove('bg-base-300'));
-  document.getElementById(`shopping-list-sidebar-${list_id}`).classList.add('bg-base-300')
-  document.getElementById(`shopping-list-sidebar-mobile-${list_id}`).classList.add('bg-base-300')
-  document.getElementById('selected-shopping-list-id').value = `${list_id}`;
-  closeShoppingSidebar()
+  document
+    .querySelectorAll("#shopping-lists li, #shopping-lists-mobile li")
+    .forEach((el) => el.classList.remove("bg-base-300"));
+  document
+    .getElementById(`shopping-list-sidebar-${list_id}`)
+    .classList.add("bg-base-300");
+  document
+    .getElementById(`shopping-list-sidebar-mobile-${list_id}`)
+    .classList.add("bg-base-300");
+  document.getElementById("selected-shopping-list-id").value = `${list_id}`;
+  closeShoppingSidebar();
 }
 
 function addNewShoppingList() {
-  document.querySelectorAll("#shopping-lists, #shopping-lists-mobile").forEach((list) => {
-    Array.from(list.children).forEach((item) => item.classList.remove('bg-base-300'));
-    list.firstElementChild.classList.add('bg-base-300');
-  });
+  document
+    .querySelectorAll("#shopping-lists, #shopping-lists-mobile")
+    .forEach((list) => {
+      Array.from(list.children).forEach((item) =>
+        item.classList.remove("bg-base-300"),
+      );
+      list.firstElementChild.classList.add("bg-base-300");
+    });
 }
 
 function closeShoppingSidebar() {
-  document.getElementById('side-drawer-nav').checked = false;
+  document.getElementById("side-drawer-nav").checked = false;
 }
 
 function closeShoppingSidebarAndExportPopover() {
   document.getElementById("shopping-list-copy-popover").hidePopover();
   closeShoppingSidebar();
+}
+
+function switchAiProviderConfig(event) {
+  event.target.nextElementSibling
+    .querySelectorAll("form")
+    .forEach((el) => {
+      const isActive = el.dataset.provider === event.target.value;
+      el.classList.toggle("hidden", !isActive);
+
+      const input = el.querySelector("input[type='password'],input[type='text']");
+      input.disabled = !isActive;
+      if (isActive) {
+        input.focus();
+      }
+    });
+
+  event.target.nextElementSibling.querySelectorAll("button").forEach((btn) => {
+    btn.classList.remove("hidden");
+  });
+}
+
+function cancelSwitchAiProviderConfig(event) {
+  const parentDiv = event.target.closest("div.grid");
+
+  parentDiv.querySelector("select").value = "";
+
+  parentDiv.querySelectorAll("[data-provider]").forEach((el) => {
+    el.value = "";
+    el.classList.add("hidden");
+  });
+
+  parentDiv.lastElementChild.querySelectorAll("button").forEach((btn) => {
+    btn.classList.add("hidden");
+  });
+}
+
+document.body.addEventListener("providers-changed", () => {
+  if (window.location.pathname === "/recipes/add") {
+    htmx.ajax("GET", "/recipes/add", { target: "#content", swap: "innerHTML" });
+  }
+});
+
+function submitNewAiProviderConfig(event) {
+  Array.from(
+    event.target.closest("div.grid").querySelectorAll("[data-provider]"),
+  )
+    .find((el) => !el.classList.contains("hidden"))
+    .closest("form")
+    .requestSubmit();
+}
+
+function editConfiguredProvider(event) {
+  const formDiv = event.target.closest("div");
+  formDiv.classList.add("hidden");
+  formDiv.previousElementSibling.classList.remove("hidden");
+}
+
+function cancelConfigureProvider(event) {
+  const formDiv = event.target.closest("div.form-container");
+  formDiv.classList.add("hidden");
+  formDiv.nextElementSibling.classList.remove("hidden");
+}
+
+function openSettingsTab(event, activeTab = "recipes") {
+  event.target.closest("dialog").close();
+
+  document.getElementById("settings-dialog-content").addEventListener(
+    "htmx:afterSettle",
+    () => {
+      document
+        .querySelectorAll("#settings-blocks > *")
+        .forEach((c) => {
+          c.classList.add("hidden");
+        });
+
+      const tabs = document.querySelectorAll("a.setting-tab");
+      tabs.forEach((c) => {
+        c.classList.remove("menu-active");
+      })
+      document.getElementById(`settings-${activeTab}-tab`).classList.add("menu-active");
+      document.getElementById("settings-connections")?.classList.remove("hidden");
+      document.getElementById("settings-dialog").show();
+    },
+    { once: true }
+  );
+
+  htmx.ajax("GET", "/settings", { target: "#settings-dialog-content" });
 }

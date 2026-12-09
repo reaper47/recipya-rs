@@ -11,7 +11,7 @@ use tokio::sync::OnceCell;
 use url::Url;
 use uuid::Uuid;
 
-use config::{Config, States};
+use config::{AppEnvState, Config, States};
 use repository::{DbPool, MIGRATIONS, ModelManager, build_db_url_from_env, make_db_pool};
 
 type Result<T> = core::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
@@ -43,15 +43,19 @@ pub fn db_url() -> &'static String {
 
 /// Provides a default config for the tests.
 pub fn default_config() -> Config {
+    setup_env();
+
+    let mut states = States::default();
+    states.app_env = AppEnvState::Test;
+
     Config {
         base_url: "http://localhost:8078".into(),
         database_url: db_url().clone(),
-        states: States::default(),
+        states,
     }
 }
 
 fn test_database_url() -> String {
-    setup_env();
     format!("{}/recipya_test", build_db_url_from_env())
 }
 
@@ -63,7 +67,7 @@ fn test_database_url() -> String {
 pub fn setup_env() {
     let _ = dotenvy::dotenv();
 
-    // SAFETY:
+    // SAFETY: `std::env::set_var` is unsound if another thread reads or writes the environment concurrently.
     unsafe {
         std::env::set_var("APP_ENV", "test");
     }

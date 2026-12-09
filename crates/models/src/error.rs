@@ -36,6 +36,8 @@ pub enum Error {
     #[from]
     Scraper(recipya_scraper::Error),
     #[from]
+    Secrets(secrets::Error),
+    #[from]
     Repository(repository::Error),
     #[from]
     Reqwest(reqwest::Error),

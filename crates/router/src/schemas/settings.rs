@@ -2,6 +2,7 @@ use jiff::tz::TimeZone;
 use serde::{Deserialize, Serialize};
 
 use models::export::ExportType;
+use url::Url;
 
 /// Represents the payload for setting paper sizes.
 #[derive(Deserialize, Serialize)]
@@ -68,4 +69,13 @@ pub struct BoldIngredientsPayload {
 pub struct NutritionSourcePayload {
     #[serde(rename = "nutrition-source")]
     pub nutrition_source: String,
+}
+
+/// Payload for the credentials of a provider.
+#[derive(Deserialize, Serialize)]
+pub struct ProviderCredentialsForm {
+    #[serde(rename = "provider-id")]
+    pub provider_id: i64,
+    pub key: Option<String>,
+    pub endpoint: Option<Url>,
 }

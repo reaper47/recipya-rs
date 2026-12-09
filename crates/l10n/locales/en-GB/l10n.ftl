@@ -404,9 +404,9 @@ manual-recipe-card-image-alt = Writing on a piece of paper with a traditional pe
 manual-recipe-card-description = Add a new recipe by filling out its content manually.
 manual-recipe-card-fill-in = Fill in
 
-scan-card-title = Scan
+scan-card-title = Digitise
 scan-card-image-alt = A cellphone used as a camera.
-scan-card-description = Upload the image files or PDF of the recipe you want to add or take a picture using your device's camera.
+scan-card-description = Upload image files or a PDF of the recipe you want to add, or take a picture using your device's camera to digitise an analog recipe.
 scan-card-dialog-title = Scan recipe
 scan-card-dialog-description = Select your recipe's images ordered by page or a recipe document in the PDF format.
 
@@ -429,7 +429,7 @@ import-apps-card-file-formats = File formats
 import-apps-card-search =
     .placeholder = Search an application
 
-import-recipes-dialog-title = Import Recipes
+import-recipes-dialog-title = Import recipes
 import-recipes-dialog-software = Software
 import-recipes-dialog-app = Choose an application
     .placeholder = Pick an application
@@ -486,6 +486,7 @@ action-clear = Clear
 action-close = Close
 action-copy = Copy
 action-delete = Delete
+action-digitise = Digitise
 action-download = Download
 action-duplicate = Duplicate
 action-edit = Edit

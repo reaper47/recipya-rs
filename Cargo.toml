@@ -16,6 +16,7 @@ rust-version = "1.100.0"
 version = "0.1.0"
 
 [workspace.dependencies]
+ai = { path = "./crates/ai" }
 app = { path = "./crates/app" }
 async-stream = "0.3.6"
 async-trait = "0.1.92"
@@ -59,6 +60,7 @@ router = { path = "./crates/router" }
 rustls = { version = "0.23.46", default-features = false, features = ["ring"] }
 schema-org = { path = "./crates/schema-org", default-features = false }
 scraper = "0.29.0"
+secrets = { path = "./crates/secrets" }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 strum = { version = "0.28.0", features = ["derive"] }
@@ -77,6 +79,7 @@ uuid = { version = "1.29.3", features = ["fast-rng", "serde", "v4"] }
 validator = { version = "0.21.0", features = ["derive"] }
 whatlang = "0.16.4"
 winnow = "1.0.5"
+zeroize = { version = "1.9.2", features = ["zeroize_derive"] }
 zip = "9.7.0"
 
 [workspace.metadata.tasks]
