@@ -57,7 +57,7 @@ regex = "1.13.2"
 repository = { path = "./crates/repository" }
 reqwest = { version = "0.13.5", features = ["form", "json"] }
 router = { path = "./crates/router" }
-rustls = { version = "0.23.46", default-features = false, features = ["ring"] }
+rustls = { version = "0.23.48" }
 schema-org = { path = "./crates/schema-org", default-features = false }
 scraper = "0.29.0"
 secrets = { path = "./crates/secrets" }
