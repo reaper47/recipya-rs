@@ -617,3 +617,5 @@ shopping-list-single-title = Գնումների ցանկ
 recipes-page = Ռեցեպտների էջ
 keyboard-shortcuts-select-all-recipes = Ընտրել բոլոր բաղադրատոմսերը (ընտրության ռեժիմ)
 keyboard-shortcuts-select-range-recipes = Ընտրեք բաղադրատոմսերի մի հատված (ընտրության ռեժիմ)
+translations = Թարգմանություններ
+help-improve-translations = Օգնեք բարելավել թարգմանությունները։

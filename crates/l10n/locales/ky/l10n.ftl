@@ -617,3 +617,5 @@ shopping-list-single-title = Сатып алуулар тизмеси
 recipes-page = Рецепттер беті
 keyboard-shortcuts-select-all-recipes = Бардык рецепттерди тандоо (тандоо режими)
 keyboard-shortcuts-select-range-recipes = Рецепттердин диапазонун тандаңыз (тандоо режимі)
+translations = котормолор
+help-improve-translations = Жүгүртүүлөрдү жакшыртууга жардам берүү.

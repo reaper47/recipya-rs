@@ -617,3 +617,5 @@ shopping-list-single-title = Inkopielys
 recipes-page = Reseppagina
 keyboard-shortcuts-select-all-recipes = Kies al resepte (keuzemodus)
 keyboard-shortcuts-select-range-recipes = Kies ’n reeks resepte (keusemodus)
+translations = Vertalings
+help-improve-translations = Help om vertalings te verbeter.

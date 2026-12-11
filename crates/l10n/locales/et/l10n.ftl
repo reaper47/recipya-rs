@@ -617,3 +617,5 @@ shopping-list-single-title = Ostunimekirjastus
 recipes-page = Retseptide leht
 keyboard-shortcuts-select-all-recipes = Vali kõik retseptid (valikurežiim)
 keyboard-shortcuts-select-range-recipes = Valige retseptide vahemik (valikurežiim)
+translations = Tõlked
+help-improve-translations = Aita tõlkeid parandada.

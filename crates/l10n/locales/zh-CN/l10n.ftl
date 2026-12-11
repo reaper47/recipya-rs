@@ -612,3 +612,5 @@ shopping-list-single-title = 购物清单
 recipes-page = 食谱页面
 keyboard-shortcuts-select-all-recipes = 选择所有食谱（选择模式）
 keyboard-shortcuts-select-range-recipes = 选择一批食谱（选择模式）
+translations = 翻译
+help-improve-translations = 帮助改进翻译。

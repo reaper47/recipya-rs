@@ -126,6 +126,7 @@ mod tests_settings {
                 r#"<div id="settings-admin" class="hidden p-3 md:max-h-96">"#,
                 r#"<div id="settings-account" class="hidden p-3 md:max-h-96">"#,
                 r#"<div id="settings-about" class="hidden p-3 md:p-0 md:pr-4 hidden">"#,
+                r#"<a href="https://translate.recipya.ca/" target="_blank" rel="noopener noreferrer"><img alt="Help improve translations." src="https://img.shields.io/badge/Translations-Help improve translations.-blue?logo=mozilla&amp;logoColor=white"></a>"#,
             ],
         );
         Ok(())

@@ -617,3 +617,5 @@ shopping-list-single-title = Lista zakupów
 recipes-page = Strona z przepisami
 keyboard-shortcuts-select-all-recipes = Zaznacz wszystkie przepisy (tryb zaznaczania)
 keyboard-shortcuts-select-range-recipes = Zaznacz zakres przepisów (tryb zaznaczania)
+translations = Tłumaczenia
+help-improve-translations = Pomóż ulepszyć tłumaczenia.

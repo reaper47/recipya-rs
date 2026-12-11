@@ -617,3 +617,5 @@ shopping-list-single-title = Bevásárlólista
 recipes-page = Receptek oldala
 keyboard-shortcuts-select-all-recipes = Minden recept kijelölése (kijelölési mód)
 keyboard-shortcuts-select-range-recipes = Receptek egy tartományának kijelölése (kijelölési mód)
+translations = Fordítások
+help-improve-translations = Segítsen javítani a fordításokat.

@@ -612,3 +612,5 @@ shopping-list-single-title = Danh sách mua sắm
 recipes-page = Trang công thức
 keyboard-shortcuts-select-all-recipes = Chọn tất cả công thức (chế độ chọn)
 keyboard-shortcuts-select-range-recipes = Chọn một khoảng công thức (chế độ chọn)
+translations = Bản dịch
+help-improve-translations = Giúp cải thiện các bản dịch.

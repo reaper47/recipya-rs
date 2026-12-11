@@ -617,3 +617,5 @@ shopping-list-single-title = ಖರೀದಿ ಪಟ್ಟಿ
 recipes-page = ಪಾಕವಿಧಾನಗಳ ಪುಟ
 keyboard-shortcuts-select-all-recipes = ಎಲ್ಲಾ ರೆಸಿಪಿಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ (ಆಯ್ಕೆ ಮೋಡ್)
 keyboard-shortcuts-select-range-recipes = ರೆಸಿಪಿಗಳ ವ್ಯಾಪ್ತಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ (ಆಯ್ಕೆ ಮೋಡ್)
+translations = ಅನುವಾದಗಳು
+help-improve-translations = ಅನುವಾದಗಳನ್ನು ಸುಧಾರಿಸಲು ಸಹಾಯ ಮಾಡಿ.

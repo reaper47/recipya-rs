@@ -617,3 +617,5 @@ shopping-list-single-title = Lista da compra
 recipes-page = Páxina de receitas
 keyboard-shortcuts-select-all-recipes = Selecciónar todas as receitas (modo de selección)
 keyboard-shortcuts-select-range-recipes = Seleccione un intervalo de receitas (modo de selección)
+translations = Traducións
+help-improve-translations = Axuda a mellorar as traducións.

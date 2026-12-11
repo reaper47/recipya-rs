@@ -617,3 +617,5 @@ shopping-list-single-title = Сауда тізімі
 recipes-page = Рецепттер парағы
 keyboard-shortcuts-select-all-recipes = Барлық рецепттерді таңдау (таңдау режимі)
 keyboard-shortcuts-select-range-recipes = Рецепттер ауқымын таңдау (таңдау режимі)
+translations = Аудармалар
+help-improve-translations = Аудармаларды жақсартуға көмектесіңіз.

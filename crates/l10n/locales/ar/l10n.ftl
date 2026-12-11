@@ -619,3 +619,5 @@ shopping-list-single-title = قائمة التسوق
 recipes-page = صفحة الوصفات
 keyboard-shortcuts-select-all-recipes = تحديد جميع الوصفات (وضع التحديد)
 keyboard-shortcuts-select-range-recipes = حدد نطاقًا من الوصفات (وضع التحديد)
+translations = الترجمات
+help-improve-translations = ساعد في تحسين الترجمات.

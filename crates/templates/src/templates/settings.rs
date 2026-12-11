@@ -1226,6 +1226,9 @@ fn settings_about(data: &Data, messages: &Messages) -> Markup {
                 a href="https://github.com/reaper47/recipya" target="_blank" {
                     img alt="Github repo" src="https://img.shields.io/github/stars/reaper47/recipya-rs?style=social&label=Star on Github";
                 }
+                a href="https://translate.recipya.ca/" target="_blank" rel="noopener noreferrer" {
+                    img alt=(messages.help_improve_translations()) src={ "https://img.shields.io/badge/" (messages.translations()) "-" (messages.help_improve_translations()) "-blue?logo=mozilla&logoColor=white" };
+                }
             }
             div class="divider m-0" {}
             div class="flex justify-between items-center text-sm" {

@@ -617,3 +617,5 @@ shopping-list-single-title = ஷாப்பிங் பட்டியல்
 recipes-page = சமையல் பக்கம்
 keyboard-shortcuts-select-all-recipes = அனைத்து சமையல்களையும் தேர்ந்தெடுக்கவும் (தேர்வு நிலை)
 keyboard-shortcuts-select-range-recipes = சமையல்களின் வரம்பைத் தேர்ந்தெடுக்கவும் (தேர்வு நிலை)
+translations = மொழிபெயர்ப்புகள்
+help-improve-translations = மொழிபெயர்ப்புகளை மேம்படுத்த உதவுங்கள்.

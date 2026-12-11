@@ -617,3 +617,5 @@ shopping-list-single-title = Λίστα αγορών
 recipes-page = Σελίδα συνταγών
 keyboard-shortcuts-select-all-recipes = Επιλογή όλων των συνταγών (λειτουργία επιλογής)
 keyboard-shortcuts-select-range-recipes = Επιλέξτε ένα εύρος συνταγών (λειτουργία επιλογής)
+translations = Μεταφράσεις
+help-improve-translations = Βοηθήστε στη βελτίωση των μεταφράσεων.

@@ -617,3 +617,5 @@ shopping-list-single-title = ഷോപ്പിങ് ലിസ്റ്റ്
 recipes-page = പാചകക്കുറിപ്പുകൾ പേജ്
 keyboard-shortcuts-select-all-recipes = എല്ലാ റെസിപ്പികളും തിരഞ്ഞെടുക്കുക (തിരഞ്ഞെടുപ്പ് മോഡ്)
 keyboard-shortcuts-select-range-recipes = റെസിപ്പികളുടെ ഒരു പരിധി തിരഞ്ഞെടുക്കുക (തിരഞ്ഞെടുപ്പ് മോഡ്)
+translations = പരിഭാഷകൾ
+help-improve-translations = തർജ്ജമകൾ മെച്ചപ്പെടുത്താൻ സഹായിക്കുക.

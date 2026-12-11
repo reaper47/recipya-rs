@@ -617,3 +617,5 @@ shopping-list-single-title = Inköpslista
 recipes-page = Recept sida
 keyboard-shortcuts-select-all-recipes = Välj alla recept (markeringsläge)
 keyboard-shortcuts-select-range-recipes = Välj ett intervall av recept (markeringsläge)
+translations = Översättningar
+help-improve-translations = Hjälp till att förbättra översättningarna.

@@ -617,3 +617,5 @@ shopping-list-single-title = Lenane la ho reka
 recipes-page = Leqephe la diphatsa tsa lijo
 keyboard-shortcuts-select-all-recipes = Khetha liresepe tsohle (mokhoa o khethiloeng)
 keyboard-shortcuts-select-range-recipes = Khetha karolo ea liresepe (mokhoa oa ho khetha)
+translations = Liphetolelo
+help-improve-translations = Thusa ho ntlafatsa liphetolelo.
