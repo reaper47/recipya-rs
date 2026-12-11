@@ -617,3 +617,5 @@ shopping-list-single-title = Alış-veriş siyahısı
 recipes-page = Reseptlər səhifəsi
 keyboard-shortcuts-select-all-recipes = Bütün reseptləri seç (seçim rejimi)
 keyboard-shortcuts-select-range-recipes = Reseptlərin diapazonunu seçin (seçim rejimi)
+translations = Tərcümələr
+help-improve-translations = Tərcümələrin yaxşılaşdırılmasına kömək edin.

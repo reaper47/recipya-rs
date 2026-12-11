@@ -617,3 +617,5 @@ shopping-list-single-title = Orodha ya ununuzi
 recipes-page = Ukurasa wa mapishi
 keyboard-shortcuts-select-all-recipes = Chagua mapishi yote (hali ya kuchagua)
 keyboard-shortcuts-select-range-recipes = Chagua masafa ya mapishi (hali ya kuchagua)
+translations = Tafsiri
+help-improve-translations = Kusaidia kuboresha tafsiri.

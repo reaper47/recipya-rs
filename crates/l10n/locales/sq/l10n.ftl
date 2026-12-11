@@ -617,3 +617,5 @@ shopping-list-single-title = Listë blerjesh
 recipes-page = Faqja e recetave
 keyboard-shortcuts-select-all-recipes = Përzgjidh të gjitha recetat (modaliteti i përzgjedhjes)
 keyboard-shortcuts-select-range-recipes = Zgjidhni një interval receta (modaliteti i përzgjedhjes)
+translations = Përkthime
+help-improve-translations = Ndihmoni në përmirësimin e përkthimeve.

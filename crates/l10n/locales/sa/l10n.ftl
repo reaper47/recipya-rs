@@ -612,3 +612,5 @@ shopping-list-single-title = खरीदारी सूची
 recipes-page = व्यंजन पृष्ठ
 keyboard-shortcuts-select-all-recipes = सभी रेसिपी चुनें (चयन मोड)
 keyboard-shortcuts-select-range-recipes = रेसिपी की एक सीमा चुनें (चयन मोड)
+translations = अनुवाद
+help-improve-translations = अनुवादों को बेहतर बनाने में सहायता करें।

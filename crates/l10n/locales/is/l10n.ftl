@@ -617,3 +617,5 @@ shopping-list-single-title = Innkaupalisti
 recipes-page = Uppskriftasíða
 keyboard-shortcuts-select-all-recipes = Veldu allar uppskriftir (valstilling)
 keyboard-shortcuts-select-range-recipes = Veldu svið uppskrifta (valstilling)
+translations = Þýðingar
+help-improve-translations = Hjálpaðu til við að bæta þýðingar.

@@ -617,3 +617,5 @@ shopping-list-single-title = Indkøbsliste
 recipes-page = Opskriftsside
 keyboard-shortcuts-select-all-recipes = Vælg alle opskrifter (vælgemåde)
 keyboard-shortcuts-select-range-recipes = Vælg et interval af opskrifter (vælgemåde)
+translations = Oversættelser
+help-improve-translations = Hjælp med at forbedre oversættelser.

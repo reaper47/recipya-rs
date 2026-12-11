@@ -617,3 +617,5 @@ shopping-list-single-title = Pirkumu saraksts
 recipes-page = Receptu lapa
 keyboard-shortcuts-select-all-recipes = Atlasīt visas receptes (izvēles režīms)
 keyboard-shortcuts-select-range-recipes = Atlasiet recepšu diapazonu (izvēles režīms)
+translations = Tulkojumi
+help-improve-translations = Palīdziet uzlabot tulkojumus.

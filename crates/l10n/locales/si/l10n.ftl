@@ -617,3 +617,5 @@ shopping-list-single-title = මිලදී ගැනීම් ලැයිස�
 recipes-page = වට්ටෝරු පිටුව
 keyboard-shortcuts-select-all-recipes = සියලුම වට්ටෝරු තෝරන්න (තෝරාගැනීමේ මාදිලිය)
 keyboard-shortcuts-select-range-recipes = වටපිටාවක් තෝරන්න (තෝරාගැනීමේ මාදිලිය)
+translations = පරිවර්තන
+help-improve-translations = පරිවර්තන වැඩිදියුණු කිරීමට උපකාර කරන්න.

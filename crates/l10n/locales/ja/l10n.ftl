@@ -612,3 +612,5 @@ shopping-list-single-title = ショッピングリスト
 recipes-page = レシピページ
 keyboard-shortcuts-select-all-recipes = すべてのレシピを選択 (選択モード)
 keyboard-shortcuts-select-range-recipes = レシピの範囲を選択 (選択モード)
+translations = 翻訳
+help-improve-translations = 翻訳の改善にご協力ください。

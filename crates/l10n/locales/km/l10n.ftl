@@ -612,3 +612,5 @@ shopping-list-single-title = បញ្ជីទិញទំនិញ
 recipes-page = ទំព័រវិធីធ្វើម្ហូប
 keyboard-shortcuts-select-all-recipes = ជ្រើសរើសរូបមន្តទាំងអស់ (របៀបជ្រើសរើស)
 keyboard-shortcuts-select-range-recipes = ជ្រើសរើសជួរនៃរូបមន្ត (របៀបជ្រើសរើស)
+translations = ការបកប្រែ
+help-improve-translations = ជួយកែលម្អការបកប្រែ។

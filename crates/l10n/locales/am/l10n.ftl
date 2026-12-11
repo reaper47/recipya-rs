@@ -617,3 +617,5 @@ shopping-list-single-title = የግዢ ዝርዝር
 recipes-page = የምግብ መቀመጫዎች ገጽ
 keyboard-shortcuts-select-all-recipes = ሁሉንም ሪሴፖች ይምረጡ (የመምረጥ ሁነታ)
 keyboard-shortcuts-select-range-recipes = የሬሲፒዎችን ክልል ይምረጡ (የመምረጫ ሁነታ)
+translations = ትርጉሞች
+help-improve-translations = ትርጉሞችን ለማሻሻል ይረዱ።

@@ -766,3 +766,5 @@ update-div-last-checked-at = Last checked: { $date }
 update-div-last-updated-at = Last updated: { $date }
 update-div-read-release-notes = Read the { $link }
 update-div-release-notes = release notes
+translations = Translations
+help-improve-translations = Help improve translations.

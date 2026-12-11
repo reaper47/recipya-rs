@@ -617,3 +617,5 @@ shopping-list-single-title = Список за пазарување
 recipes-page = Страница со рецепти
 keyboard-shortcuts-select-all-recipes = Избери ги сите рецепти (режим на избор)
 keyboard-shortcuts-select-range-recipes = Изберете опсег на рецепти (режим на избор)
+translations = Преводи
+help-improve-translations = Помогнете да се подобрат преводите.

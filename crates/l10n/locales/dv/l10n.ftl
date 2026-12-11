@@ -617,3 +617,5 @@ shopping-list-single-title = ޝޮޕިންގ ލިސްޓް
 recipes-page = ރެސިޕީ ޞަފުޙާ
 keyboard-shortcuts-select-all-recipes = ހުރިހާ ރެސިޕީތައް ހޮވާ (ހޮވުމުގެ މޯޑް)
 keyboard-shortcuts-select-range-recipes = ރެސިޕީތަކުގެ ދާއިރާއެއް ހޮވާ (ހޮވުމުގެ މޯޑް)
+translations = ތަރުޖަމާތައް
+help-improve-translations = ތަރުޖަމާތައް ރަނގަޅުކުރުމަށް އެހީވެއްޖެއް.

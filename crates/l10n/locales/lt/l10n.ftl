@@ -617,3 +617,5 @@ shopping-list-single-title = Prekių sąrašas
 recipes-page = receptų puslapis
 keyboard-shortcuts-select-all-recipes = Pasirinkti visus receptus (parinkimo režimas)
 keyboard-shortcuts-select-range-recipes = Pasirinkite receptų intervalą (parinkties režimas)
+translations = Vertimai
+help-improve-translations = Padėkite tobulinti vertimus.

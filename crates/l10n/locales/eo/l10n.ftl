@@ -617,3 +617,5 @@ shopping-list-single-title = Aĉetlisto
 recipes-page = Recepta paĝo
 keyboard-shortcuts-select-all-recipes = Elektu ĉiujn receptojn (elektomodo)
 keyboard-shortcuts-select-range-recipes = Elektu gamon da receptoj (elektomodo)
+translations = Tradukoj
+help-improve-translations = Helpu plibonigi tradukojn.

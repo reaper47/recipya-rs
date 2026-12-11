@@ -617,3 +617,5 @@ shopping-list-single-title = Список покупок
 recipes-page = Сторінка рецептів
 keyboard-shortcuts-select-all-recipes = Вибрати всі рецепти (режим вибору)
 keyboard-shortcuts-select-range-recipes = Вибрати діапазон рецептів (режим вибору)
+translations = Переклади
+help-improve-translations = Допоможіть покращити переклади.

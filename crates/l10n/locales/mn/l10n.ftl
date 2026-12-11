@@ -617,3 +617,5 @@ shopping-list-single-title = Худалдааны жагсаалт
 recipes-page = Жорын хуудас
 keyboard-shortcuts-select-all-recipes = Бүх жорыг сонгох (сонгох горим)
 keyboard-shortcuts-select-range-recipes = Жорын хүрээг сонгоно уу (сонголтын горим)
+translations = Орчуулгууд
+help-improve-translations = Орчуулгуудыг сайжруулахад тусална уу.

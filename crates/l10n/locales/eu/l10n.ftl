@@ -617,3 +617,5 @@ shopping-list-single-title = Erosketa-zerrenda
 recipes-page = Errezeten orria
 keyboard-shortcuts-select-all-recipes = Hautatu errezeta guztiak (hautatzeko modua)
 keyboard-shortcuts-select-range-recipes = Hautatu errezeten tartea (hautaketa-modua)
+translations = Itzulpenak
+help-improve-translations = Lagundu itzulpenak hobetzen.
