@@ -700,6 +700,7 @@ diesel::table! {
         timezone -> Text,
         paper_size_id -> Int2,
         language_id -> Int8,
+        provider_credentials_source_user_id -> Nullable<Uuid>,
     }
 }
 
@@ -849,7 +850,6 @@ diesel::joinable!(user_settings -> languages (language_id));
 diesel::joinable!(user_settings -> measurement_systems (measurement_system_id));
 diesel::joinable!(user_settings -> nutrition_sources (nutrition_source_id));
 diesel::joinable!(user_settings -> themes (selected_theme));
-diesel::joinable!(user_settings -> users (user_id));
 diesel::joinable!(user_states -> users (user_id));
 diesel::joinable!(users_categories -> categories (category_id));
 diesel::joinable!(users_categories -> users (user_id));

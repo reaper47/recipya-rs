@@ -228,6 +228,19 @@ async fn prepare_router(config: Config) -> Result<(Router<()>, AppState)> {
     Ok((app, state))
 }
 
+/// Replaces the server's auth cookie so subsequent requests are made as `user`.
+pub fn login_as(server: &mut TestServer, user: &User) -> Result<()> {
+    let token = generate_access_token(&user.id)?;
+
+    let mut cookie = Cookie::new(AUTH_TOKEN, token);
+    cookie.set_http_only(true);
+    cookie.set_path("/");
+
+    server.clear_cookies();
+    server.add_cookie(cookie);
+    Ok(())
+}
+
 /// Asserts that the user cannot access the specified URI.
 pub async fn assert_must_be_logged_in(method: Method, uri: &str) -> Result<()> {
     let (server, _) = build_server_anonymous(default_config()).await?;

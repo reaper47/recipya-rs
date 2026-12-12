@@ -79,3 +79,10 @@ pub struct ProviderCredentialsForm {
     pub key: Option<String>,
     pub endpoint: Option<Url>,
 }
+
+/// Represents the payload for setting the 'Use admin credentials' setting.
+#[derive(Deserialize, Serialize)]
+pub struct UseAdminCredentialsPayload {
+    #[serde(rename = "apply-for-all")]
+    pub apply_for_all: Option<String>,
+}

@@ -1,4 +1,4 @@
-use axum::routing::{get, post};
+use axum::routing::{delete, get, post};
 use axum::{Router, middleware};
 
 use app::state::AppState;
@@ -22,6 +22,18 @@ pub fn settings_routes(state: &AppState) -> Router<AppState> {
         )
         .route("/language", post(h::language_post_handler))
         .route("/nutrition/source", post(h::set_nutrition_source_handler))
+        .route(
+            "/providers/api-keys",
+            post(h::providers_api_keys_post_handler),
+        )
+        .route(
+            "/providers/api-keys/{provider_id}",
+            delete(h::providers_api_keys_delete_handler).put(h::providers_api_keys_put_handler),
+        )
+        .route(
+            "/providers/use-admin-credentials",
+            post(h::providers_use_admin_credentials_post_handler),
+        )
         .route("/paper-size", post(h::set_paper_size_handler))
         .route(
             "/theme-default",

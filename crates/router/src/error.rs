@@ -18,6 +18,7 @@ pub type Result<T> = core::result::Result<T, Error>;
 #[derive(Debug, From)]
 pub enum Error {
     // Auth
+    AdminOnly,
     ConfirmForbidden,
     ConfirmInvalidToken,
     DeleteUser,
@@ -91,10 +92,10 @@ impl Error {
     /// Determines the HTTP status code and corresponding client error based on the current error state.
     pub fn client_status_and_error(&self) -> (StatusCode, ClientError) {
         use self::Error::{
-            BadTimeFormat, ConfirmForbidden, ConfirmInvalidToken, DeleteForbidden, EntityExists,
-            EntityNotFound, FailParse, FileExists, Form, Gone, InvalidClaims, InvalidPayload,
-            InvalidQuery, LoginFailUsernameNotFound, LogoutFail, LogoutForbidden, Model, NoToken,
-            NoUser, PwdNotMatching, UserNotAdmin,
+            AdminOnly, BadTimeFormat, ConfirmForbidden, ConfirmInvalidToken, DeleteForbidden,
+            EntityExists, EntityNotFound, FailParse, FileExists, Form, Gone, InvalidClaims,
+            InvalidPayload, InvalidQuery, LoginFailUsernameNotFound, LogoutFail, LogoutForbidden,
+            Model, NoToken, NoUser, PwdNotMatching, UserNotAdmin,
         };
 
         match self {
@@ -135,7 +136,7 @@ impl Error {
             ),
             Form => (StatusCode::BAD_REQUEST, ClientError::FormError),
             Gone => (StatusCode::GONE, ClientError::Gone),
-            InvalidClaims => (StatusCode::UNAUTHORIZED, ClientError::Unauthorized),
+            AdminOnly | InvalidClaims => (StatusCode::UNAUTHORIZED, ClientError::Unauthorized),
             NoUser => (
                 StatusCode::INTERNAL_SERVER_ERROR,
                 ClientError::EntityNotFound {

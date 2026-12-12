@@ -38,6 +38,17 @@ CREATE TABLE IF NOT EXISTS user_api_providers_endpoints (
 );
 
 ---
+--- Alterations
+---
+
+ALTER TABLE user_settings
+ADD COLUMN IF NOT EXISTS provider_credentials_source_user_id uuid NULL REFERENCES users (id) ON DELETE SET NULL;
+
+ALTER TABLE user_settings
+ADD CONSTRAINT user_settings_credentials_source_not_self
+    CHECK (provider_credentials_source_user_id IS DISTINCT FROM user_id);
+
+---
 --- Triggers
 ---
 CREATE TRIGGER update_users_updated_at

@@ -11,7 +11,7 @@ use tokio::sync::OnceCell;
 use url::Url;
 use uuid::Uuid;
 
-use config::{AppEnvState, Config, States};
+use config::{AppEnvState, Config};
 use repository::{DbPool, MIGRATIONS, ModelManager, build_db_url_from_env, make_db_pool};
 
 type Result<T> = core::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
@@ -45,13 +45,13 @@ pub fn db_url() -> &'static String {
 pub fn default_config() -> Config {
     setup_env();
 
-    let mut states = States::default();
-    states.app_env = AppEnvState::Test;
-
     Config {
         base_url: "http://localhost:8078".into(),
         database_url: db_url().clone(),
-        states,
+        states: config::States {
+            app_env: AppEnvState::Test,
+            ..Default::default()
+        },
     }
 }
 

@@ -1,3 +1,4 @@
+use diesel::dsl::exists;
 use diesel::prelude::*;
 use diesel::{Identifiable, Queryable, Selectable, SelectableHelper};
 use diesel_async::RunQueryDsl;
@@ -12,7 +13,7 @@ use crate::paper::{PaperSize, PaperSizes};
 use crate::theme::Theme;
 use crate::{Error, Result};
 
-/// Represents a user's settings in the database.
+/// A row of the user's preferences stored in the `user_settings` table.
 #[allow(dead_code)]
 #[derive(Clone, Debug, Queryable, Identifiable, Selectable)]
 #[diesel(table_name = schema::user_settings)]
@@ -33,8 +34,10 @@ struct UserSetting {
     selected_theme: i32,
     paper_size_id: i16,
     timezone: String,
+    provider_credentials_source_user_id: Option<Uuid>,
 }
 
+/// A user's settings with related data resolved into domain types.
 #[derive(Debug, Eq, PartialEq)]
 pub struct UserSettingDetails {
     pub user_id: Uuid,
@@ -50,6 +53,16 @@ pub struct UserSettingDetails {
     pub paper_size_id: i16,
     pub paper_sizes: PaperSizes,
     pub timezone: TimeZone,
+    pub provider: ProviderSettings,
+}
+
+/// Describes whose provider credentials a user relies on, and who relies on theirs.
+#[derive(Debug, Default, Eq, PartialEq)]
+pub struct ProviderSettings {
+    /// Owner of the credentials this user uses. Equals `user_id` when using their own.
+    pub provider_credentials_source_user_id: Uuid,
+    pub uses_shared_credentials: bool,
+    pub users_depend_for_credentials: bool,
 }
 
 impl Default for UserSettingDetails {
@@ -68,6 +81,7 @@ impl Default for UserSettingDetails {
             paper_size_id: 0,
             paper_sizes: PaperSizes::default(),
             timezone: TimeZone::UTC,
+            provider: ProviderSettings::default(),
         }
     }
 }
@@ -75,6 +89,8 @@ impl Default for UserSettingDetails {
 impl UserSettingDetails {
     /// Retrieves the user settings for the given user ID from the database.
     pub async fn get(mm: &ModelManager, user_id: Uuid) -> Result<Self> {
+        use schema::user_settings::dsl as s;
+
         let mut conn = mm.pool.get().await?;
 
         let settings: UserSetting = schema::user_settings::table
@@ -105,7 +121,15 @@ impl UserSettingDetails {
             .first(&mut conn)
             .await?;
 
+        let users_depend_for_credentials: bool = diesel::select(exists(
+            s::user_settings.filter(s::provider_credentials_source_user_id.eq(user_id)),
+        ))
+        .get_result(&mut conn)
+        .await?;
+
         drop(conn);
+
+        let source_id = settings.provider_credentials_source_user_id;
 
         Ok(Self {
             user_id,
@@ -121,6 +145,11 @@ impl UserSettingDetails {
             paper_size_id: settings.paper_size_id,
             paper_sizes: PaperSize::get_all(mm).await?,
             timezone: TimeZone::get(&settings.timezone).unwrap_or(TimeZone::UTC),
+            provider: ProviderSettings {
+                provider_credentials_source_user_id: source_id.unwrap_or(user_id),
+                uses_shared_credentials: source_id.is_some(),
+                users_depend_for_credentials,
+            },
         })
     }
 

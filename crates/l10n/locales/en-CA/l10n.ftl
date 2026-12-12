@@ -42,6 +42,10 @@ column-value = Value
 
 country-usa = United States of America
 
+## General
+
+admin-only = Operation only permitted by the administrator.
+
 ## Pages
 
 recipes-page = Recipes page
@@ -140,6 +144,7 @@ toast-http-client-failed = Could not create HTTP client.
 toast-download-token-not-found = Failed to find download token.
 toast-components-failed = Error fetching components.
 toast-paper-sizes-failed = Failed to fetch paper sizes.
+toast-bold-ingredients-failed = Failed to set bold ingredients state.
 toast-fetch-url-failed = Could not fetch URL.
 toast-invalid-url = Invalid URL
 toast-export-file-open-failed = Failed to open export file.
@@ -173,6 +178,7 @@ toast-users-fetch-settings-failed = Error fetching user settings.
 toast-users-fetch-users-failed = Failed to fetch users.
 toast-users-fetch-user-failed = Failed to fetch user.
 toast-users-not-found = User not found.
+toast-user-get-owner-failed = Failed to get the user's owner.
 
 ## Toasts: recipes
 
@@ -795,4 +801,7 @@ update-div-read-release-notes = Read the { $link }
 update-div-release-notes = release notes
 
 ## Providers
+apply-for-all-users = Apply for all users
+    .description-ai-providers = Use the same credentials of all configured providers for all users.
 provider-reconfigured = Provider credentials have been updated.
+use-admin-credentials-for-providers = The administrator has set the credentials for your providers.

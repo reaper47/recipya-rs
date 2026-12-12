@@ -352,6 +352,34 @@ impl User {
         Ok(count)
     }
 
+    /// Updates the `use_admin_credentials_providers` setting for all users.
+    ///
+    /// The caller must be the administrator.
+    pub async fn update_use_admin_credentials_providers(
+        &self,
+        mm: &ModelManager,
+        use_admin_credentials: bool,
+    ) -> Result<()> {
+        use schema::user_settings::dsl::{
+            provider_credentials_source_user_id, user_id, user_settings,
+        };
+        use schema::users::dsl as u;
+
+        if !self.is_admin {
+            return Err(Error::AdminOnly);
+        }
+
+        diesel::update(
+            user_settings
+                .filter(user_id.ne_all(u::users.filter(u::is_admin.eq(true)).select(u::id))),
+        )
+        .set(provider_credentials_source_user_id.eq(use_admin_credentials.then_some(self.id)))
+        .execute(&mut mm.pool.get().await?)
+        .await?;
+
+        Ok(())
+    }
+
     /// Updates the user's preference on whether to bold ingredients in instructions.
     pub async fn update_bold_ingredients(
         &self,
@@ -464,28 +492,47 @@ impl User {
     }
 
     /// Gets the API providers configured and not configured by the user.
+    ///
+    /// It returns the configured and unconfigured providers belonging to the owner.
     pub async fn api_providers(
         &self,
         mm: &ModelManager,
         provider_category: &ProviderCategory,
-    ) -> Result<(ConfiguredProviders, UnconfiguredProviders)> {
+    ) -> Result<(Uuid, (ConfiguredProviders, UnconfiguredProviders))> {
         let mut conn = mm.pool.get().await?;
 
+        let owner_id = self.provider_credentials_owner_id(&mut conn).await?;
+
         let configured = self
-            .api_providers_configured(&mut conn, provider_category)
+            .api_providers_configured(&mut conn, provider_category, owner_id)
             .await?;
 
         let unconfigured = self
-            .api_providers_not_configured(&mut conn, provider_category)
+            .api_providers_not_configured(&mut conn, provider_category, owner_id)
             .await?;
 
-        Ok((configured, unconfigured))
+        Ok((owner_id, (configured, unconfigured)))
+    }
+
+    async fn provider_credentials_owner_id(&self, conn: &mut AsyncPgConnection) -> Result<Uuid> {
+        use schema::user_settings::dsl as s;
+
+        let source: Option<Uuid> = s::user_settings
+            .filter(s::user_id.eq(self.id))
+            .select(s::provider_credentials_source_user_id)
+            .first::<Option<Uuid>>(conn)
+            .await
+            .optional()?
+            .flatten();
+
+        Ok(source.unwrap_or(self.id))
     }
 
     async fn api_providers_configured(
         &self,
         conn: &mut AsyncPgConnection,
         provider_category: &ProviderCategory,
+        user_owner_id: Uuid,
     ) -> Result<ConfiguredProviders> {
         use schema::{
             api_provider_category as cat, api_providers as p, user_api_keys as k,
@@ -494,8 +541,8 @@ impl User {
 
         let rows: Vec<ProviderRow> = p::table
             .inner_join(cat::table)
-            .left_join(k::table.on(k::provider_id.eq(p::id).and(k::user_id.eq(self.id))))
-            .left_join(e::table.on(e::provider_id.eq(p::id).and(e::user_id.eq(self.id))))
+            .left_join(k::table.on(k::provider_id.eq(p::id).and(k::user_id.eq(user_owner_id))))
+            .left_join(e::table.on(e::provider_id.eq(p::id).and(e::user_id.eq(user_owner_id))))
             .filter(cat::name.eq(provider_category.as_str()))
             .order(p::name)
             .select((
@@ -521,19 +568,20 @@ impl User {
         &self,
         conn: &mut AsyncPgConnection,
         provider_category: &ProviderCategory,
+        user_owner_id: Uuid,
     ) -> Result<UnconfiguredProviders> {
         let rows: Vec<(i64, String)> = schema::api_providers::table
             .inner_join(schema::api_provider_category::table)
             .left_join(
                 schema::user_api_keys::table.on(schema::user_api_keys::provider_id
                     .eq(schema::api_providers::id)
-                    .and(schema::user_api_keys::user_id.eq(self.id))),
+                    .and(schema::user_api_keys::user_id.eq(user_owner_id))),
             )
             .left_join(
                 schema::user_api_providers_endpoints::table.on(
                     schema::user_api_providers_endpoints::provider_id
                         .eq(schema::api_providers::id)
-                        .and(schema::user_api_providers_endpoints::user_id.eq(self.id)),
+                        .and(schema::user_api_providers_endpoints::user_id.eq(user_owner_id)),
                 ),
             )
             .filter(schema::api_provider_category::name.eq(provider_category.as_str()))

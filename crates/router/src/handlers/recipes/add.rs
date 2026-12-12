@@ -68,11 +68,11 @@ pub async fn digitise_dialog_content_handler(
     State(state): State<AppState>,
 ) -> Result<impl IntoResponse> {
     let env = state.config.read().await.states.app_env;
-    let (providers, _) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
+    let (owner_id, (providers, _)) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
 
     let ai_client: Arc<dyn AiClient> = match env {
         AppEnvState::Dev | AppEnvState::Prod => {
-            match RealAiClient::new(&providers, &state.secrets, user.id).await {
+            match RealAiClient::new(&providers, &state.secrets, owner_id).await {
                 Ok(c) => Arc::new(c),
                 Err(err) => {
                     let toast = ToastCtx::<AuthenticatedState>::new(&state, user.id, &messages);
