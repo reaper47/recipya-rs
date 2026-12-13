@@ -1,0 +1,3 @@
+CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_user_settings_provider_credentials_source_user_id
+ON user_settings (provider_credentials_source_user_id)
+WHERE provider_credentials_source_user_id IS NOT NULL;

@@ -115,7 +115,7 @@ impl TestDb {
         ensure_template_exists(&admin_url).await?;
 
         {
-            let conn = make_db_pool(&admin_url).await?;
+            let conn = make_db_pool(&admin_url, false).await?;
             sql_query(format!("DROP DATABASE IF EXISTS \"{db_name}\";"))
                 .execute(&mut conn.get().await?)
                 .await?;
@@ -135,7 +135,7 @@ impl TestDb {
                     .expect("failed to run migrations");
             })
             .await
-            .expect("Migration task failed");
+            .expect("migration task failed for db");
         }
 
         let mut config = config.unwrap_or_default();
@@ -160,7 +160,7 @@ fn admin_database_url() -> String {
 /// Assisted by Claude *Sonnet 5* because I struggled with deleting schemas
 /// without user intervention to prevent database bloat.
 async fn sweep_stale_test_databases(admin_url: &str) -> Result<()> {
-    let pool = make_db_pool(admin_url).await?;
+    let pool = make_db_pool(admin_url, false).await?;
     let mut conn = pool.get().await?;
 
     sql_query(format!("SELECT pg_advisory_lock({DB_SWEEP_LOCK_ID})"))
@@ -204,7 +204,7 @@ async fn sweep_stale_test_databases(admin_url: &str) -> Result<()> {
 /// Assisted by Claude *Sonnet 5* because I struggled understanding why so many tests were
 /// failing randomly while refactoring the tests to drastically improve the time it takes to run them.
 async fn ensure_template_exists(admin_url: &str) -> Result<()> {
-    let pool = make_db_pool(admin_url).await?;
+    let pool = make_db_pool(admin_url, false).await?;
     let mut conn = pool.get().await?;
 
     sql_query(format!("SELECT pg_advisory_lock({TEMPLATE_LOCK_ID})"))

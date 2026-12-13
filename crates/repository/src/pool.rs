@@ -33,9 +33,15 @@ impl DbPool {
 }
 
 /// Creates and initializes a `PostgreSQL` connection pool.
-pub async fn make_db_pool(database_url: &str) -> Result<DbPool, bb8::RunError> {
+pub async fn make_db_pool(
+    database_url: &str,
+    apply_migrations: bool,
+) -> Result<DbPool, bb8::RunError> {
     let mut config = ManagerConfig::<PgConn>::default();
-    config.custom_setup = Box::new(|url| establish(url).boxed());
+    config.custom_setup = Box::new(move |url| {
+        let url = url.to_owned();
+        async move { establish(&url, apply_migrations).await }.boxed()
+    });
 
     let manager = AsyncDieselConnectionManager::<PgConn>::new_with_config(database_url, config);
     let pool = bb8::Pool::builder().max_size(20).build(manager).await?;
@@ -98,13 +104,18 @@ pub fn create_database_if_not_exists(
 }
 
 /// Establishes a connection to the `PostgreSQL` database and applies migrations.
-async fn establish(database_url: &str) -> ConnectionResult<AsyncPgConnection> {
-    diesel::PgConnection::establish(database_url)
-        .expect("error connecting to database")
-        .run_pending_migrations(MIGRATIONS)
-        .unwrap_or_else(|err| {
-            panic!("migrations should have been applied for {database_url}: {err}")
-        });
+async fn establish(
+    database_url: &str,
+    apply_migrations: bool,
+) -> ConnectionResult<AsyncPgConnection> {
+    if apply_migrations {
+        diesel::PgConnection::establish(database_url)
+            .expect("error connecting to database")
+            .run_pending_migrations(MIGRATIONS)
+            .unwrap_or_else(|err| {
+                panic!("migrations should have been applied for {database_url}: {err}")
+            });
+    }
 
     if database_url.contains("localhost") || database_url.contains("host.docker.internal") {
         let (client, connection) =

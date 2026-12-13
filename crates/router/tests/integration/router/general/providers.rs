@@ -169,7 +169,7 @@ mod ai {
                 &[
                     &format!(r#"<div class="py-2">{CONFIGURED_HEADING}{ADMIN_NOTICE}"#),
                     &format!(
-                        r#"<ul class="list bg-base-100 rounded-box shadow-md"><li class="list-row">{ROW_NAME}{MASKED_CREDENTIALS}</div>{EDIT_FORM}<div class="join join-vertical pt-1 float-right lg:join-horizontal">{EDIT_CANCEL_BUTTON}{EDIT_SUBMIT_BUTTON}</div></form></div></li></ul>"#
+                        r#"<ul class="list bg-base-100 rounded-box shadow-md"><li class="list-row"><div class="text-4xl font-thin opacity-30 tabular-nums">1</div><div class="list-col-grow"><div>Anthropic</div><div class="description"><div id="provider-credentials-1" class="text-xs uppercase font-semibold opacity-60"><p>API key: *****obye</p></div></div></div></li></ul>"#
                     ),
                 ],
             );

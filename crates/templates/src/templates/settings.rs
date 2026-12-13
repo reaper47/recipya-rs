@@ -1376,24 +1376,16 @@ fn configured_providers(
                                 }
                             }
                         }
-                        div class="form-container w-full hidden p-0" {
-                            form hx-put={ "/settings/providers/api-keys/" (id) }
-                                hx-target="previous div.description"
-                                hx-target={ "#provider-credentials-" (id) }
-                                hx-on::after-request="if (event.detail.successful) cancelConfigureProvider(event)" {
-                                input type="hidden" name="provider-id" value=(id);
-                                (anyprovider_to_html(messages, credentials))
-                                div class="join join-vertical pt-1 float-right lg:join-horizontal" {
-                                    button type="button" class="btn btn-sm btn-error join-item" onclick="cancelConfigureProvider(event)" {
-                                        (icons::x_mark())
-                                    }
-                                    button type="submit" class="btn btn-sm btn-success join-item" {
-                                        (icons::check())
-                                    }
+                        @if is_admin || !settings.provider.uses_shared_credentials {
+                            div class="form-container w-full hidden p-0" {
+                                form hx-put={ "/settings/providers/api-keys/" (id) }
+                                    hx-target="previous div.description"
+                                    hx-target={ "#provider-credentials-" (id) }
+                                    hx-on::after-request="if (event.detail.successful) cancelConfigureProvider(event)" {
+                                    input type="hidden" name="provider-id" value=(id);
+                                    (anyprovider_to_html(messages, credentials))
                                 }
                             }
-                        }
-                        @if is_admin || !settings.provider.uses_shared_credentials {
                             (configured_provider_actions(messages, provider))
                         }
                     }
