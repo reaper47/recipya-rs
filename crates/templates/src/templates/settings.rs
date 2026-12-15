@@ -4,7 +4,7 @@ use maud::{Markup, PreEscaped, html};
 use strum::IntoEnumIterator;
 
 use ai::provider::{
-    AnyProviderCredentials, ConfiguredProviders, CredentialComponents, Provider,
+    AnyProviderCredentials, ConfiguredProviders, CredentialComponents, Provider, SupportedProvider,
     UnconfiguredProviders,
 };
 use config::{DemoState, States};
@@ -1523,6 +1523,22 @@ fn unconfigured_providers(messages: &Messages, unconfigured: UnconfiguredProvide
                                     input required type="password" class="input input-sm rounded border p-2 mb-1" name="key" placeholder=(messages.api_key()) autocomplete="off" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other";
                                     input required type="text" class="input input-sm rounded border p-2" name="endpoint" placeholder=(messages.endpoint_url()) autocomplete="off" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other";
                                 },
+                            }
+                            p .pt-2 {
+                                @match c.name() {
+                                    SupportedProvider::Anthropic => (PreEscaped(messages.where_to_fetch_anthropic_credentials().to_string())),
+                                    SupportedProvider::DeepSeek => (PreEscaped(messages.where_to_fetch_deepseek_credentials().to_string())),
+                                    SupportedProvider::Fireworks => (PreEscaped(messages.where_to_fetch_fireworks_credentials().to_string())),
+                                    SupportedProvider::Gemini => (PreEscaped(messages.where_to_fetch_gemini_credentials().to_string())),
+                                    SupportedProvider::GitHubCopilot => (PreEscaped(messages.where_to_fetch_githubcopilot_credentials().to_string())),
+                                    SupportedProvider::LlamaCpp |
+                                    SupportedProvider::Ollama |
+                                    SupportedProvider::Omlx => {},
+                                    SupportedProvider::OllamaCloud => (PreEscaped(messages.where_to_fetch_ollamacloud_credentials().to_string())),
+                                    SupportedProvider::OpenAI => (PreEscaped(messages.where_to_fetch_openai_credentials().to_string())),
+                                    SupportedProvider::Together => (PreEscaped(messages.where_to_fetch_together_credentials().to_string())),
+                                    SupportedProvider::Xai => (PreEscaped(messages.where_to_fetch_xai_credentials().to_string())),
+                                }
                             }
                         }
                     }

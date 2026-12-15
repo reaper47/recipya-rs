@@ -43,16 +43,51 @@ mod ai {
     }
 
     fn api_key_form(id: u32) -> String {
-        format!("{}{KEY_INPUT}</form>", form_open(id))
+        let visit = match id {
+            1 => {
+                r#"<p class="pt-2">Visit the <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic dashboard</a> to generate an API key.</p>"#
+            }
+            2 => {
+                r#"<p class="pt-2">Visit the <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek dashboard</a> to generate an API key.</p>"#
+            }
+            3 => {
+                r#"<p class="pt-2">Visit the <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks dashboard</a> to generate an API key.</p>"#
+            }
+            4 => {
+                r#"<p class="pt-2">Visit the <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI dashboard</a> to generate an API key.</p>"#
+            }
+            5 => {
+                r#"<p class="pt-2">Visit your <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub settings</a> to generate a personal access token.</p>"#
+            }
+            8 => {
+                r#"<p class="pt-2">Visit the <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama dashboard</a> to generate an API key.</p>"#
+            }
+            10 => {
+                r#"<p class="pt-2">Visit the <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI dashboard</a> to generate an API key.</p>"#
+            }
+            11 => {
+                r#"<p class="pt-2">Visit the <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together dashboard</a> to generate an API key.</p>"#
+            }
+            12 => {
+                r#"<p class="pt-2">Visit the <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI dashboard</a> to generate an API key.</p>"#
+            }
+            _ => unreachable!("api_key_form visit: {}", id),
+        };
+
+        format!(r"{}{KEY_INPUT}{visit}</form>", form_open(id))
     }
 
     fn endpoint_form(id: u32) -> String {
-        format!("{}{ENDPOINT_INPUT}</form>", form_open(id))
+        let visit = match id {
+            6 | 7 => r#"<p class="pt-2"></p>"#,
+            _ => unreachable!("endpoint_for visit: {}", id),
+        };
+        format!("{}{ENDPOINT_INPUT}{visit}</form>", form_open(id))
     }
 
     fn key_and_endpoint_form(id: u32) -> String {
         format!(
-            "{}{KEY_INPUT_WITH_MARGIN}{ENDPOINT_INPUT}</form>",
+            r#"{}{KEY_INPUT_WITH_MARGIN}{ENDPOINT_INPUT}<p class="pt-2"></p></form>"#,
             form_open(id)
         )
     }
@@ -168,9 +203,7 @@ mod ai {
                 &res,
                 &[
                     &format!(r#"<div class="py-2">{CONFIGURED_HEADING}{ADMIN_NOTICE}"#),
-                    &format!(
-                        r#"<ul class="list bg-base-100 rounded-box shadow-md"><li class="list-row"><div class="text-4xl font-thin opacity-30 tabular-nums">1</div><div class="list-col-grow"><div>Anthropic</div><div class="description"><div id="provider-credentials-1" class="text-xs uppercase font-semibold opacity-60"><p>API key: *****obye</p></div></div></div></li></ul>"#
-                    ),
+                    r#"<ul class="list bg-base-100 rounded-box shadow-md"><li class="list-row"><div class="text-4xl font-thin opacity-30 tabular-nums">1</div><div class="list-col-grow"><div>Anthropic</div><div class="description"><div id="provider-credentials-1" class="text-xs uppercase font-semibold opacity-60"><p>API key: *****obye</p></div></div></div></li></ul>"#,
                 ],
             );
             assert_not_in_html(&res, &[UNCONFIGURED_HEADING])?;

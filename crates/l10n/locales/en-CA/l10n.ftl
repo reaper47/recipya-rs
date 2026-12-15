@@ -467,7 +467,7 @@ raw-json-dialog-preview = Preview
 raw-json-dialog-fetching = Fetching…
 raw-json-dialog-schema = Schema
 raw-json-dialog-fetch-schema = Fetching schema…
-raw-json-dialog-fetch-wait = Please wait while schema is being fetched…
+raw-json-dialog-fetch-wait = Please wait while the schema is being fetched…
 
 add-digitise-dialog-title = Digitise recipes
 add-digitise-dialog-ai-tab-placeholder = Digitise recipes using a large language model (AI).
@@ -805,3 +805,13 @@ apply-for-all-users = Apply for all users
     .description-ai-providers = Use the same credentials of all configured providers for all users.
 provider-reconfigured = Provider credentials have been updated.
 use-admin-credentials-for-providers = The administrator has set the credentials for your providers.
+where-to-fetch =
+    .anthropic-credentials = Visit the <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic dashboard</a> to generate an API key.
+    .deepseek-credentials = Visit the <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek dashboard</a> to generate an API key.
+    .fireworks-credentials = Visit the <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks dashboard</a> to generate an API key.
+    .gemini-credentials = Visit the <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI dashboard</a> to generate an API key.
+    .githubcopilot-credentials = Visit your <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub settings</a> to generate a personal access token.
+    .ollamacloud-credentials = Visit the <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama dashboard</a> to generate an API key.
+    .openai-credentials = Visit the <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI dashboard</a> to generate an API key.
+    .together-credentials = Visit the <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together dashboard</a> to generate an API key.
+    .xai-credentials = Visit the <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI dashboard</a> to generate an API key.

@@ -65,7 +65,7 @@ fn render_fetch_websites_card(messages: &Messages) -> Markup {
     // let supported = messages.fetch_website_card_search_placeholder();
     let supported = messages.supported();
     let button_markup = html! {
-        button .underline hx-get="/recipes/supported-websites" hx-target="#search-results" _="on click open #supported-websites-dialog" {
+        button class="cursor-pointer underline" hx-get="/recipes/supported-websites" hx-target="#search-results" _="on click open #supported-websites-dialog" {
             (supported)
         }
     };
@@ -420,18 +420,7 @@ fn import_recipes_dialog(messages: &Messages) -> Markup {
                                                 (messages.raw_json_dialog_preview())
                                             }
                                             img #spinner class="htmx-indicator mr-1" src="/public/img/bars.svg" alt=(messages.raw_json_dialog_fetching());
-                                            button type="button" class="btn btn-xs ml-auto"
-                                                hx-get="/recipes/schema"
-                                                hx-target="#json-schema"
-                                                hx-trigger="click once"
-                                                hx-indicator="#spinner"
-                                                hx-on:htmx:after-request="event.stopPropagation(); if(event.detail.successful) {
-                                                    const json = event.detail.xhr.responseText;
-                                                    document.querySelector('#json-schema').value = event.detail.xhr.responseText;
-                                                    document.querySelector('#highlighted-content2').textContent = json;
-                                                    initJSONHighlighter('import-recipes-json');
-                                                }"
-                                                _="on click toggle .hidden on #preview-output then toggle .hidden on #schema-output then toggle .btn-active" {
+                                            a type="button" class="btn btn-xs ml-auto" target="_blank" href="/recipes/schema" {
                                                 (messages.raw_json_dialog_schema())
                                             }
                                         }

@@ -465,8 +465,8 @@ pub struct Recipe {
 impl Recipe {
     /// Generates the schema definition of `RecipeSchema`.
     #[cfg(feature = "json-schema")]
-    pub fn schema() -> String {
+    pub fn schema() -> serde_json::Value {
         let schema = schemars::schema_for!(Self);
-        serde_json::to_string_pretty(&schema).unwrap_or_default()
+        serde_json::to_value(&schema).unwrap_or_default()
     }
 }

@@ -96,7 +96,6 @@ impl AiClient for RealAiClient {
 
 impl AiClient for MockAiClient {
     fn models(&self) -> ConfiguredProvidersWithModels {
-        println!("{}", self.models.iter().len());
         self.models.clone()
     }
 }

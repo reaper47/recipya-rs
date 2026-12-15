@@ -111,13 +111,67 @@ impl ConfiguredProviders {
                 let Some(kind) = AdapterKind::from_lower_str(provider_name) else {
                     return Err(Error::FailResolveAdapterKind(provider_name.into()));
                 };
-                let models = client.all_model_names(kind, None).await?;
+
+                let mut models = client.all_model_names(kind, None).await?;
+                skip_some_models(&provider, &mut models);
+
                 Ok((provider, models))
             }
         }))
         .await?;
 
         Ok(ConfiguredProvidersWithModels(models.into_iter().collect()))
+    }
+}
+
+fn skip_some_models(provider: &Provider, models: &mut Vec<String>) {
+    match provider.name() {
+        SupportedProvider::Anthropic => todo!(),
+        SupportedProvider::DeepSeek => todo!(),
+        SupportedProvider::Fireworks => todo!(),
+        SupportedProvider::Gemini => {
+            models.retain(|m| {
+                ![
+                    "gemini-2.5-flash-preview-tts",
+                    "gemini-2.5-pro-preview-tts",
+                    "gemini-3.1-flash-tts-preview",
+                    "gemini-3.8-flash-tts",
+                    "gemini-3.8-flash-lite-tts",
+                    "gemini-3.5-transcribe",
+                    "gemini-transcribe-1",
+                    "gemini-2.5-flash-image",
+                    "gemini-3-pro-image-preview",
+                    "gemini-3-pro-image",
+                    "gemini-3.1-flash-image-preview",
+                    "gemini-3.1-flash-image",
+                    "gemini-3.1-flash-lite-image",
+                    "nano-banana-pro-preview",
+                    "gemini-nano-banana-2.1",
+                    "gemini-nano-banana-3",
+                    "lyria-3-clip-preview",
+                    "lyria-3-pro-preview",
+                    "lyria-3.5",
+                    "gemini-robotics-er-2-preview",
+                    "gemini-2.5-computer-use-preview-10-2025",
+                    "antigravity-preview-05-2026",
+                    "antigravity-preview-09-2026",
+                    "antigravity-preview-latest",
+                    "deep-research-max-preview-04-2026",
+                    "gemini-3.1-pro-preview-customtools",
+                    "gemma-4-26b-a4b-it",
+                    "gemma-4-31b-it",
+                ]
+                .contains(&m.as_str())
+            });
+        }
+        SupportedProvider::GitHubCopilot => todo!(),
+        SupportedProvider::LlamaCpp => todo!(),
+        SupportedProvider::Ollama => todo!(),
+        SupportedProvider::OllamaCloud => todo!(),
+        SupportedProvider::Omlx => todo!(),
+        SupportedProvider::OpenAI => todo!(),
+        SupportedProvider::Together => todo!(),
+        SupportedProvider::Xai => todo!(),
     }
 }
 
