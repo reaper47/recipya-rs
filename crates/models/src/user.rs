@@ -789,26 +789,44 @@ impl User {
         conn: &mut AsyncPgConnection,
         provider_id: i64,
     ) -> Result<()> {
-        diesel::delete(
-            schema::user_api_keys::table.filter(
-                schema::user_api_keys::user_id
-                    .eq(self.id)
-                    .and(schema::user_api_keys::provider_id.eq(provider_id)),
-            ),
-        )
-        .execute(conn)
-        .await?;
+        use schema::user_api_keys as k;
+        use schema::user_api_providers_endpoints as p;
 
-        diesel::delete(
-            schema::user_api_providers_endpoints::table.filter(
-                schema::user_api_providers_endpoints::user_id
-                    .eq(self.id)
-                    .and(schema::user_api_providers_endpoints::provider_id.eq(provider_id)),
-            ),
-        )
-        .execute(conn)
-        .await?;
+        diesel::delete(k::table.filter(k::user_id.eq(self.id).and(k::provider_id.eq(provider_id))))
+            .execute(conn)
+            .await?;
+
+        diesel::delete(p::table.filter(p::user_id.eq(self.id).and(p::provider_id.eq(provider_id))))
+            .execute(conn)
+            .await?;
 
         Ok(())
+    }
+
+    /// Fetches the user's configured provider.
+    pub async fn fetch_provider(
+        &self,
+        mm: &ModelManager,
+        category: &ProviderCategory,
+        provider_id: i64,
+    ) -> Result<(Uuid, ConfiguredProviders)> {
+        let mut conn = mm.pool.get().await?;
+
+        let owner_id = self.provider_credentials_owner_id(&mut conn).await?;
+        let providers = self
+            .api_providers_configured(&mut conn, category, owner_id)
+            .await?;
+
+        let provider = providers.into_iter().find(|(p, _)| p.id() == provider_id);
+
+        provider.map_or_else(
+            || {
+                Err(Error::EntityNotFound {
+                    entity: "ai provider",
+                    id: provider_id.to_string(),
+                })
+            },
+            |c| Ok((owner_id, ConfiguredProviders::new(BTreeMap::from([c])))),
+        )
     }
 }

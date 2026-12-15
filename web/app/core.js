@@ -682,18 +682,16 @@ function closeShoppingSidebarAndExportPopover() {
 }
 
 function switchAiProviderConfig(event) {
-  event.target.nextElementSibling
-    .querySelectorAll("form")
-    .forEach((el) => {
-      const isActive = el.dataset.provider === event.target.value;
-      el.classList.toggle("hidden", !isActive);
+  event.target.nextElementSibling.querySelectorAll("form").forEach((el) => {
+    const isActive = el.dataset.provider === event.target.value;
+    el.classList.toggle("hidden", !isActive);
 
-      const input = el.querySelector("input[type='password'],input[type='text']");
-      input.disabled = !isActive;
-      if (isActive) {
-        input.focus();
-      }
-    });
+    const input = el.querySelector("input[type='password'],input[type='text']");
+    input.disabled = !isActive;
+    if (isActive) {
+      input.focus();
+    }
+  });
 
   event.target.nextElementSibling.querySelectorAll("button").forEach((btn) => {
     btn.classList.remove("hidden");
@@ -736,6 +734,28 @@ function editConfiguredProvider(event) {
   formDiv.previousElementSibling.classList.remove("hidden");
 }
 
+document.body.addEventListener("provider-saved", (event) => {
+  testConnectionConfiguredProvider(event, event.detail.id);
+});
+
+async function testConnectionConfiguredProvider(event, providerId) {
+  const li = event.target.closest("li");
+  const classSuccess = "status-bar-left-success";
+  const classError = "status-bar-left-error";
+
+  try {
+    const res = await fetch(
+      `/settings/providers/api-keys/${providerId}/test-connection`,
+    );
+    const isOk = res.status === 204;
+    li.classList.toggle(classSuccess, isOk);
+    li.classList.toggle(classError, !isOk);
+  } catch (err) {
+    li.classList.toggle(classSuccess, false);
+    li.classList.toggle(classError, true);
+  }
+}
+
 function cancelConfigureProvider(event) {
   const formDiv = event.target.closest("div.form-container");
   formDiv.classList.add("hidden");
@@ -748,21 +768,23 @@ function openSettingsTab(event, activeTab = "recipes") {
   document.getElementById("settings-dialog-content").addEventListener(
     "htmx:afterSettle",
     () => {
-      document
-        .querySelectorAll("#settings-blocks > *")
-        .forEach((c) => {
-          c.classList.add("hidden");
-        });
+      document.querySelectorAll("#settings-blocks > *").forEach((c) => {
+        c.classList.add("hidden");
+      });
 
       const tabs = document.querySelectorAll("a.setting-tab");
       tabs.forEach((c) => {
         c.classList.remove("menu-active");
-      })
-      document.getElementById(`settings-${activeTab}-tab`).classList.add("menu-active");
-      document.getElementById("settings-connections")?.classList.remove("hidden");
+      });
+      document
+        .getElementById(`settings-${activeTab}-tab`)
+        .classList.add("menu-active");
+      document
+        .getElementById("settings-connections")
+        ?.classList.remove("hidden");
       document.getElementById("settings-dialog").show();
     },
-    { once: true }
+    { once: true },
   );
 
   htmx.ajax("GET", "/settings", { target: "#settings-dialog-content" });

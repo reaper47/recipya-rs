@@ -1333,7 +1333,7 @@ fn configured_providers(
                 (messages.settings_connections_ai_providers_select_configured())
             }
             @if is_admin {
-                label class="flex justify-between items-center text-sm mt-3" for="settings-connections-apply-for-all" {
+                label class="flex justify-between items-center text-sm mt-3 pb-2" for="settings-connections-apply-for-all" {
                     div {
                         span .font-semibold {
                             (messages.apply_for_all_users())
@@ -1482,6 +1482,9 @@ fn configured_provider_actions(messages: &Messages, provider: &Provider) -> Mark
         div {
             button class="btn btn-square btn-ghost" title=(messages.action_edit()) onclick="editConfiguredProvider(event)" {
                 (icons::pencil(false))
+            }
+            button class="btn btn-square btn-ghost" title=(messages.settings_connections_test()) onclick={ "testConnectionConfiguredProvider(event, " (provider.id()) ")" } {
+                (icons::arrow_path())
             }
             button class="btn btn-square btn-ghost"
                 title=(messages.action_delete())

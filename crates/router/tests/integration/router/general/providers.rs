@@ -17,7 +17,7 @@ mod ai {
 
     const BASE_URL: &str = "/providers/ai";
 
-    const APPLY_FOR_ALL_CHECKBOX: &str = r#"<label class="flex justify-between items-center text-sm mt-3" for="settings-connections-apply-for-all"><div><span class="font-semibold">Apply for all users</span><br><span class="text-xs">Use the same credentials of all configured providers for all users.</span></div><input class="checkbox" id="settings-connections-apply-for-all" type="checkbox" name="apply-for-all" checked hx-post="/settings/providers/use-admin-credentials" hx-trigger="click"></label>"#;
+    const APPLY_FOR_ALL_CHECKBOX: &str = r#"<label class="flex justify-between items-center text-sm mt-3 pb-2" for="settings-connections-apply-for-all"><div><span class="font-semibold">Apply for all users</span><br><span class="text-xs">Use the same credentials of all configured providers for all users.</span></div><input class="checkbox" id="settings-connections-apply-for-all" type="checkbox" name="apply-for-all" checked hx-post="/settings/providers/use-admin-credentials" hx-trigger="click"></label>"#;
     const CONFIGURED_HEADING: &str = r#"<p class="font-semibold pb-2">Configured providers</p>"#;
     const UNCONFIGURED_HEADING: &str =
         r#"<p class="font-semibold pb-2">Unconfigured providers</p>"#;

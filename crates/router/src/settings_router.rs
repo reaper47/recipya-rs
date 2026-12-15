@@ -31,6 +31,10 @@ pub fn settings_routes(state: &AppState) -> Router<AppState> {
             delete(h::providers_api_keys_delete_handler).put(h::providers_api_keys_put_handler),
         )
         .route(
+            "/providers/api-keys/{provider_id}/test-connection",
+            get(h::providers_api_keys_test_connection_handler),
+        )
+        .route(
             "/providers/use-admin-credentials",
             post(h::providers_use_admin_credentials_post_handler),
         )

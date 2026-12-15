@@ -286,6 +286,7 @@ toast-failed-verify-import-state = Failed to verify import state.
 toast-failed-update-import-state = Failed to set import state.
 toast-import-in-progress = Import in progress. Please try again later.
 toast-bulk-update-failed = Bulk update failed.
+toast-connection-successful = Connection successful.
 
 ## Fetching recipes
 
@@ -815,3 +816,4 @@ where-to-fetch =
     .openai-credentials = Visit the <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI dashboard</a> to generate an API key.
     .together-credentials = Visit the <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together dashboard</a> to generate an API key.
     .xai-credentials = Visit the <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI dashboard</a> to generate an API key.
+failed-fetch-user-provider = Failed to fetch the user's provider.

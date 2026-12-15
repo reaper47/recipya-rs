@@ -124,6 +124,15 @@ impl ConfiguredProviders {
     }
 }
 
+impl IntoIterator for ConfiguredProviders {
+    type Item = (Provider, AnyProviderCredentials);
+    type IntoIter = btree_map::IntoIter<Provider, AnyProviderCredentials>;
+
+    fn into_iter(self) -> Self::IntoIter {
+        self.0.into_iter()
+    }
+}
+
 fn skip_some_models(provider: &Provider, models: &mut Vec<String>) {
     match provider.name() {
         SupportedProvider::Anthropic => todo!(),

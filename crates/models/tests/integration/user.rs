@@ -128,6 +128,30 @@ mod api_providers {
         assert_eq!(num_after.len(), num_before.len() - 1);
         Ok(())
     }
+
+    #[tokio::test]
+    async fn test_fetch_user_provider_ok() -> Result<()> {
+        let state = create_app_state(default_config()).await;
+        let user = insert_user(&state.mm).await?;
+        let provider_id = 1;
+        let key = NonEmptyString::try_from(
+            "sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQ-XXXXXXXX",
+        )?;
+        user.configure_api_provider_with_key(
+            &mut *state.mm.pool.get().await?,
+            &state.secrets,
+            provider_id,
+            &key,
+        )
+        .await?;
+
+        let (_, got_providers) = user
+            .fetch_provider(&state.mm, &ProviderCategory::Ai, provider_id)
+            .await?;
+
+        assert_eq!(got_providers.iter().next().unwrap().0.id(), provider_id);
+        Ok(())
+    }
 }
 
 mod test_categories {

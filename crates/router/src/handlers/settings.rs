@@ -5,7 +5,7 @@ use axum::{
     http::{HeaderName, Response, StatusCode},
     response::IntoResponse,
 };
-use axum_htmx::{HX_TRIGGER, HxCurrentUrl, HxRequest};
+use axum_htmx::{HX_TRIGGER, HX_TRIGGER_AFTER_SETTLE, HxCurrentUrl, HxRequest};
 use fluent_static::support::axum::RequestLanguage;
 use jiff::civil::DateTime;
 use serde_json::json;
@@ -13,9 +13,12 @@ use tower_cookies::Cookies;
 use tracing::error;
 use uuid::Uuid;
 
-use ai::provider::AnyProviderCredentials;
+use ai::{
+    client::RealAiClient,
+    provider::{AnyProviderCredentials, ProviderCategory},
+};
 use app::{message::ToastCtx, state::AppState};
-use config::DemoState;
+use config::{AppEnvState, DemoState};
 use l10n::Messages;
 use models::{
     Recipe,
@@ -445,7 +448,7 @@ pub async fn providers_api_keys_put_handler(
         }
     };
 
-    match res {
+    let body = match res {
         Ok(any) => {
             toast.success(&messages.provider_reconfigured()).await;
 
@@ -483,6 +486,48 @@ pub async fn providers_api_keys_put_handler(
                 .error(&messages.toast_settings_edit_provider_credentials_failed())
                 .await;
             Error::Database.into_response()
+        }
+    };
+
+    let trigger = json!({
+        "provider-saved": {
+            "id": id
+        }
+    });
+    ([(HX_TRIGGER_AFTER_SETTLE, trigger.to_string())], body).into_response()
+}
+
+/// Handles testing the connection of a provider the user set up.
+pub async fn providers_api_keys_test_connection_handler(
+    RequireAuth(user): RequireAuth,
+    RequestLanguage(messages): RequestLanguage<Messages>,
+    axum::extract::Path(provider_id): axum::extract::Path<i64>,
+    State(state): State<AppState>,
+) -> impl IntoResponse {
+    let toast = ToastCtx::<AuthenticatedState>::new(&state, user.id, &messages);
+    let env = state.config.read().await.states.app_env;
+
+    match user
+        .fetch_provider(&state.mm, &ProviderCategory::Ai, provider_id)
+        .await
+    {
+        Ok((owner_id, provider)) => match env {
+            AppEnvState::Dev | AppEnvState::Prod => {
+                match RealAiClient::new(&provider, &state.secrets, owner_id).await {
+                    Ok(_) => StatusCode::NO_CONTENT.into_response(),
+                    Err(err) => {
+                        error!(?err, user_id = %user.id, "Failed to initialise AI client");
+                        toast.error(&messages.ai_failed_client_init()).await;
+                        Error::FailFetch.into_response()
+                    }
+                }
+            }
+            AppEnvState::Test => StatusCode::NO_CONTENT.into_response(),
+        },
+        Err(err) => {
+            error!(?err, user_id = %user.id, "Failed to fetch AI provider");
+            toast.error(&messages.failed_fetch_user_provider()).await;
+            Error::FailFetch.into_response()
         }
     }
 }
