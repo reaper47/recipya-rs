@@ -61,6 +61,11 @@ pub fn recipes_routes(state: &AppState) -> Router<AppState> {
             get(h::add::digitise_dialog_content_handler),
         )
         .route(
+            "/add/digitise/ai",
+            post(h::add::extract_recipe_using_llm_handler)
+                .layer(DefaultBodyLimit::max(2 * FIFTY_MB)),
+        )
+        .route(
             "/add/import/api",
             post(h::add::add_recipe_import_api_handler),
         )

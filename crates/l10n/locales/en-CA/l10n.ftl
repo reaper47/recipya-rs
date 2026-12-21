@@ -106,6 +106,7 @@ recipe-rating-aria-label =
 ## Authentication
 
 auth-account-verified = Your account has been verified.
+auth-api-connect-failed = Couldn't authenticate. Check the URL, username and password.
 auth-password-reset-requested-title = Password reset requested
 auth-password-reset-requested-text = An email with instructions on how to reset your password has been sent to you.
 auth-token-expired-title = Token expired
@@ -392,7 +393,8 @@ wakelock-activated = Screen lock activated.
 wakelock-deactivated = Screen lock deactivated.
 
 select-recipes-label = Select recipes to perform a bulk action.
-sort-recipes-label = Sort recipes by...
+sort-recipes-label = Sort recipes by…
+recipe-create-failed = Failed to create recipe. Please check logs.
 
 ## Recipe timeline
 
@@ -802,8 +804,14 @@ update-div-read-release-notes = Read the { $link }
 update-div-release-notes = release notes
 
 ## Providers
+
 apply-for-all-users = Apply for all users
     .description-ai-providers = Use the same credentials of all configured providers for all users.
+failed-extract-recipe-using-llm = Failed to extract the recipe using the { $llm } LLM. Please check logs.
+failed-fetch-user-provider = Failed to fetch the user's provider.
+preparing-extraction = Preparing extraction…
+extracting-with-llm = Extracting with LLM { $model }…
+inserting-recipe-in-db = Saving recipe…
 provider-reconfigured = Provider credentials have been updated.
 use-admin-credentials-for-providers = The administrator has set the credentials for your providers.
 where-to-fetch =
@@ -816,4 +824,3 @@ where-to-fetch =
     .openai-credentials = Visit the <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI dashboard</a> to generate an API key.
     .together-credentials = Visit the <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together dashboard</a> to generate an API key.
     .xai-credentials = Visit the <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI dashboard</a> to generate an API key.
-failed-fetch-user-provider = Failed to fetch the user's provider.

@@ -27,8 +27,10 @@ impl Source {
     pub fn new(source: impl Into<String>) -> Self {
         let src = source.into();
         match url::Url::parse(&src) {
-            Ok(_) => Self::Url(src),
-            Err(_) => Self::Other(src),
+            Ok(u) if matches!(u.scheme(), "http" | "https" | "ftp") && u.host_str().is_some() => {
+                Self::Url(src)
+            }
+            _ => Self::Other(src),
         }
     }
 

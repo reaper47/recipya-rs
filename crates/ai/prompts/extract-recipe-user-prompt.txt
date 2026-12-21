@@ -1,0 +1,4 @@
+Extract the recipe from the source and return only the JSON object.
+The source is in the attached image(s). Several images are consecutive parts of one recipe, in order.
+
+Return only the JSON object.

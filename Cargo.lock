@@ -93,10 +93,13 @@ dependencies = [
 name = "ai"
 version = "0.0.0"
 dependencies = [
+ "async-trait",
  "derive_more",
  "futures",
  "genai",
+ "schema-org",
  "secrets",
+ "serde_json",
  "support",
  "tracing",
  "uuid",
@@ -5449,6 +5452,7 @@ dependencies = [
  "math",
  "mime_guess",
  "models",
+ "num-traits",
  "nutrition",
  "pretty_assertions",
  "rand 0.10.5",

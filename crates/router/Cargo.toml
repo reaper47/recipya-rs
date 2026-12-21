@@ -38,6 +38,7 @@ math.workspace = true
 mime_guess = "2.0.5"
 models.workspace = true
 nutrition.workspace = true
+num-traits.workspace = true
 rand.workspace = true
 recipya-scraper.workspace = true
 repository.workspace = true

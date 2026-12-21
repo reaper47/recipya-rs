@@ -1,21 +1,39 @@
 use std::collections::{BTreeMap, HashMap};
 
+use async_trait::async_trait;
 use genai::{
     Client, ModelIden,
     adapter::AdapterKind,
+    chat::{ChatMessage, ChatOptions, ChatRequest, ChatResponseFormat, ContentPart},
     resolver::{AuthData, AuthResolver},
 };
+use tracing::error;
 use uuid::Uuid;
 
+use schema_org::{
+    Recipe,
+    field::{RecipeRecipeIngredientFieldEnum, RecipeRecipeInstructionsFieldEnum},
+};
 use secrets::AppSecrets;
 
-use crate::provider::{ConfiguredProviders, ConfiguredProvidersWithModels, Provider};
 use crate::{Error, Result};
+use crate::{
+    file::BinaryFile,
+    provider::{ConfiguredProviders, ConfiguredProvidersWithModels, Provider},
+};
+
+const EXTRACT_RECIPE_SYSTEM_PROMPT: &str =
+    include_str!("../prompts/extract-recipe-system-prompt.txt");
+
+const EXTRACT_RECIPE_USER_PROMPT: &str = include_str!("../prompts/extract-recipe-user-prompt.txt");
 
 /// A client for interacting with AI providers.
+#[async_trait]
 pub trait AiClient: Send + Sync {
     /// Returns the models available from each configured provider.
     fn models(&self) -> ConfiguredProvidersWithModels;
+    /// Extracts a single recipe from one or more files using an LLM.
+    async fn extract_recipe(&self, model: &str, files: &[BinaryFile]) -> Result<Recipe>;
 }
 
 /// An [`AiClient`] that talks to the real AI providers through `genai`.
@@ -88,14 +106,77 @@ impl Default for MockAiClient {
     }
 }
 
+#[async_trait]
 impl AiClient for RealAiClient {
     fn models(&self) -> ConfiguredProvidersWithModels {
         self.models.clone()
     }
+
+    async fn extract_recipe(&self, model: &str, files: &[BinaryFile]) -> Result<Recipe> {
+        let parts = std::iter::once(ContentPart::from_text(EXTRACT_RECIPE_USER_PROMPT))
+            .chain(files.iter().map(|f| {
+                ContentPart::from_binary_base64(
+                    &f.content_type,
+                    f.b64_content.as_str(),
+                    Some(f.name.clone()),
+                )
+            }))
+            .collect::<Vec<_>>();
+
+        let chat_req = ChatRequest::new(vec![
+            ChatMessage::system(EXTRACT_RECIPE_SYSTEM_PROMPT),
+            ChatMessage::user(parts),
+        ]);
+
+        let opts = ChatOptions::default().with_response_format(ChatResponseFormat::JsonMode);
+
+        let res = self.client.exec_chat(model, chat_req, Some(&opts)).await?;
+        let text_response = strip_code_fence(res.first_text().unwrap_or_default());
+
+        let recipe: Recipe = serde_json::from_str(text_response).map_err(|err| {
+            error!(
+                ?err,
+                ?model,
+                ?text_response,
+                "Failed to extract recipe from LLM response"
+            );
+            Error::ExtractRecipeFromText
+        })?;
+
+        Ok(recipe)
+    }
 }
 
+fn strip_code_fence(s: &str) -> &str {
+    let s = s.trim();
+    let Some(rest) = s.strip_prefix("```") else {
+        return s;
+    };
+
+    let rest = rest.split_once('\n').map_or(rest, |(_, body)| body);
+    rest.trim_end().strip_suffix("```").unwrap_or(rest).trim()
+}
+
+#[async_trait]
 impl AiClient for MockAiClient {
     fn models(&self) -> ConfiguredProvidersWithModels {
         self.models.clone()
+    }
+
+    async fn extract_recipe(&self, _model: &str, _files: &[BinaryFile]) -> Result<Recipe> {
+        Ok(Recipe {
+            name: vec!["Guacamole".into()],
+            recipe_ingredient: vec![
+                RecipeRecipeIngredientFieldEnum::Text("1 avocado".into()),
+                RecipeRecipeIngredientFieldEnum::Text("0.5 teaspoon salt".into()),
+            ],
+            recipe_instructions: vec![
+                RecipeRecipeInstructionsFieldEnum::Text(
+                    "Remove flesh from avocado and roughly mash with fork. Season to taste with salt, pepper and lemon juice.".into()
+                ),
+                RecipeRecipeInstructionsFieldEnum::Text("Eat, mix and sleep!".into()),
+            ],
+            ..Default::default()
+        })
     }
 }

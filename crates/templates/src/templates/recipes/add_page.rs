@@ -622,7 +622,7 @@ pub fn render_digitise_dialog_content(messages: &Messages, data: &AiData) -> Mar
                     hx-post="/recipes/add/digitise/ai"
                     hx-indicator="#fullscreen-loader"
                     hx-swap="none"
-                    hx-on:htmx:before-request="if(!this.checkValidity()) return false; document.querySelector('#add-digitise-dialog').close()" {
+                    hx-on:htmx:after-request="if (event.detail.successful) { this.reset(); document.querySelector('#digitise-recipes-dialog').close() }" {
                     fieldset .fieldset {
                         legend .fieldset-legend {
                             (messages.model())
@@ -635,7 +635,7 @@ pub fn render_digitise_dialog_content(messages: &Messages, data: &AiData) -> Mar
                             @for (provider, models) in &data.configured_providers {
                                 optgroup label=(provider.name()) {
                                     @for model in models {
-                                        option value=(model) {
+                                        option value={ (provider.name()) ";" (model) } {
                                             (model)
                                         }
                                     }

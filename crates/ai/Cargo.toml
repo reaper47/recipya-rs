@@ -14,10 +14,13 @@ repository.workspace = true
 rust-version.workspace = true
 
 [dependencies]
+async-trait.workspace = true
 derive_more.workspace = true
 futures.workspace = true
 genai = "0.7.7"
+schema-org.workspace = true
 secrets.workspace = true
+serde_json.workspace = true
 support.workspace = true
 tracing.workspace = true
 uuid.workspace = true

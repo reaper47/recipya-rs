@@ -2,15 +2,21 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use futures_util::{StreamExt, future::join_all, stream};
+use num_traits::ToPrimitive;
 use tracing::{Instrument, Span, error, info, warn};
 use url::Url;
 use uuid::Uuid;
 
+use ai::{
+    client::{AiClient, MockAiClient, RealAiClient},
+    provider::ProviderCategory,
+};
 use app::message::ToastCtx;
 use app::state::AppState;
+use config::AppEnvState;
 use l10n::Messages;
 use models::{
-    Error::EntityNotFound,
+    Error::{DuplicateEntityWithID, EntityNotFound},
     Recipe,
     data::ViewRecipe,
     recipe::structs::{
@@ -18,6 +24,8 @@ use models::{
         recipe::{Category, Keyword, RecipeForCreate},
     },
     reports::report::ReportForCreate,
+    settings::UserSettingDetails,
+    states::UserStates,
     time::FormattedTimes,
     user::User,
 };
@@ -26,6 +34,7 @@ use support::{fs::FsSupport, net::validate_ip};
 
 use crate::{Error, Result};
 
+/// Finishes a recipe import by notifying the user and saving the import report.
 pub async fn broadcast_import_done_toast(
     state: &AppState,
     recipe_ids: Vec<i64>,
@@ -37,9 +46,7 @@ pub async fn broadcast_import_done_toast(
 ) {
     state.hide_broadcast(user_id, messages).await;
 
-    let num_success = i64::try_from(recipe_ids.len())
-        .inspect_err(|err| error!(len = recipe_ids.len(), ?err, "Failed to cast num success"))
-        .unwrap_or(i64::MAX);
+    let num_success = recipe_ids.len().to_i64().unwrap_or(i64::MAX);
     let num_skipped = num_recipes - num_success;
 
     info!(
@@ -100,6 +107,136 @@ pub async fn fetch_categories_keywords(
     Ok((categories, keywords))
 }
 
+/// Fetches a recipe and the data needed to view it.
+pub async fn fetch_view_recipe(
+    state: &AppState,
+    user_id: Uuid,
+    recipe_id: i64,
+    messages: &Messages,
+) -> Result<(ViewRecipe, Vec<Category>, Vec<Keyword>)> {
+    let recipe = match Recipe::get(&state.mm, user_id, recipe_id).await {
+        Ok(recipe) => recipe,
+        Err(err) => {
+            let toast = ToastCtx::<AuthenticatedState>::new(state, user_id, messages);
+            error!(?recipe_id, ?user_id, ?err, "Error fetching recipe");
+            toast.error(&messages.toast_recipes_not_found()).await;
+            return Err(Error::Model(EntityNotFound {
+                id: recipe_id.to_string(),
+                entity: "recipe",
+            }));
+        }
+    };
+
+    let (categories, keywords) = match fetch_categories_keywords(state, user_id, messages).await {
+        Ok(res) => res,
+        Err(err) => {
+            return Err(err);
+        }
+    };
+
+    let formatted_times = match FormattedTimes::from_times(&recipe.times) {
+        Ok(formatted_times) => formatted_times,
+        Err(err) => {
+            error!(?recipe_id, ?err, "Failed to format times for recipe");
+            return Err(Error::BadTimeFormat);
+        }
+    };
+
+    Ok((
+        ViewRecipe {
+            recipe_details: recipe,
+            formatted_times,
+        },
+        categories,
+        keywords,
+    ))
+}
+
+/// Checks that the user can start an import and, if so, marks them as importing.
+pub async fn is_user_importing(
+    state: &AppState,
+    user_states: &UserStates<'_>,
+    toast: &ToastCtx<'_, AuthenticatedState>,
+    messages: &Messages,
+    user_id: Uuid,
+) -> bool {
+    match user_states.is_importing_app_or_api().await {
+        Ok(false) => {}
+        Ok(true) => {
+            toast.error(&messages.toast_import_in_progress()).await;
+            return false;
+        }
+        Err(err) => {
+            error!(?err, ?user_id, "Failed to verify import state");
+            toast
+                .error(&messages.toast_failed_verify_import_state())
+                .await;
+            return false;
+        }
+    }
+
+    if let Err(err) = user_states.set_is_importing_app().await {
+        error!(?err, ?user_id, "Failed to set api import state");
+        state.hide_broadcast(user_id, messages).await;
+        toast
+            .error(&messages.toast_failed_update_import_state())
+            .await;
+        return false;
+    }
+
+    true
+}
+
+/// Creates a new AI client based on the current environment.
+pub async fn new_ai_client(
+    state: &AppState,
+    user: &User,
+    messages: &Messages,
+) -> Result<Arc<dyn AiClient>> {
+    let env = state.config.read().await.states.app_env;
+    let (owner_id, (providers, _)) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
+
+    match env {
+        AppEnvState::Dev | AppEnvState::Prod => {
+            match RealAiClient::new(&providers, &state.secrets, owner_id).await {
+                Ok(c) => Ok(Arc::new(c)),
+                Err(err) => {
+                    let toast = ToastCtx::<AuthenticatedState>::new(state, user.id, messages);
+                    error!(?err, user_id = %user.id, "Failed to initialise AI client");
+                    toast.error(&messages.ai_failed_client_init()).await;
+                    Err(Error::FailFetch)
+                }
+            }
+        }
+        AppEnvState::Test => Ok(Arc::new(MockAiClient::new(&providers))),
+    }
+}
+
+/// Converts a schema.org recipe and saves it for the user.
+pub async fn push_recipe_in_db(
+    state: &AppState,
+    recipe: schema_org::Recipe,
+    user_id: Uuid,
+) -> std::result::Result<i64, (String, Error)> {
+    let user_settings = UserSettingDetails::get(&state.mm, user_id)
+        .await
+        .unwrap_or_default();
+    let recipe = schema_to_recipe_for_create(state, recipe).await;
+
+    match Recipe::create(&state.mm, user_id, &recipe, &user_settings).await {
+        Ok(recipe_id) => Ok(recipe_id),
+        Err(DuplicateEntityWithID(id)) => {
+            warn!("Recipe exists: '{}' with id '{id}'", recipe.name);
+            Err((recipe.name, Error::Model(DuplicateEntityWithID(id))))
+        }
+        Err(err) => {
+            error!(name = recipe.name, ?err, "Error saving recipe");
+            Err((recipe.name, Error::Model(err)))
+        }
+    }
+}
+
+/// Converts a schema.org recipe into a [`RecipeForCreate`].
 pub async fn schema_to_recipe_for_create(
     state: &AppState,
     schema: schema_org::Recipe,
@@ -267,48 +404,4 @@ async fn extract_videos(
         })
         .collect::<Vec<_>>()
         .await
-}
-
-pub async fn fetch_view_recipe(
-    state: &AppState,
-    user_id: Uuid,
-    recipe_id: i64,
-    messages: &Messages,
-) -> Result<(ViewRecipe, Vec<Category>, Vec<Keyword>)> {
-    let recipe = match Recipe::get(&state.mm, user_id, recipe_id).await {
-        Ok(recipe) => recipe,
-        Err(err) => {
-            let toast = ToastCtx::<AuthenticatedState>::new(state, user_id, messages);
-            error!(?recipe_id, ?user_id, ?err, "Error fetching recipe");
-            toast.error(&messages.toast_recipes_not_found()).await;
-            return Err(Error::Model(EntityNotFound {
-                id: recipe_id.to_string(),
-                entity: "recipe",
-            }));
-        }
-    };
-
-    let (categories, keywords) = match fetch_categories_keywords(state, user_id, messages).await {
-        Ok(res) => res,
-        Err(err) => {
-            return Err(err);
-        }
-    };
-
-    let formatted_times = match FormattedTimes::from_times(&recipe.times) {
-        Ok(formatted_times) => formatted_times,
-        Err(err) => {
-            error!(?recipe_id, ?err, "Failed to format times for recipe");
-            return Err(Error::BadTimeFormat);
-        }
-    };
-
-    Ok((
-        ViewRecipe {
-            recipe_details: recipe,
-            formatted_times,
-        },
-        categories,
-        keywords,
-    ))
 }

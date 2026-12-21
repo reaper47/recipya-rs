@@ -4,12 +4,14 @@ use axum::extract::{
     FromRequest, Multipart, Request,
     multipart::{InvalidBoundary, MultipartRejection},
 };
+use base64::{Engine, engine::general_purpose::STANDARD};
 use jiff::civil::{Date, DateTime};
 use schema_org::Recipe;
 use serde::{Deserialize, Serialize};
 use tracing::{error, info};
 use uuid::Uuid;
 
+use ai::{file::BinaryFile, provider::SupportedProvider};
 use integrations::{App, FileFormat, api::Api, parse_recipe};
 use models::{
     recipe::{save_media_field, text_trim},
@@ -29,6 +31,16 @@ pub struct AppFile {
     pub data: Vec<u8>,
     pub name: String,
     pub format: FileFormat,
+}
+
+impl From<AppFile> for BinaryFile {
+    fn from(val: AppFile) -> Self {
+        Self {
+            content_type: val.format.content_type().into(),
+            b64_content: STANDARD.encode(&val.data),
+            name: val.name,
+        }
+    }
 }
 
 impl ImportFromAppForm {
@@ -77,25 +89,7 @@ where
                     }
                     form.app = app;
                 }
-                "file" => {
-                    let file_name = field
-                        .file_name()
-                        .map(ToString::to_string)
-                        .ok_or_else(InvalidBoundary::default)?;
-
-                    form.files.push(AppFile {
-                        data: field
-                            .bytes()
-                            .await
-                            .map_err(|err| {
-                                error!(?file_name, ?err, "Failed to read file bytes");
-                                InvalidBoundary::default()
-                            })?
-                            .to_vec(),
-                        format: FileFormat::from_filename(&file_name),
-                        name: file_name,
-                    });
-                }
+                "file" => form.files.push(parse_multipart_file(field).await?),
                 _ => {}
             }
         }
@@ -109,6 +103,71 @@ where
 
         Ok(form)
     }
+}
+
+/// Represents the content of the "Add Recipe -> Digitise -> AI" form.
+#[derive(Clone, Default)]
+pub struct DigitiseAiForm {
+    pub provider: SupportedProvider,
+    pub model: String,
+    pub files: Vec<AppFile>,
+}
+
+impl<S> FromRequest<S> for DigitiseAiForm
+where
+    S: Send + Sync,
+{
+    type Rejection = MultipartRejection;
+
+    async fn from_request(req: Request, state: &S) -> Result<Self, Self::Rejection> {
+        let mut multipart = Multipart::from_request(req, state).await?;
+        let mut form = Self::default();
+
+        while let Some(field) = multipart.next_field().await.map_err(|err| {
+            error!(?err, "Failed to read multipart field in digitise ai");
+            InvalidBoundary::default()
+        })? {
+            match field.name().unwrap_or("") {
+                "model" => {
+                    let text = field.text().await.map_err(|_| InvalidBoundary::default())?;
+                    let Some((provider, model)) = text.split_once(';') else {
+                        return Err(InvalidBoundary::default().into());
+                    };
+                    form.provider = SupportedProvider::from(provider);
+                    form.model = model.to_string();
+                }
+                "file" => form.files.push(parse_multipart_file(field).await?),
+                _ => {}
+            }
+        }
+
+        info!("Digitising recipe using AI model '{}'", form.model);
+        Ok(form)
+    }
+}
+
+async fn parse_multipart_file(
+    field: axum::extract::multipart::Field<'_>,
+) -> Result<AppFile, MultipartRejection> {
+    let file_name = field
+        .file_name()
+        .map(ToString::to_string)
+        .ok_or_else(InvalidBoundary::default)?;
+
+    let data = field
+        .bytes()
+        .await
+        .map_err(|err| {
+            error!(?file_name, ?err, "Failed to read file bytes");
+            InvalidBoundary::default()
+        })?
+        .to_vec();
+
+    Ok(AppFile {
+        data,
+        format: FileFormat::from_filename(&file_name),
+        name: file_name,
+    })
 }
 
 /// Represents the content of the "Add Recipe -> Import -> API" form.

@@ -113,7 +113,7 @@ pub struct Level {
 }
 
 /// Represents a report log with its associated log level.
-#[derive(Queryable, Selectable)]
+#[derive(Debug, Queryable, Selectable)]
 #[diesel(check_for_backend(diesel::pg::Pg))]
 pub struct ReportLogWithLevel {
     #[diesel(embed)]

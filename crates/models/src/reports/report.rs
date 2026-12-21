@@ -18,7 +18,7 @@ use crate::{
 };
 
 /// Represents a report.
-#[derive(Associations, Identifiable, Queryable, Selectable)]
+#[derive(Debug, Associations, Identifiable, Queryable, Selectable)]
 #[diesel(table_name = schema::reports)]
 #[diesel(belongs_to(ReportTypePrimary))]
 #[diesel(belongs_to(ReportTypeSecondary))]
@@ -78,6 +78,7 @@ struct ReportForInsert {
 }
 
 /// Represents a `Report` to create.
+#[derive(Debug)]
 pub struct ReportForCreate {
     pub report_type_primary_id: i16,
     pub report_type_secondary_id: Option<i16>,
@@ -138,7 +139,6 @@ impl ReportForCreate {
     /// Inserts a report into the database.
     pub async fn insert(&self, mm: &ModelManager) -> Result<i64> {
         let mut conn = mm.pool.get().await?;
-
         let report_id = diesel::insert_into(schema::reports::table)
             .values(&ReportForInsert::from(self))
             .returning(schema::reports::columns::id)
@@ -186,7 +186,7 @@ impl From<&ReportForCreate> for ReportForInsert {
 }
 
 /// Represents a report with its associated report types.
-#[derive(Queryable, Selectable)]
+#[derive(Debug, Queryable, Selectable)]
 #[diesel(check_for_backend(diesel::pg::Pg))]
 pub struct ReportWithTypes {
     #[diesel(embed)]

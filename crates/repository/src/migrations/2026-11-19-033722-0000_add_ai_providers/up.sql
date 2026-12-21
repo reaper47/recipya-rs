@@ -48,6 +48,11 @@ ALTER TABLE user_settings
 ADD CONSTRAINT user_settings_credentials_source_not_self
     CHECK (provider_credentials_source_user_id IS DISTINCT FROM user_id);
 
+ALTER TABLE reports_logs
+    DROP CONSTRAINT reports_logs_recipe_id_fkey,
+    ADD CONSTRAINT reports_logs_recipe_id_fkey
+    FOREIGN KEY (recipe_id) REFERENCES recipes (id) ON DELETE SET NULL;
+
 ---
 --- Triggers
 ---
@@ -76,3 +81,29 @@ INSERT INTO api_providers (name, category_id)
         ('OpenAI', 1),
         ('Together', 1),
         ('xAI', 1);
+
+INSERT INTO
+  report_types_primary (name)
+VALUES
+  ('digitise');
+
+INSERT INTO
+  report_types_secondary (name)
+VALUES
+  ('ai');
+
+INSERT INTO
+  report_types_tertiary (name)
+VALUES
+  ('anthropic'),
+  ('deepseek'),
+  ('fireworks'),
+  ('gemini'),
+  ('github_copilot'),
+  ('llamaCpp'),
+  ('ollama'),
+  ('ollama_cloud'),
+  ('omlx'),
+  ('openaI'),
+  ('together'),
+  ('xai');

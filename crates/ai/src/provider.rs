@@ -113,7 +113,7 @@ impl ConfiguredProviders {
                 };
 
                 let mut models = client.all_model_names(kind, None).await?;
-                skip_some_models(&provider, &mut models);
+                skip_unused_models(&provider, &mut models);
 
                 Ok((provider, models))
             }
@@ -133,35 +133,38 @@ impl IntoIterator for ConfiguredProviders {
     }
 }
 
-fn skip_some_models(provider: &Provider, models: &mut Vec<String>) {
+fn skip_unused_models(provider: &Provider, models: &mut Vec<String>) {
     match provider.name() {
-        SupportedProvider::Anthropic => todo!(),
+        SupportedProvider::Anthropic => {}
         SupportedProvider::DeepSeek => todo!(),
         SupportedProvider::Fireworks => todo!(),
         SupportedProvider::Gemini => {
             models.retain(|m| {
+                let id = m.as_str();
+
+                if id.starts_with("lyria")
+                    || id.contains("tts")
+                    || id.contains("nano-banana")
+                    || id.contains("omni")
+                    || id.contains("transcribe")
+                    || id.contains("preview")
+                {
+                    return false;
+                }
+
                 ![
-                    "gemini-2.5-flash-preview-tts",
-                    "gemini-2.5-pro-preview-tts",
-                    "gemini-3.1-flash-tts-preview",
-                    "gemini-3.8-flash-tts",
-                    "gemini-3.8-flash-lite-tts",
-                    "gemini-3.5-transcribe",
-                    "gemini-transcribe-1",
+                    "gemini-2.5-computer-use-preview-10-2025",
+                    "gemini-2.5-pro",
+                    "gemini-2.5-flash",
+                    "gemini-2.5-flash-lite",
                     "gemini-2.5-flash-image",
                     "gemini-3-pro-image-preview",
                     "gemini-3-pro-image",
                     "gemini-3.1-flash-image-preview",
                     "gemini-3.1-flash-image",
                     "gemini-3.1-flash-lite-image",
-                    "nano-banana-pro-preview",
-                    "gemini-nano-banana-2.1",
-                    "gemini-nano-banana-3",
-                    "lyria-3-clip-preview",
-                    "lyria-3-pro-preview",
-                    "lyria-3.5",
+                    "gemini-4-helium",
                     "gemini-robotics-er-2-preview",
-                    "gemini-2.5-computer-use-preview-10-2025",
                     "antigravity-preview-05-2026",
                     "antigravity-preview-09-2026",
                     "antigravity-preview-latest",
@@ -170,7 +173,7 @@ fn skip_some_models(provider: &Provider, models: &mut Vec<String>) {
                     "gemma-4-26b-a4b-it",
                     "gemma-4-31b-it",
                 ]
-                .contains(&m.as_str())
+                .contains(&id)
             });
         }
         SupportedProvider::GitHubCopilot => todo!(),
@@ -212,8 +215,9 @@ impl<'a> IntoIterator for &'a ConfiguredProvidersWithModels {
 }
 
 /// An AI provider that is supported by the application.
-#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Default, Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum SupportedProvider {
+    #[default]
     Anthropic,
     DeepSeek,
     Fireworks,

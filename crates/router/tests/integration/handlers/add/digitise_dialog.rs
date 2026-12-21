@@ -50,7 +50,7 @@ async fn test_user_has_configured_providers_ok() -> Result<()> {
         &res,
         &[
             // Model select
-            r#"<fieldset class="fieldset"><legend class="fieldset-legend">Model</legend><select class="select block" id="model-select" name="model"><option disabled selected>Choose a model</option><hr><optgroup label="Anthropic"><option value="model-1">model-1</option></optgroup><hr></select></fieldset>"#,
+            r#"<fieldset class="fieldset"><legend class="fieldset-legend">Model</legend><select class="select block" id="model-select" name="model"><option disabled selected>Choose a model</option><hr><optgroup label="Anthropic"><option value="Anthropic;model-1">model-1</option></optgroup><hr></select></fieldset>"#,
             // File input
             r#"<fieldset class="fieldset"><legend class="fieldset-legend">Select one or more files</legend><input id="digitise-dialog-file" type="file" name="file" required class="file-input w-full" accept="image/jpeg,image/png,image/webp,application/pdf,.jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,.odt,.rtf,.txt,.md" multiple></fieldset>"#,
             // Submit button
