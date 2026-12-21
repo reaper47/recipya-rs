@@ -1,11 +1,8 @@
-use axum::{
-    extract::{Form, FromRequest, rejection::FormRejection},
-    http::StatusCode,
-    response::{IntoResponse, Response},
-};
+use axum::extract::{Form, FromRequest, rejection::FormRejection};
 use serde::de::DeserializeOwned;
-use thiserror::Error;
 use validator::Validate;
+
+use crate::Error;
 
 /// Extractor and validates `application/x-www-form-urlencoded` data.
 ///
@@ -74,39 +71,11 @@ where
     S: Send + Sync,
     Form<T>: FromRequest<S, Rejection = FormRejection>,
 {
-    type Rejection = ServerError;
+    type Rejection = Error;
 
     async fn from_request(req: axum::extract::Request, state: &S) -> Result<Self, Self::Rejection> {
         let Form(value) = Form::<T>::from_request(req, state).await?;
         value.validate()?;
         Ok(Self(value))
-    }
-}
-
-/// Errors that can occur while handling a request.
-///
-/// # Variants
-///
-/// - [`ValidationError`](Self::ValidationError): the request parsed, but failed the [`validator`] rules.
-/// - [`AxumFormRejection`](Self::AxumFormRejection): the request body could not be parsed as a form.
-#[derive(Debug, Error)]
-pub enum ServerError {
-    #[error(transparent)]
-    ValidationError(#[from] validator::ValidationErrors),
-
-    #[error(transparent)]
-    AxumFormRejection(#[from] FormRejection),
-}
-
-impl IntoResponse for ServerError {
-    fn into_response(self) -> Response {
-        match self {
-            Self::ValidationError(_) => {
-                let message = format!("Input validation error: [{self}]").replace('\n', ", ");
-                (StatusCode::BAD_REQUEST, message)
-            }
-            Self::AxumFormRejection(_) => (StatusCode::BAD_REQUEST, self.to_string()),
-        }
-        .into_response()
     }
 }

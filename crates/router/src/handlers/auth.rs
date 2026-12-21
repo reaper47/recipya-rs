@@ -30,7 +30,7 @@ use repository::ModelManager;
 use support::states::{AuthenticatedState, UnauthenticatedState};
 
 use crate::Error;
-use crate::extractors::{ServerError, ValidatedForm};
+use crate::extractors::ValidatedForm;
 use crate::middleware::mw_auth::{OptionalAuth, RequireAuth};
 use crate::schemas::auth::{
     ChangePasswordForm, ForgotPasswordForm, ForgotPasswordResetForm, LoginForm, RegisterForm,
@@ -138,7 +138,7 @@ pub async fn forgot_password_post_handler(
     OptionalAuth(user): OptionalAuth,
     RequestLanguage(messages): RequestLanguage<Messages>,
     State(state): State<AppState>,
-    form: Result<ValidatedForm<ForgotPasswordForm>, ServerError>,
+    form: Result<ValidatedForm<ForgotPasswordForm>, Error>,
 ) -> impl IntoResponse {
     if user.is_some() {
         Redirect::to("/recipes").into_response()
@@ -232,7 +232,7 @@ pub async fn forgot_password_reset_handler(
 pub async fn forgot_password_reset_post_handler(
     RequestLanguage(messages): RequestLanguage<Messages>,
     State(state): State<AppState>,
-    form: Result<ValidatedForm<ForgotPasswordResetForm>, ServerError>,
+    form: Result<ValidatedForm<ForgotPasswordResetForm>, Error>,
 ) -> impl IntoResponse {
     let toast = ToastCtx::<UnauthenticatedState>::new(&state, &messages);
 
@@ -316,7 +316,7 @@ pub async fn login_post_handler(
     RequestLanguage(messages): RequestLanguage<Messages>,
     State(state): State<AppState>,
     cookies: Cookies,
-    form: Result<ValidatedForm<LoginForm>, ServerError>,
+    form: Result<ValidatedForm<LoginForm>, Error>,
 ) -> impl IntoResponse {
     let toast = ToastCtx::<UnauthenticatedState>::new(&state, &messages);
 
@@ -474,7 +474,7 @@ pub async fn register_post_handler(
     OptionalAuth(user): OptionalAuth,
     RequestLanguage(messages): RequestLanguage<Messages>,
     State(state): State<AppState>,
-    form: Result<ValidatedForm<RegisterForm>, ServerError>,
+    form: Result<ValidatedForm<RegisterForm>, Error>,
 ) -> impl IntoResponse {
     if user.is_some() {
         Redirect::to("/recipes").into_response()
@@ -488,7 +488,7 @@ pub async fn register_post_handler(
 
         let ValidatedForm(form) = match form {
             Ok(form) => form,
-            Err(ServerError::ValidationError(err)) => {
+            Err(Error::Validation(err)) => {
                 let message = err
                     .field_errors()
                     .values()
@@ -500,7 +500,7 @@ pub async fn register_post_handler(
 
                 return toast.error(StatusCode::UNPROCESSABLE_ENTITY.into_response(), &message);
             }
-            Err(ServerError::AxumFormRejection(_)) => {
+            Err(_) => {
                 return toast.error(
                     StatusCode::BAD_REQUEST.into_response(),
                     &messages.toast_auth_credentials_invalid(),

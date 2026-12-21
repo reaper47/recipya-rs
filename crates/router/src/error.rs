@@ -8,7 +8,7 @@ use uuid::Uuid;
 
 use support::impl_display_as_debug;
 
-use crate::Error::FailFetch;
+use crate::Error::{FailFetch, FormRejection, Validation};
 
 /// Result type for errors related to the server.
 pub type Result<T> = core::result::Result<T, Error>;
@@ -72,6 +72,8 @@ pub enum Error {
     #[from]
     Email(email::Error),
     #[from]
+    FormRejection(axum::extract::rejection::FormRejection),
+    #[from]
     Http(axum::http::Error),
     #[from]
     Integration(integrations::Error),
@@ -85,6 +87,8 @@ pub enum Error {
     Scraper(recipya_scraper::Error),
     #[from]
     Token(auth::token::Error),
+    #[from]
+    Validation(validator::ValidationErrors),
     #[from]
     Var(std::env::VarError),
 }
@@ -135,7 +139,6 @@ impl Error {
                     id: "-1".into(),
                 },
             ),
-            Form => (StatusCode::BAD_REQUEST, ClientError::FormError),
             Gone => (StatusCode::GONE, ClientError::Gone),
             AdminOnly | InvalidClaims => (StatusCode::UNAUTHORIZED, ClientError::Unauthorized),
             NoUser => (
@@ -148,6 +151,9 @@ impl Error {
             UserNotAdmin => (StatusCode::FORBIDDEN, ClientError::ForbiddenRequest),
 
             // Modules
+            Form | FormRejection(_) | Validation(_) => {
+                (StatusCode::BAD_REQUEST, ClientError::FormError)
+            }
             Model(models::Error::EntityNotFound { entity, id }) => (
                 StatusCode::NOT_FOUND,
                 ClientError::EntityNotFound {

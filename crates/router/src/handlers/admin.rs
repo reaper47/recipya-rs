@@ -13,7 +13,7 @@ use support::states::AuthenticatedState;
 use validator::Validate;
 
 use crate::Error;
-use crate::extractors::{ServerError, ValidatedForm};
+use crate::extractors::ValidatedForm;
 use crate::middleware::mw_auth::RequireAuth;
 use crate::schemas::admin::{UpdatePasswordForm, UserRowParams};
 use crate::schemas::auth::RegisterForm;
@@ -161,7 +161,7 @@ pub async fn update_user_handler(
     RequestLanguage(messages): RequestLanguage<Messages>,
     state: State<AppState>,
     Path(user_id): Path<Uuid>,
-    form: Result<ValidatedForm<UpdatePasswordForm>, ServerError>,
+    form: Result<ValidatedForm<UpdatePasswordForm>, Error>,
 ) -> impl IntoResponse {
     let toast = ToastCtx::<AuthenticatedState>::new(&state, user.id, &messages);
 

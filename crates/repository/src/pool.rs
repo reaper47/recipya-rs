@@ -10,6 +10,7 @@ use diesel_migrations::{EmbeddedMigrations, MigrationHarness, embed_migrations};
 use futures_util::FutureExt;
 use postgres_rustls::MakeTlsConnector;
 use rustls::pki_types::CertificateDer;
+use rustls::pki_types::pem::PemObject;
 use rustls::{ClientConfig, RootCertStore};
 use tokio_postgres::{Config, NoTls};
 use tokio_rustls::TlsConnector;
@@ -138,9 +139,19 @@ async fn establish(
         let pg_cert = include_bytes!("../../../pg_cert.pem");
 
         let mut root_cert_store = RootCertStore::empty();
-        root_cert_store.add_parsable_certificates([CertificateDer::from(pg_cert.as_ref())]);
+        for cert in CertificateDer::pem_slice_iter(pg_cert) {
+            let cert = cert.map_err(|err| {
+                ConnectionError::BadConnection(format!("Invalid PEM certificate: {err}"))
+            })?;
+            root_cert_store.add(cert).map_err(|err| {
+                ConnectionError::BadConnection(format!("Invalid root certificate: {err}"))
+            })?;
+        }
 
-        let client_config = ClientConfig::builder()
+        let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
+        let client_config = ClientConfig::builder_with_provider(provider)
+            .with_safe_default_protocol_versions()
+            .map_err(|err| ConnectionError::BadConnection(format!("TLS config error: {err}")))?
             .with_root_certificates(root_cert_store)
             .with_no_client_auth();
 
