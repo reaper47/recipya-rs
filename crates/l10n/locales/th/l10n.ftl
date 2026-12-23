@@ -612,3 +612,5 @@ shopping-list-single-title = รายการซื้อของ
 recipes-page = หน้าสูตรอาหาร
 keyboard-shortcuts-select-all-recipes = เลือกสูตรอาหารทั้งหมด (โหมดเลือก)
 keyboard-shortcuts-select-range-recipes = เลือกช่วงของสูตรอาหาร (โหมดเลือก)
+translations = การแปล
+help-improve-translations = ช่วยปรับปรุงคำแปล

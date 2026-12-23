@@ -617,3 +617,5 @@ shopping-list-single-title = Lista tax-xiri
 recipes-page = Paġna tar-riċetti
 keyboard-shortcuts-select-all-recipes = Agħżel ir-riċetti kollha (modalità ta’ għażla)
 keyboard-shortcuts-select-range-recipes = Agħżel medda ta’ riċetti (modalità ta’ għażla)
+translations = Traduzzjonijiet
+help-improve-translations = Għin biex titjiebu t-traduzzjonijiet.

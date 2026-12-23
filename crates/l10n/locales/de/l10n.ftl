@@ -617,3 +617,5 @@ shopping-list-single-title = Einkaufsliste
 recipes-page = Rezeptseite
 keyboard-shortcuts-select-all-recipes = Alle Rezepte auswählen (Auswahlmodus)
 keyboard-shortcuts-select-range-recipes = Einen Bereich von Rezepten auswählen (Auswahlmodus)
+translations = Übersetzungen
+help-improve-translations = Helfen Sie, Übersetzungen zu verbessern.

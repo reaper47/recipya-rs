@@ -617,3 +617,5 @@ shopping-list-single-title = শপিং তালিকা
 recipes-page = রেসিপির পৃষ্ঠা
 keyboard-shortcuts-select-all-recipes = সব রেসিপি নির্বাচন করুন (নির্বাচন মোড)
 keyboard-shortcuts-select-range-recipes = রেসিপির একটি পরিসর নির্বাচন করুন (নির্বাচন মোড)
+translations = অনুবাদসমূহ
+help-improve-translations = অনুবাদগুলো উন্নত করতে সাহায্য করুন।

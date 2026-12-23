@@ -617,3 +617,5 @@ shopping-list-single-title = Ostoslista
 recipes-page = Reseptisivu
 keyboard-shortcuts-select-all-recipes = Valitse kaikki reseptit (valintatila)
 keyboard-shortcuts-select-range-recipes = Valitse reseptien alue (valintatila)
+translations = Käännökset
+help-improve-translations = Auta parantamaan käännöksiä.

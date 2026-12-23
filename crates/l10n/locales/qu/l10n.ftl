@@ -612,3 +612,5 @@ shopping-list-single-title = Lista de compras
 recipes-page = Recetas página
 keyboard-shortcuts-select-all-recipes = Recetas todas selecciones (selección modo)
 keyboard-shortcuts-select-range-recipes = Recetas un rango selekta (selekshon modo)
+translations = Traducciones
+help-improve-translations = Tradukshonkuna allichaypaq yanapay.

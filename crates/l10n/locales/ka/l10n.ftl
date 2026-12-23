@@ -617,3 +617,5 @@ shopping-list-single-title = საყიდლების სია
 recipes-page = რეცეპტების გვერდი
 keyboard-shortcuts-select-all-recipes = ყველა რეცეპტის შერჩევა (შერჩევის რეჟიმი)
 keyboard-shortcuts-select-range-recipes = შეარჩიეთ რეცეპტების დიაპაზონი (შერჩევის რეჟიმი)
+translations = თარგმნები
+help-improve-translations = დაეხმარეთ თარგმნების გაუმჯობესებას.

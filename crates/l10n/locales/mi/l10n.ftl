@@ -612,3 +612,5 @@ shopping-list-single-title = Rārangi hoko
 recipes-page = Whārangi tīwae
 keyboard-shortcuts-select-all-recipes = Kōwhiria ngā pīnake katoa (aratau kōwhiri)
 keyboard-shortcuts-select-range-recipes = Kōwhiria tētahi awhe o ngā reipea (aratau kōwhiri)
+translations = Ngā whakamāoritanga
+help-improve-translations = Awhina ki te whakapai ake i ngā whakamāoritanga.

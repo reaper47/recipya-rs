@@ -807,6 +807,7 @@ update-div-last-checked-at = Last checked: { $date }
 update-div-last-updated-at = Last updated: { $date }
 update-div-read-release-notes = Read the { $link }
 update-div-release-notes = release notes
+<<<<<<< HEAD
 
 ## Providers
 
@@ -830,3 +831,7 @@ where-to-fetch =
     .openai-credentials = Visit the <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI dashboard</a> to generate an API key.
     .together-credentials = Visit the <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together dashboard</a> to generate an API key.
     .xai-credentials = Visit the <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI dashboard</a> to generate an API key.
+=======
+translations = Translations
+help-improve-translations = Help improve translations.
+>>>>>>> 0457eb4892f6abd2ce1194f9007a19c08795468a

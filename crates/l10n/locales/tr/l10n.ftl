@@ -617,3 +617,5 @@ shopping-list-single-title = Alışveriş listesi
 recipes-page = Tarifler sayfası
 keyboard-shortcuts-select-all-recipes = Tüm tarifleri seç (seçim modu)
 keyboard-shortcuts-select-range-recipes = Bir tarif aralığı seçin (seçim modu)
+translations = Çeviriler
+help-improve-translations = Çevirileri geliştirmeye yardımcı olun.

@@ -617,3 +617,5 @@ shopping-list-single-title = షాపింగ్ జాబితా
 recipes-page = వంటకాల పేజీ
 keyboard-shortcuts-select-all-recipes = అన్ని వంటకాలను ఎంచుకోండి (ఎంచుకునే మోడ్)
 keyboard-shortcuts-select-range-recipes = రెసిపీల పరిధిని ఎంచుకోండి (ఎంచుకునే మోడ్)
+translations = అనువాదాలు
+help-improve-translations = అనువాదాలను మెరుగుపరచడంలో సహాయపడండి.

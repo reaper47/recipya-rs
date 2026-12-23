@@ -617,3 +617,5 @@ shopping-list-single-title = Listahan ng pamimili
 recipes-page = Pahina ng mga resipe
 keyboard-shortcuts-select-all-recipes = Piliin ang lahat ng recipe (piliing mode)
 keyboard-shortcuts-select-range-recipes = Pumili ng saklaw ng mga recipe (piliing mode)
+translations = Mga Salin
+help-improve-translations = Tumulong na pagbutihin ang mga salin.

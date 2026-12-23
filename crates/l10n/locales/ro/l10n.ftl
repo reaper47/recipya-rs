@@ -617,3 +617,5 @@ shopping-list-single-title = Listă de cumpărături
 recipes-page = Pagina de rețete
 keyboard-shortcuts-select-all-recipes = Selectați toate rețetele (mod de selecție)
 keyboard-shortcuts-select-range-recipes = Selectați un interval de rețete (mod de selecție)
+translations = Traduceri
+help-improve-translations = Ajută la îmbunătățirea traducerilor.

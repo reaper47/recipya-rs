@@ -612,3 +612,5 @@ shopping-list-single-title = 쇼핑 목록
 recipes-page = 레시피 페이지
 keyboard-shortcuts-select-all-recipes = 모든 레시피 선택 (선택 모드)
 keyboard-shortcuts-select-range-recipes = 레시피 범위 선택 (선택 모드)
+translations = 번역
+help-improve-translations = 번역 개선에 도움을 주세요.

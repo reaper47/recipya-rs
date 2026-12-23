@@ -617,3 +617,5 @@ shopping-list-single-title = ক্ৰয়-তালিকা
 recipes-page = ৰেচিপি পৃষ্ঠা
 keyboard-shortcuts-select-all-recipes = সকলো ৰেচিপি বাছনি কৰক (বাছনি মোড)
 keyboard-shortcuts-select-range-recipes = ৰেচিপিৰ এটা পৰিসৰ বাছনি কৰক (বাছনি মোড)
+translations = অনুবাদসমূহ
+help-improve-translations = অনুবাদসমূহ উন্নত কৰাত সহায় কৰক।

@@ -617,3 +617,5 @@ shopping-list-single-title = خریداری کی فہرست
 recipes-page = نسخوں کا صفحہ
 keyboard-shortcuts-select-all-recipes = تمام رسپیز منتخب کریں (منتخب کرنے کا موڈ)
 keyboard-shortcuts-select-range-recipes = نسخوں کی ایک حد منتخب کریں (منتخب کرنے کا موڈ)
+translations = ترجمے
+help-improve-translations = ترجموں کو بہتر بنانے میں مدد کریں۔

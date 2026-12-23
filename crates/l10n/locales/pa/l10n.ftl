@@ -617,3 +617,5 @@ shopping-list-single-title = ਸ਼ਾਪਿੰਗ ਸੂਚੀ
 recipes-page = ਰੈਸਿਪੀਆਂ ਪੰਨਾ
 keyboard-shortcuts-select-all-recipes = ਸਾਰੀਆਂ ਰੈਸਿਪੀਆਂ ਚੁਣੋ (ਚੋਣ ਮੋਡ)
 keyboard-shortcuts-select-range-recipes = ਰੈਸਿਪੀਆਂ ਦੀ ਇੱਕ ਰੇਂਜ ਚੁਣੋ (ਚੋਣ ਮੋਡ)
+translations = ਅਨੁਵਾਦ
+help-improve-translations = ਅਨੁਵਾਦਾਂ ਨੂੰ ਬਿਹਤਰ ਬਣਾਉਣ ਵਿੱਚ ਮਦਦ ਕਰੋ।

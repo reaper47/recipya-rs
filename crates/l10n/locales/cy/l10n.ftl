@@ -617,3 +617,5 @@ shopping-list-single-title = Rhestr siopa
 recipes-page = Tudalen ryságlau
 keyboard-shortcuts-select-all-recipes = Dewiswch yr holl rysáit (modd dewis)
 keyboard-shortcuts-select-range-recipes = Dewiswch ystod o ryseitiau (modd dewis)
+translations = Cyfieithiadau
+help-improve-translations = Help improve translations.

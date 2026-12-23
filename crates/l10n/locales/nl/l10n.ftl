@@ -617,3 +617,5 @@ shopping-list-single-title = Winkellijst
 recipes-page = Receptenpagina
 keyboard-shortcuts-select-all-recipes = Alle recepten selecteren (selectiemodus)
 keyboard-shortcuts-select-range-recipes = Selecteer een reeks recepten (selectiemodus)
+translations = Vertalingen
+help-improve-translations = Help bij het verbeteren van vertalingen.

@@ -612,3 +612,5 @@ shopping-list-single-title = Senarai beli-belah
 recipes-page = Halaman resipi
 keyboard-shortcuts-select-all-recipes = Pilih semua resipi (mod pilih)
 keyboard-shortcuts-select-range-recipes = Pilih julat resipi (mod pilih)
+translations = Terjemahan
+help-improve-translations = Bantuan untuk menambah baik terjemahan.

@@ -612,3 +612,5 @@ shopping-list-single-title = ລາຍການຊື້ເຄື່ອງ
 recipes-page = ໜ້າສູດອາຫານ
 keyboard-shortcuts-select-all-recipes = ເລືອກສູດອາຫານທັງໝົດ (ໂໝດເລືອກ)
 keyboard-shortcuts-select-range-recipes = ເລືອກຊ່ວງຂອງສູດອາຫານ (ໂໝດເລືອກ)
+translations = ການແປງ
+help-improve-translations = ຊ່ວຍປັບປຸງການແປງ.

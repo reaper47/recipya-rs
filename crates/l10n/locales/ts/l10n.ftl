@@ -617,3 +617,5 @@ shopping-list-single-title = Xitsongo xa thenga
 recipes-page = Lepele la resipi
 keyboard-shortcuts-select-all-recipes = Khetha yonke imifino (modo yokhetha)
 keyboard-shortcuts-select-range-recipes = Khetha uluhlu lwezidlo (moodi yokukhetha)
+translations = Tlhaloso
+help-improve-translations = Hambela phambili ngokuphucula ukuhunyushwa.

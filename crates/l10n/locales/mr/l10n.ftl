@@ -617,3 +617,5 @@ shopping-list-single-title = शॉपिंग लिस्ट
 recipes-page = रेसिपी पृष्ठ
 keyboard-shortcuts-select-all-recipes = सर्व रेसिपी निवडा (निवड मोड)
 keyboard-shortcuts-select-range-recipes = रेसिपींची एक मालिका निवडा (निवड मोड)
+translations = अनुवाद
+help-improve-translations = अनुवाद सुधारण्यास मदत करा.

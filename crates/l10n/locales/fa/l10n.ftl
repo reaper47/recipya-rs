@@ -617,3 +617,5 @@ shopping-list-single-title = فهرست خرید
 recipes-page = صفحهٔ دستورهای پخت
 keyboard-shortcuts-select-all-recipes = انتخاب همه دستورهای آشپزی (حالت انتخاب)
 keyboard-shortcuts-select-range-recipes = یک محدوده از دستورهای پخت را انتخاب کنید (حالت انتخاب)
+translations = ترجمه‌ها
+help-improve-translations = به بهبود ترجمه‌ها کمک کنید.

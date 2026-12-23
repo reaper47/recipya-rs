@@ -617,3 +617,5 @@ shopping-list-single-title = Nákupný zoznam
 recipes-page = Stránka s receptami
 keyboard-shortcuts-select-all-recipes = Vybrať všetky recepty (režim výberu)
 keyboard-shortcuts-select-range-recipes = Vyberte rozsah receptov (režim výberu)
+translations = Preklady
+help-improve-translations = Pomôžte nám zlepšovať preklady.
