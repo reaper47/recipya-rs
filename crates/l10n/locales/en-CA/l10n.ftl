@@ -414,6 +414,11 @@ recipe-timeline-event-image = Event image
 recipe-timeline-no-image = No image
 recipe-timeline-open = Open timeline
 
+recipe-missing =
+    .name = Missing name
+    .ingredients = Missing ingredients
+    .instructions = Missing instructions
+
 ## Add recipe page
 
 add-recipe-page-title = Add recipe
@@ -812,6 +817,7 @@ failed-fetch-user-provider = Failed to fetch the user's provider.
 preparing-extraction = Preparing extraction…
 extracting-with-llm = Extracting with LLM { $model }…
 inserting-recipe-in-db = Saving recipe…
+models-loading = Models are loading. Please wait…
 provider-reconfigured = Provider credentials have been updated.
 use-admin-credentials-for-providers = The administrator has set the credentials for your providers.
 where-to-fetch =

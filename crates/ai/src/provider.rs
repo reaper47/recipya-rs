@@ -1,7 +1,8 @@
 use std::{
-    collections::{BTreeMap, btree_map},
+    collections::{BTreeMap, HashMap, btree_map},
     fmt,
     marker::PhantomData,
+    sync::LazyLock,
 };
 
 use futures::future::try_join_all;
@@ -9,9 +10,75 @@ use genai::{Client, adapter::AdapterKind};
 use secrets::EncryptedPayload;
 use zeroize::{Zeroize, ZeroizeOnDrop};
 
-use support::{states::InitialState, types::nonempty::NonEmptyString};
+use support::{regexp::time::DATE_REGEX, states::InitialState, types::nonempty::NonEmptyString};
 
 use crate::{Error, Result};
+
+static EXLUCDED_MODELS: LazyLock<HashMap<SupportedProvider, &[&str]>> = LazyLock::new(|| {
+    HashMap::from([
+        (SupportedProvider::DeepSeek, &["deepseek-v4-pro"][..]),
+        (
+            SupportedProvider::Gemini,
+            &[
+                "lyria",
+                "tts",
+                "nano-banana",
+                "omni",
+                "transcribe",
+                "preview",
+                "gemini-2.5-computer-use-preview-10-2025",
+                "gemini-2.5-pro",
+                "gemini-2.5-flash",
+                "gemini-2.5-flash-lite",
+                "gemini-2.5-flash-image",
+                "gemini-3-pro-image-preview",
+                "gemini-3-pro-image",
+                "gemini-3.1-flash-image-preview",
+                "gemini-3.1-flash-image",
+                "gemini-3.1-flash-lite-image",
+                "gemini-4-helium",
+                "gemini-robotics-er-2-preview",
+                "antigravity-preview-05-2026",
+                "antigravity-preview-09-2026",
+                "antigravity-preview-latest",
+                "deep-research-max-preview-04-2026",
+                "gemini-3.1-pro-preview-customtools",
+                "gemma-4-26b-a4b-it",
+                "gemma-4-31b-it",
+            ][..],
+        ),
+        (
+            SupportedProvider::OpenAI,
+            &[
+                "tts",
+                "audio",
+                "embedding",
+                "healthcare",
+                "image",
+                "live",
+                "moderation",
+                "realtime",
+                "search-api",
+                "transcribe",
+                "whisper",
+            ][..],
+        ),
+        (
+            SupportedProvider::OllamaCloud,
+            &[
+                "beam",
+                "clef",
+                "deepseek-v4-pro",
+                "gpt-oss",
+                "nemotron",
+                "ergo",
+                "glm-5.2",
+                "glm-5.3",
+            ][..],
+        ),
+        (SupportedProvider::Xai, &["grok-imagine", "multi-agent"][..]),
+    ])
+});
 
 /// Providers that have been set up, keyed by provider and mapped to their credentials.
 pub struct ConfiguredProviders(BTreeMap<Provider, AnyProviderCredentials>);
@@ -114,6 +181,7 @@ impl ConfiguredProviders {
 
                 let mut models = client.all_model_names(kind, None).await?;
                 skip_unused_models(&provider, &mut models);
+                models.sort();
 
                 Ok((provider, models))
             }
@@ -134,56 +202,35 @@ impl IntoIterator for ConfiguredProviders {
 }
 
 fn skip_unused_models(provider: &Provider, models: &mut Vec<String>) {
-    match provider.name() {
-        SupportedProvider::Anthropic => {}
-        SupportedProvider::DeepSeek => todo!(),
-        SupportedProvider::Fireworks => todo!(),
-        SupportedProvider::Gemini => {
+    let provider_name = provider.name();
+    let excluded = EXLUCDED_MODELS
+        .get(provider_name)
+        .copied()
+        .unwrap_or_default();
+
+    match provider_name {
+        SupportedProvider::DeepSeek
+        | SupportedProvider::Gemini
+        | SupportedProvider::OllamaCloud
+        | SupportedProvider::Xai => {
             models.retain(|m| {
                 let id = m.as_str();
-
-                if id.starts_with("lyria")
-                    || id.contains("tts")
-                    || id.contains("nano-banana")
-                    || id.contains("omni")
-                    || id.contains("transcribe")
-                    || id.contains("preview")
-                {
-                    return false;
-                }
-
-                ![
-                    "gemini-2.5-computer-use-preview-10-2025",
-                    "gemini-2.5-pro",
-                    "gemini-2.5-flash",
-                    "gemini-2.5-flash-lite",
-                    "gemini-2.5-flash-image",
-                    "gemini-3-pro-image-preview",
-                    "gemini-3-pro-image",
-                    "gemini-3.1-flash-image-preview",
-                    "gemini-3.1-flash-image",
-                    "gemini-3.1-flash-lite-image",
-                    "gemini-4-helium",
-                    "gemini-robotics-er-2-preview",
-                    "antigravity-preview-05-2026",
-                    "antigravity-preview-09-2026",
-                    "antigravity-preview-latest",
-                    "deep-research-max-preview-04-2026",
-                    "gemini-3.1-pro-preview-customtools",
-                    "gemma-4-26b-a4b-it",
-                    "gemma-4-31b-it",
-                ]
-                .contains(&id)
+                !excluded.iter().any(|s| id.contains(s))
             });
         }
-        SupportedProvider::GitHubCopilot => todo!(),
-        SupportedProvider::LlamaCpp => todo!(),
-        SupportedProvider::Ollama => todo!(),
-        SupportedProvider::OllamaCloud => todo!(),
-        SupportedProvider::Omlx => todo!(),
-        SupportedProvider::OpenAI => todo!(),
-        SupportedProvider::Together => todo!(),
-        SupportedProvider::Xai => todo!(),
+        SupportedProvider::OpenAI => {
+            models.retain(|m| {
+                let id = m.as_str();
+                !excluded.iter().any(|s| id.contains(s)) && !DATE_REGEX.is_match(id)
+            });
+        }
+        SupportedProvider::Anthropic
+        | SupportedProvider::Fireworks
+        | SupportedProvider::GitHubCopilot
+        | SupportedProvider::LlamaCpp
+        | SupportedProvider::Ollama
+        | SupportedProvider::Omlx
+        | SupportedProvider::Together => {}
     }
 }
 
@@ -215,7 +262,7 @@ impl<'a> IntoIterator for &'a ConfiguredProvidersWithModels {
 }
 
 /// An AI provider that is supported by the application.
-#[derive(Default, Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Default, Clone, Debug, Hash, PartialEq, Eq, PartialOrd, Ord)]
 pub enum SupportedProvider {
     #[default]
     Anthropic,
@@ -303,6 +350,24 @@ impl SupportedProvider {
             Self::OpenAI => AdapterKind::OpenAI,
             Self::Together => AdapterKind::Together,
             Self::Xai => AdapterKind::Xai,
+        }
+    }
+
+    /// Adjusts the model name with the adapter, if applicable.
+    pub fn adjust_model(&self, model: &str) -> String {
+        match self {
+            Self::Anthropic
+            | Self::DeepSeek
+            | Self::Fireworks
+            | Self::Gemini
+            | Self::GitHubCopilot
+            | Self::LlamaCpp
+            | Self::Ollama
+            | Self::Omlx
+            | Self::OpenAI
+            | Self::Together
+            | Self::Xai => model.to_string(),
+            Self::OllamaCloud => format!("ollama_cloud::{model}"),
         }
     }
 }

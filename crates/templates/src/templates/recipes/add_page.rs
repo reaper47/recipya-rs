@@ -239,7 +239,11 @@ fn add_digitise_dialog(messages: &Messages) -> Markup {
                         input type="radio" name="digitise-recipe-tab" checked _="on click set #digitise-recipes-dialog-container.style.width to ''";
                         (messages.ai())
                     }
-                    div #digitise-dialog-ai-content class="tab-content bg-base-100 border-base-300 p-3" {}
+                    div #digitise-dialog-ai-content class="tab-content bg-base-100 border-base-300 p-3" {
+                        p .text-sm {
+                            "Models are loading. Please wait."
+                        }
+                    }
 
                     // Tab #2: Digitise recipes using traditional OCR technology
                     label .tab title=(messages.add_digitise_dialog_ocr_tab_description()) {
@@ -633,9 +637,10 @@ pub fn render_digitise_dialog_content(messages: &Messages, data: &AiData) -> Mar
                             }
                             hr;
                             @for (provider, models) in &data.configured_providers {
-                                optgroup label=(provider.name()) {
+                                @let p = provider.name();
+                                optgroup label=(p) {
                                     @for model in models {
-                                        option value={ (provider.name()) ";" (model) } {
+                                        option value={ (p) ";" (p.adjust_model(model)) } {
                                             (model)
                                         }
                                     }

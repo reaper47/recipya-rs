@@ -3,7 +3,7 @@ use std::collections::{BTreeMap, HashMap};
 use async_trait::async_trait;
 use genai::{
     Client, ModelIden,
-    adapter::AdapterKind,
+    adapter::AdapterKind::{self, GeminiIx, OpenAIResp},
     chat::{ChatMessage, ChatOptions, ChatRequest, ChatResponseFormat, ContentPart},
     resolver::{AuthData, AuthResolver},
 };
@@ -66,6 +66,14 @@ impl RealAiClient {
             if let Some(encrypted_key) = encrypted_key {
                 let key = secrets.decrypt_with_master_key(&encrypted_key, user_id)?;
                 auth.insert(kind, AuthData::from_single(key));
+            }
+
+            if let Some((_, v)) = auth.get_key_value(&AdapterKind::OpenAI) {
+                auth.insert(OpenAIResp, v.clone());
+            }
+
+            if let Some((_, v)) = auth.get_key_value(&AdapterKind::Gemini) {
+                auth.insert(GeminiIx, v.clone());
             }
         }
 

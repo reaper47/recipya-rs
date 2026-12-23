@@ -216,7 +216,7 @@ async fn verify_recipe(
         insert_error_report(
             &state.mm,
             form,
-            "Missing name",
+            &messages.recipe_missing_name(),
             &msg,
             elapsed_time(start_time),
             user_id,
@@ -233,7 +233,7 @@ async fn verify_recipe(
         insert_error_report(
             &state.mm,
             form,
-            "Missing ingredients",
+            &messages.recipe_missing_ingredients(),
             &msg,
             elapsed_time(start_time),
             user_id,
@@ -250,7 +250,7 @@ async fn verify_recipe(
         insert_error_report(
             &state.mm,
             form,
-            "Missing instructions",
+            &messages.recipe_missing_instructions(),
             &msg,
             elapsed_time(start_time),
             user_id,
