@@ -1,16 +1,20 @@
+use std::assert_matches;
+
 use diesel::prelude::*;
 use diesel_async::RunQueryDsl;
 use uuid::Uuid;
 
+use ai::provider::ProviderCategory;
 use auth::types::Password;
 use models::Recipe;
 use models::recipe::structs::recipe::Keyword;
 use models::settings::UserSettingDetails;
 use models::{recipe::structs::recipe::Category, user::User};
 use repository::schema;
+use support::types::nonempty::NonEmptyString;
 use test_db::default_config;
 use test_fixtures::{insert_other_user, insert_user, test_user_email};
-use test_harness::{build_server_logged_in, create_app_state};
+use test_harness::{AppState, build_server_logged_in, create_app_state};
 
 use crate::{Result, recipe::utils::a_complete_recipe_for_create};
 
@@ -30,6 +34,122 @@ mod test_all {
             .collect::<Vec<_>>();
 
         pretty_assertions::assert_eq!(got, vec![user1.email, user2.email]);
+        Ok(())
+    }
+}
+
+mod api_providers {
+    use super::*;
+
+    #[tokio::test]
+    async fn test_configure_api_provider_with_key_ok() -> Result<()> {
+        let state = create_app_state(default_config()).await;
+        let user = insert_user(&state.mm).await?;
+        let key = NonEmptyString::try_from(
+            "sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQ-XXXXXXXX",
+        )?;
+        let (_, (num_before, _)) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
+
+        user.configure_api_provider_with_key(
+            &mut *state.mm.pool.get().await?,
+            &state.secrets,
+            1,
+            &key,
+        )
+        .await?;
+
+        let (_, (num_after, _)) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
+        assert_eq!(num_after.len(), num_before.len() + 1);
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn test_configure_api_provider_with_endpoint_ok() -> Result<()> {
+        let state = create_app_state(default_config()).await;
+        let user = insert_user(&state.mm).await?;
+        let endpoint = NonEmptyString::try_from("http://localhost:14432/api")?;
+        let (_, (num_before, _)) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
+
+        user.configure_api_provider_with_endpoint(&mut *state.mm.pool.get().await?, 1, &endpoint)
+            .await?;
+
+        let (_, (num_after, _)) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
+        assert_eq!(num_after.len(), num_before.len() + 1);
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn test_configure_api_provider_with_key_and_endpoint_ok() -> Result<()> {
+        let state = create_app_state(default_config()).await;
+        let user = insert_user(&state.mm).await?;
+        let key = NonEmptyString::try_from(
+            "sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQ-XXXXXXXX",
+        )?;
+        let endpoint = NonEmptyString::try_from("http://localhost:14432/api")?;
+        let (_, (num_before, _)) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
+
+        user.configure_api_provider_with_key_and_endpoint(
+            &mut *state.mm.pool.get().await?,
+            &state.secrets,
+            1,
+            &key,
+            &endpoint,
+        )
+        .await?;
+
+        let (_, (num_after, _)) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
+        assert_eq!(num_after.len(), num_before.len() + 1);
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn test_delete_user_provider_ok() -> Result<()> {
+        let state = create_app_state(default_config()).await;
+        let user = insert_user(&state.mm).await?;
+        let provider_id = 1;
+        let key = NonEmptyString::try_from(
+            "sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQ-XXXXXXXX",
+        )?;
+        let endpoint = NonEmptyString::try_from("http://localhost:14432/api")?;
+        user.configure_api_provider_with_key_and_endpoint(
+            &mut *state.mm.pool.get().await?,
+            &state.secrets,
+            provider_id,
+            &key,
+            &endpoint,
+        )
+        .await?;
+        let (_, (num_before, _)) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
+
+        user.delete_provider(&mut *state.mm.pool.get().await?, provider_id)
+            .await?;
+
+        let (_, (num_after, _)) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
+        assert_eq!(num_after.len(), num_before.len() - 1);
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn test_fetch_user_provider_ok() -> Result<()> {
+        let state = create_app_state(default_config()).await;
+        let user = insert_user(&state.mm).await?;
+        let provider_id = 1;
+        let key = NonEmptyString::try_from(
+            "sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQ-XXXXXXXX",
+        )?;
+        user.configure_api_provider_with_key(
+            &mut *state.mm.pool.get().await?,
+            &state.secrets,
+            provider_id,
+            &key,
+        )
+        .await?;
+
+        let (_, got_providers) = user
+            .fetch_provider(&state.mm, &ProviderCategory::Ai, provider_id)
+            .await?;
+
+        assert_eq!(got_providers.iter().next().unwrap().0.id(), provider_id);
         Ok(())
     }
 }
@@ -320,4 +440,86 @@ async fn test_update_remember_me_ok() -> Result<()> {
         .expect("user should have been present");
     pretty_assertions::assert_eq!(user.is_remember_me, true);
     Ok(())
+}
+
+mod update_use_admin_credentials_providers {
+    use super::*;
+
+    struct Fixture {
+        state: AppState,
+        admin: User,
+        non_admin: User,
+    }
+
+    impl Fixture {
+        async fn new() -> Result<Self> {
+            let state = create_app_state(default_config()).await;
+            let admin = insert_user(&state.mm).await?;
+            let non_admin = insert_other_user(&state.mm, "hello@test.com").await?;
+            Ok(Self {
+                state,
+                admin,
+                non_admin,
+            })
+        }
+
+        async fn assert_settings(
+            &self,
+            user: &User,
+            source_id: impl Into<Uuid>,
+            uses_shared: bool,
+            users_depend: bool,
+        ) -> Result<()> {
+            let settings = UserSettingDetails::get(&self.state.mm, user.id).await?;
+            assert_eq!(
+                settings.provider.provider_credentials_source_user_id,
+                source_id.into()
+            );
+            assert_eq!(settings.provider.uses_shared_credentials, uses_shared);
+            assert_eq!(settings.provider.users_depend_for_credentials, users_depend);
+            Ok(())
+        }
+    }
+
+    #[tokio::test]
+    async fn test_use_admin_when_admin_sets_true_ok() -> Result<()> {
+        let f = Fixture::new().await?;
+
+        f.admin
+            .update_use_admin_credentials_providers(&f.state.mm, true)
+            .await?;
+
+        f.assert_settings(&f.admin, f.admin.id, false, true).await?;
+        f.assert_settings(&f.non_admin, f.admin.id, true, false)
+            .await?;
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn test_use_admin_when_admin_sets_false_ok() -> Result<()> {
+        let f = Fixture::new().await?;
+
+        f.admin
+            .update_use_admin_credentials_providers(&f.state.mm, false)
+            .await?;
+
+        f.assert_settings(&f.admin, f.admin.id, false, false)
+            .await?;
+        f.assert_settings(&f.non_admin, f.non_admin.id, false, false)
+            .await?;
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn test_use_admin_when_not_admin_err() -> Result<()> {
+        let f = Fixture::new().await?;
+
+        let res = f
+            .non_admin
+            .update_use_admin_credentials_providers(&f.state.mm, true)
+            .await;
+
+        assert_matches!(res, Err(models::Error::AdminOnly));
+        Ok(())
+    }
 }

@@ -619,3 +619,60 @@ keyboard-shortcuts-select-all-recipes = Kies al resepte (keuzemodus)
 keyboard-shortcuts-select-range-recipes = Kies ’n reeks resepte (keusemodus)
 translations = Vertalings
 help-improve-translations = Help om vertalings te verbeter.
+ai = KI
+api-key = API-sleutel
+endpoint-url = Eindpunt-URL
+model = Model
+admin-only = Die bewerking word slegs deur die administrator toegelaat.
+auth-api-connect-failed = Kon nie outentiseer nie. Kontroleer die URL, gebruikersnaam en wagwoord.
+toast-bold-ingredients-failed = Kon nie die staat van vet bestanddele instel nie.
+toast-user-get-owner-failed = Kon nie die gebruiker se eienaar ophaal nie.
+toast-add-provider-success = Die verskaffer is suksesvol bygevoeg.
+toast-delete-provider-success = Die verskaffer is uitgevee.
+toast-settings-failed-delete-provider = Kon nie die verskaffer uitvee nie.
+toast-settings-fetch-ai-providers-configured-failed = Fout tydens die ophaal van die gekonfigureerde KI-aanbieders.
+toast-settings-fetch-ai-providers-unconfigured-failed = Fout by die ophaal van onopgestelde KI-aanbieders.
+toast-settings-insert-provider-credentials-failed = Kon nie verskafferseidentifikasie-inligting invoeg nie.
+toast-settings-edit-provider-credentials-failed = Kon nie verskaffersekrete wysig nie.
+toast-failed-get-database-connection = Kon nie ’n databasisverbinding verkry nie.
+toast-connection-successful = Verbinding suksesvol.
+recipe-create-failed = Kon nie die resep skep nie. Kontroleer asseblief die logboeke.
+recipe-missing =
+    .name = Ontbrekende naam
+    .ingredients = Ontbrekende bestanddele
+    .instructions = Ontbrekende instruksies
+add-digitise-dialog-title = Resepies digitaliseer
+add-digitise-dialog-ai-tab-placeholder = Resepies digitaliseer met behulp van ’n groot taalmodel (KI).
+add-digitise-dialog-ai-tab-setup = Stel ’n KI-verskaffer op
+    .description = Resepdigitalisering gebruik ’n groot taalmodel (LLM) om jou resep in ’n gestruktureerde formaat om te skakel. Om aan die gang te kom, koppel ’n KI-verskaffer.
+add-digitise-dialog-ocr-tab-description = Digitaliseer resepte met behulp van optiese karakterherkenning (OCR).
+ai-failed-client-init = Kon nie die KI-kliënt initialiseer nie. Verifieer asseblief die geloofsbriewe vir die gekonfigureerde KI-verskaffers.
+llm-model-select = Kies ’n model
+action-configure-ai-provider = Konfigureer KI-verskaffer
+action-digitise = Digitaliseer
+settings-connections-ai-providers = KI-konfigurasie
+    .description = Voer die API-sleutel en eindpunt vir elke KI-verskaffer in wat jy wil gebruik.
+settings-connections-ai-providers-select-unconfigured = Ongekonfigureerde verskaffers
+settings-connections-ai-providers-select-configured = Geconfigureerde verskaffers
+settings-connections-delete-provider-confirm = Is jy seker dat jy die '{ $name }'-verskaffer wil uitvee?
+apply-for-all-users = Pas toe vir alle gebruikers
+    .description-ai-providers = Gebruik dieselfde kredensialia van alle gekonfigureerde verskaffers vir alle gebruikers.
+failed-extract-recipe-using-llm = Kon nie die resep met behulp van die { $llm }-LLM onttrek nie. Kontroleer asseblief die logboeke.
+failed-fetch-user-provider = Kon nie die gebruiker se verskaffer ophaal nie.
+preparing-extraction = Besig om onttrekking voor te berei…
+extracting-with-llm = Onttrekking met LLM { $model }…
+inserting-recipe-in-db = Beskrywing word gestoor…
+models-loading = Modelle word gelaai. Wag asseblief…
+provider-reconfigured = Die verskaffer se aanmeldingskredietiale is bygewerk.
+use-admin-credentials-for-providers = Die administrator het die inlogbesonderhede vir u verskaffers ingestel.
+where-to-fetch =
+    .anthropic-credentials = Besoek die <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic-paneel</a> om ’n API-sleutel te genereer.
+    .deepseek-credentials = Besoek die <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek-paneel</a> om ’n API-sleutel te genereer.
+    .fireworks-credentials = Besoek die <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks-paneel</a> om ’n API-sleutel te genereer.
+    .gemini-credentials = Besoek die <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI-paneel</a> om ’n API-sleutel te genereer.
+    .githubcopilot-credentials = Besoek jou <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub-instellings</a> om ’n persoonlike toegangstoken te genereer.
+    .ollamacloud-credentials = Besoek die <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama-paneel</a> om ’n API-sleutel te genereer.
+    .openai-credentials = Besoek die <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI-paneel</a> om ’n API-sleutel te genereer.
+    .together-credentials = Besoek die <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together-paneel</a> om ’n API-sleutel te genereer.
+    .xai-credentials = Besoek die <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI-paneel</a> om ’n API-sleutel te genereer.
+model-comparison-guide = modelvergelykingsgids

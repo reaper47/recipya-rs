@@ -9,8 +9,9 @@ This document gives you a rough idea of the work planned ahead for Recipya. The 
 #### Recipes
 
 - [x] Add structured data to /recipes/{id}
-- [ ] Implement PDF file type
-- [ ] Implement OCR
+- [x] Implement PDF file type
+- [x] Implement OCR
+- [ ] Discard images that are the same on fetch
 
 #### Cookbook
 
@@ -27,10 +28,10 @@ This document gives you a rough idea of the work planned ahead for Recipya. The 
 ### Maintenance
 
 - [x] Move function validations to the type system
-- [ ] Update htmx to version 4.0
-- [ ] Add benchmarks
+- [x] Add benchmarks
 - [x] Prevent importing from multiple sources at the same time
 - [x] Accept importing multiple files for the same application
+- [ ] Review and fix scraper websites
 
 ## v1.1.0
 
@@ -57,6 +58,7 @@ This document gives you a rough idea of the work planned ahead for Recipya. The 
 
 - [ ] Don't allow changing of units of measurement in recipes when changing servings
 - [ ] Add queueing/retry for website import
+- [ ] Update htmx to version 4.0
 
 ### Improvements
 

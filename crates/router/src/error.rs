@@ -8,6 +8,8 @@ use uuid::Uuid;
 
 use support::impl_display_as_debug;
 
+use crate::Error::{FailFetch, FormRejection, Validation};
+
 /// Result type for errors related to the server.
 pub type Result<T> = core::result::Result<T, Error>;
 
@@ -16,6 +18,8 @@ pub type Result<T> = core::result::Result<T, Error>;
 #[derive(Debug, From)]
 pub enum Error {
     // Auth
+    AdminOnly,
+    ApiError(String),
     ConfirmForbidden,
     ConfirmInvalidToken,
     DeleteUser,
@@ -68,6 +72,8 @@ pub enum Error {
     #[from]
     Email(email::Error),
     #[from]
+    FormRejection(axum::extract::rejection::FormRejection),
+    #[from]
     Http(axum::http::Error),
     #[from]
     Integration(integrations::Error),
@@ -82,6 +88,8 @@ pub enum Error {
     #[from]
     Token(auth::token::Error),
     #[from]
+    Validation(validator::ValidationErrors),
+    #[from]
     Var(std::env::VarError),
 }
 
@@ -89,10 +97,10 @@ impl Error {
     /// Determines the HTTP status code and corresponding client error based on the current error state.
     pub fn client_status_and_error(&self) -> (StatusCode, ClientError) {
         use self::Error::{
-            BadTimeFormat, ConfirmForbidden, ConfirmInvalidToken, DeleteForbidden, EntityExists,
-            EntityNotFound, FailParse, FileExists, Form, Gone, InvalidClaims, InvalidPayload,
-            InvalidQuery, LoginFailUsernameNotFound, LogoutFail, LogoutForbidden, Model, NoToken,
-            NoUser, PwdNotMatching, UserNotAdmin,
+            AdminOnly, BadTimeFormat, ConfirmForbidden, ConfirmInvalidToken, DeleteForbidden,
+            EntityExists, EntityNotFound, FailParse, FileExists, Form, Gone, InvalidClaims,
+            InvalidPayload, InvalidQuery, LoginFailUsernameNotFound, LogoutFail, LogoutForbidden,
+            Model, NoToken, NoUser, PwdNotMatching, UserNotAdmin,
         };
 
         match self {
@@ -121,7 +129,7 @@ impl Error {
                     id: "-1".into(),
                 },
             ),
-            FailParse | InvalidPayload | InvalidQuery => {
+            FailParse | FailFetch | InvalidPayload | InvalidQuery => {
                 (StatusCode::BAD_REQUEST, ClientError::InvalidPayload)
             }
             FileExists => (
@@ -131,9 +139,8 @@ impl Error {
                     id: "-1".into(),
                 },
             ),
-            Form => (StatusCode::BAD_REQUEST, ClientError::FormError),
             Gone => (StatusCode::GONE, ClientError::Gone),
-            InvalidClaims => (StatusCode::UNAUTHORIZED, ClientError::Unauthorized),
+            AdminOnly | InvalidClaims => (StatusCode::UNAUTHORIZED, ClientError::Unauthorized),
             NoUser => (
                 StatusCode::INTERNAL_SERVER_ERROR,
                 ClientError::EntityNotFound {
@@ -144,6 +151,9 @@ impl Error {
             UserNotAdmin => (StatusCode::FORBIDDEN, ClientError::ForbiddenRequest),
 
             // Modules
+            Form | FormRejection(_) | Validation(_) => {
+                (StatusCode::BAD_REQUEST, ClientError::FormError)
+            }
             Model(models::Error::EntityNotFound { entity, id }) => (
                 StatusCode::NOT_FOUND,
                 ClientError::EntityNotFound {

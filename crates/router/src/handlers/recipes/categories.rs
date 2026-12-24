@@ -8,8 +8,8 @@ use tracing::error;
 use app::message::ToastCtx;
 use app::state::AppState;
 use l10n::Messages;
-use models::{Recipe, types::NonEmptyVec};
-use support::states::AuthenticatedState;
+use models::Recipe;
+use support::{states::AuthenticatedState, types::nonempty::NonEmptyVec};
 
 use crate::{
     Error,

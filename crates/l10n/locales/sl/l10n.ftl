@@ -619,3 +619,60 @@ keyboard-shortcuts-select-all-recipes = Izberi vse recepte (način izbire)
 keyboard-shortcuts-select-range-recipes = Izberite obseg receptov (način izbire)
 translations = Prevodi
 help-improve-translations = Pomagajte izboljšati prevode.
+ai = Umetna inteligenca
+api-key = API-ključ
+endpoint-url = URL končne točke
+model = Model
+admin-only = Operacijo lahko izvede samo skrbnik.
+auth-api-connect-failed = Avtentikacija ni bila uspešna. Preverite naslov URL, uporabniško ime in geslo.
+toast-bold-ingredients-failed = Stanja drznih sestavin ni bilo mogoče nastaviti.
+toast-user-get-owner-failed = Uporabnikovega lastnika ni bilo mogoče pridobiti.
+toast-add-provider-success = Ponudnik je bil uspešno dodan.
+toast-delete-provider-success = Ponudnik je bil odstranjen.
+toast-settings-failed-delete-provider = Ni bilo mogoče odstraniti ponudnika.
+toast-settings-fetch-ai-providers-configured-failed = Napaka pri pridobivanju konfiguriranih ponudnikov umetne inteligence.
+toast-settings-fetch-ai-providers-unconfigured-failed = Napaka pri pridobivanju nekonfiguriranih ponudnikov umetne inteligence.
+toast-settings-insert-provider-credentials-failed = Vstavljanje poverilnic ponudnika ni bilo uspešno.
+toast-settings-edit-provider-credentials-failed = Urejanje poverilnic ponudnika ni bilo uspešno.
+toast-failed-get-database-connection = Pridobitev povezave z zbirko podatkov ni bila uspešna.
+toast-connection-successful = Povezava je bila uspešno vzpostavljena.
+recipe-create-failed = Ustvarjanje recepta ni bilo uspešno. Preverite dnevnike.
+recipe-missing =
+    .name = Manjka ime
+    .ingredients = Manjkajoče sestavine
+    .instructions = Manjkajoča navodila
+add-digitise-dialog-title = Digitaliziraj recepte
+add-digitise-dialog-ai-tab-placeholder = Digitalizirajte recepte z uporabo velikega jezikovnega modela (AI).
+add-digitise-dialog-ai-tab-setup = Nastavite ponudnika umetne inteligence
+    .description = Digitalizacija receptov uporablja velik jezikovni model (LLM) za pretvorbo vašega recepta v strukturirano obliko. Za začetek povežite ponudnika umetne inteligence.
+add-digitise-dialog-ocr-tab-description = Digitalizirajte recepte z uporabo optičnega branja znakov (OCR).
+ai-failed-client-init = Ni bilo mogoče inicializirati odjemalca AI. Preverite poverilnice za konfigurirane ponudnike AI.
+llm-model-select = Izberite model
+action-configure-ai-provider = Konfiguriraj ponudnika umetne inteligence
+action-digitise = Digitaliziraj
+settings-connections-ai-providers = Nastavitve umetne inteligence
+    .description = Vnesite ključ API-ja in končno točko za vsakega ponudnika umetne inteligence, ki ga želite uporabljati.
+settings-connections-ai-providers-select-unconfigured = Nekonfigurirani ponudniki
+settings-connections-ai-providers-select-configured = Konfigurirani ponudniki
+settings-connections-delete-provider-confirm = Ali ste prepričani, da želite odstraniti ponudnika »{ $name }«?
+apply-for-all-users = Uporabi za vse uporabnike
+    .description-ai-providers = Za vse uporabnike uporabi iste poverilnice vseh konfiguriranih ponudnikov.
+failed-extract-recipe-using-llm = Recepta ni bilo mogoče izluščiti z uporabo LLM-ja { $llm }. Preverite dnevnike.
+failed-fetch-user-provider = Uporabnikovega ponudnika ni bilo mogoče pridobiti.
+preparing-extraction = Pripravljam ekstrakcijo…
+extracting-with-llm = Izvleček z LLM { $model }…
+inserting-recipe-in-db = Shranjevanje recepta…
+models-loading = Modeli se nalagajo. Prosim, počakajte…
+provider-reconfigured = Poverilnice ponudnika so bile posodobljene.
+use-admin-credentials-for-providers = Skrbnik je nastavil poverilnice za vaše ponudnike.
+where-to-fetch =
+    .anthropic-credentials = Obiščite <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">nadzorno ploščo Anthropic</a>, da ustvarite ključ API.
+    .deepseek-credentials = Obiščite <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">nadzorno ploščo DeepSeek</a>, da ustvarite ključ API.
+    .fireworks-credentials = Obiščite <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">nadzorno ploščo Fireworks</a>, da ustvarite ključ API.
+    .gemini-credentials = Obiščite <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">nadzorno ploščo Google AI</a>, da ustvarite ključ API.
+    .githubcopilot-credentials = Obiščite <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">svoje nastavitve GitHub</a>, da ustvarite osebni dostopni žeton.
+    .ollamacloud-credentials = Obiščite <a class="link" target="_blank" href="https://ollama.com/settings/keys">nadzorno ploščo Ollama</a>, da ustvarite ključ API.
+    .openai-credentials = Obiščite <a class="link" target="_blank" href="https://platform.openai.com/api-keys">nadzorno ploščo OpenAI</a>, da ustvarite ključ API.
+    .together-credentials = Obiščite <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">nadzorno ploščo Together</a>, da ustvarite ključ API.
+    .xai-credentials = Obiščite <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">nadzorno ploščo xAI</a>, da ustvarite ključ API.
+model-comparison-guide = vodnik za primerjavo modelov

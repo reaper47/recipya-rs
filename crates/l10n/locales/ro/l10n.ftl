@@ -619,3 +619,60 @@ keyboard-shortcuts-select-all-recipes = Selectați toate rețetele (mod de selec
 keyboard-shortcuts-select-range-recipes = Selectați un interval de rețete (mod de selecție)
 translations = Traduceri
 help-improve-translations = Ajută la îmbunătățirea traducerilor.
+ai = Inteligență artificială
+api-key = Cheie API
+endpoint-url = URL-ul endpointului
+model = Model
+admin-only = Operațiunea este permisă doar administratorului.
+auth-api-connect-failed = Nu s-a putut efectua autentificarea. Verificați URL-ul, numele de utilizator și parola.
+toast-bold-ingredients-failed = Nu s-a putut seta starea ingredientelor bold.
+toast-user-get-owner-failed = Nu s-a putut obține proprietarul utilizatorului.
+toast-add-provider-success = Furnizorul a fost adăugat cu succes.
+toast-delete-provider-success = Furnizorul a fost șters.
+toast-settings-failed-delete-provider = Nu s-a putut șterge furnizorul.
+toast-settings-fetch-ai-providers-configured-failed = Eroare la preluarea furnizorilor AI configurați.
+toast-settings-fetch-ai-providers-unconfigured-failed = Eroare la preluarea furnizorilor AI neconfigurați.
+toast-settings-insert-provider-credentials-failed = Nu s-au putut insera datele de autentificare ale furnizorului.
+toast-settings-edit-provider-credentials-failed = Nu s-au putut edita datele de autentificare ale furnizorului.
+toast-failed-get-database-connection = Nu s-a putut stabili conexiunea la baza de date.
+toast-connection-successful = Conexiune stabilită cu succes.
+recipe-create-failed = Nu s-a putut crea rețeta. Vă rugăm să verificați jurnalele.
+recipe-missing =
+    .name = Nume lipsă
+    .ingredients = Ingrediente lipsă
+    .instructions = Instrucțiuni lipsă
+add-digitise-dialog-title = Digitalizați rețetele
+add-digitise-dialog-ai-tab-placeholder = Digitalizați rețetele folosind un model lingvistic mare (AI).
+add-digitise-dialog-ai-tab-setup = Configurați un furnizor AI
+    .description = Digitalizarea rețetelor utilizează un model lingvistic mare (LLM) pentru a transforma rețeta dumneavoastră într-un format structurat. Pentru a începe, conectați un furnizor AI.
+add-digitise-dialog-ocr-tab-description = Digitalizați rețetele folosind recunoașterea optică a caracterelor (OCR).
+ai-failed-client-init = Nu s-a putut inițializa clientul AI. Vă rugăm să verificați datele de autentificare pentru furnizorii AI configurați.
+llm-model-select = Alegeți un model
+action-configure-ai-provider = Configurează furnizorul AI
+action-digitise = Digitalizare
+settings-connections-ai-providers = Configurare AI
+    .description = Introduceți cheia API și endpoint-ul pentru fiecare furnizor AI pe care doriți să îl utilizați.
+settings-connections-ai-providers-select-unconfigured = Furnizori neconfigurați
+settings-connections-ai-providers-select-configured = Furnizori configurați
+settings-connections-delete-provider-confirm = Sunteți sigur că doriți să ștergeți furnizorul „{ $name }”?
+apply-for-all-users = Aplicați pentru toți utilizatorii
+    .description-ai-providers = Utilizați aceleași date de autentificare ale tuturor furnizorilor configurați pentru toți utilizatorii.
+failed-extract-recipe-using-llm = Nu s-a reușit extragerea rețetei folosind LLM-ul { $llm }. Vă rugăm să verificați jurnalele.
+failed-fetch-user-provider = Nu s-a putut încărca furnizorul utilizatorului.
+preparing-extraction = Se pregătește extracția…
+extracting-with-llm = Extracție cu LLM { $model }…
+inserting-recipe-in-db = Se salvează rețeta…
+models-loading = Modelele se încarcă. Vă rugăm să așteptați…
+provider-reconfigured = Datele de autentificare ale furnizorului au fost actualizate.
+use-admin-credentials-for-providers = Administratorul a setat datele de autentificare pentru furnizorii dumneavoastră.
+where-to-fetch =
+    .anthropic-credentials = Vizitați <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">panoul Anthropic</a> pentru a genera o cheie API.
+    .deepseek-credentials = Vizitați <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">panoul DeepSeek</a> pentru a genera o cheie API.
+    .fireworks-credentials = Vizitați <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">panoul Fireworks</a> pentru a genera o cheie API.
+    .gemini-credentials = Vizitați <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">panoul Google AI</a> pentru a genera o cheie API.
+    .githubcopilot-credentials = Vizitați <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">setările GitHub</a> pentru a genera un token de acces personal.
+    .ollamacloud-credentials = Vizitați <a class="link" target="_blank" href="https://ollama.com/settings/keys">panoul Ollama</a> pentru a genera o cheie API.
+    .openai-credentials = Vizitați <a class="link" target="_blank" href="https://platform.openai.com/api-keys">panoul OpenAI</a> pentru a genera o cheie API.
+    .together-credentials = Vizitați <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">panoul Together</a> pentru a genera o cheie API.
+    .xai-credentials = Vizitați <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">panoul xAI</a> pentru a genera o cheie API.
+model-comparison-guide = Ghid de comparare a modelelor

@@ -1,5 +1,5 @@
-use core::fmt;
 use std::{
+    fmt,
     io::Write,
     ops::{Add, Sub},
 };

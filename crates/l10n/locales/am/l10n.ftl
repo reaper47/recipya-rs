@@ -619,3 +619,60 @@ keyboard-shortcuts-select-all-recipes = ሁሉንም ሪሴፖች ይምረጡ (
 keyboard-shortcuts-select-range-recipes = የሬሲፒዎችን ክልል ይምረጡ (የመምረጫ ሁነታ)
 translations = ትርጉሞች
 help-improve-translations = ትርጉሞችን ለማሻሻል ይረዱ።
+ai = ሰው ሠራሽ ብልህነት
+api-key = የAPI ቁልፍ
+endpoint-url = የኤንድፖይንት አድራሻ
+model = ሞዴል
+admin-only = ይህን ሥራ ማከናወን ለአስተዳዳሪው ብቻ የተፈቀደ ነው።
+auth-api-connect-failed = ማረጋገጫ ማድረግ አልተቻለም። ዩአርኤልን፣ የተጠቃሚ ስምን እና ምስጢረ ቃልን ይፈትሹ።
+toast-bold-ingredients-failed = የቦልድ ንጥረ ነገሮችን ሁኔታ ለመቀየር አልተቻለም።
+toast-user-get-owner-failed = የተጠቃሚውን ባለቤት ማግኘት አልተቻለም።
+toast-add-provider-success = አቅራቢው በተሳካ ሁኔታ ተጨምሯል።
+toast-delete-provider-success = አቅራቢው ተወግዷል።
+toast-settings-failed-delete-provider = አቅራቢውን ማስወገድ አልተቻለም።
+toast-settings-fetch-ai-providers-configured-failed = የተዋቀሩትን የAI አቅራቢዎች ለማግኘት ስህተት ተከስቷል።
+toast-settings-fetch-ai-providers-unconfigured-failed = የማይቀናበሩ የAI አቅራቢዎችን ለማግኘት ስህተት ተፈጥሯል።
+toast-settings-insert-provider-credentials-failed = የአቅራቢውን መረጃ ማስገባት አልተቻለም።
+toast-settings-edit-provider-credentials-failed = የአቅራቢውን መረጃ ለማስተካከል አልተቻለም።
+toast-failed-get-database-connection = የመረጃ ማከማቻ ግንኙነትን ለማግኘት አልተቻለም።
+toast-connection-successful = ግንኙነቱ በተሳካ ሁኔታ ተጠናቋል።
+recipe-create-failed = ሪሴፕን ለመፍጠር አልተቻለም። እባክዎ ሎጎችን ይመልከቱ።
+recipe-missing =
+    .name = ስም የለም
+    .ingredients = ግብዓቶች የለም
+    .instructions = መመሪያዎች የለም
+add-digitise-dialog-title = ቀመሮችን ዲጂታላይዝ
+add-digitise-dialog-ai-tab-placeholder = ትርኢቶችን በትልቅ ቋንቋ ሞዴል (AI) በመጠቀም ዲጂታላይዝ ማድረግ።
+add-digitise-dialog-ai-tab-setup = የAI አቅራቢ ያዘጋጁ
+    .description = የምግብ አሰራር ዲጂታላይዜሽን የምግብ አሰራርዎን ወደ አወቃቀር ያለው ቅርጽ ለመቀየር ትልቅ የቋንቋ ሞዴል (LLM) ይጠቀማል። ለመጀመር የAI አቅራቢ ያገናኙ።
+add-digitise-dialog-ocr-tab-description = ቀመራትን በጨረር መለየት ቴክኖሎጂ (OCR) በመጠቀም ዲጂታላዊ አድርጉ።
+ai-failed-client-init = የAI ክላይንትን ማስጀመር አልተቻለም። ለተቀናጀዩ የAI አቅራቢዎች የተዘጋጀውን የመለያ መረጃ እባክዎ ያረጋግጡ።
+llm-model-select = ሞዴል ይምረጡ
+action-configure-ai-provider = የAI አቅራቢን ያዘጋጁ
+action-digitise = ዲጂታላይዝ
+settings-connections-ai-providers = የAI አወቃቀር
+    .description = ለመጠቀም ለምትፈልጉት እያንዳንዱ የAI አቅራቢ API ቁልፍ እና መደበኛ አድራሻ ያስገቡ።
+settings-connections-ai-providers-select-unconfigured = ያልተዋቀሩ አቅራቢዎች
+settings-connections-ai-providers-select-configured = የተዋቀሩ አቅራቢዎች
+settings-connections-delete-provider-confirm = '{ $name }' አቅራቢን ለማስወገድ እርግጠኛ ነው?
+apply-for-all-users = ለሁሉም ተጠቃሚዎች ያመልክት
+    .description-ai-providers = ለሁሉም ተጠቃሚዎች የተዋቀሩትን ሁሉም አቅራቢዎች ተመሳሳይ የመለያ መረጃ ይጠቀም።
+failed-extract-recipe-using-llm = በ{ $llm } LLM ሪሴፕቱን ለማውጣት አልተቻለም። እባክዎ ሎጎችን ይመልከቱ።
+failed-fetch-user-provider = የተጠቃሚውን አቅራቢ ማግኘት አልተቻለም።
+preparing-extraction = ማውጣት እየተዘጋጀ ነው…
+extracting-with-llm = በ LLM { $model }… መውጣት
+inserting-recipe-in-db = ሪሴፕ ሲቀመጥ…
+models-loading = ሞዴሎች እየተጫኑ ነው። እባክዎ ይጠብቁ…
+provider-reconfigured = የአቅራቢው የመለያ መረጃዎች ተዘምነዋል።
+use-admin-credentials-for-providers = አስተዳዳሪው ለአቅራቢዎቻችሁ የመለያ መረጃዎቹን አስቀምጧል።
+where-to-fetch =
+    .anthropic-credentials = የAPI ቁልፍ ለመፍጠር ወደ <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">የAnthropic ዳሽቦርድ</a> ይጎብኙ።
+    .deepseek-credentials = የAPI ቁልፍ ለመፍጠር ወደ <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">የDeepSeek ዳሽቦርድ</a> ይጎብኙ።
+    .fireworks-credentials = የAPI ቁልፍ ለመፍጠር ወደ <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">የFireworks ዳሽቦርድ</a> ይጎብኙ።
+    .gemini-credentials = የAPI ቁልፍ ለመፍጠር ወደ <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">የGoogle AI ዳሽቦርድ</a> ይጎብኙ።
+    .githubcopilot-credentials = የግል መዳረሻ ቶከን ለመፍጠር ወደ <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">የGitHub تنظیمات</a> ይጎብኙ።
+    .ollamacloud-credentials = የAPI ቁልፍ ለመፍጠር ወደ <a class="link" target="_blank" href="https://ollama.com/settings/keys">የOllama ዳሽቦርድ</a> ይጎብኙ።
+    .openai-credentials = የAPI ቁልፍ ለመፍጠር ወደ <a class="link" target="_blank" href="https://platform.openai.com/api-keys">የOpenAI ዳሽቦርድ</a> ይጎብኙ።
+    .together-credentials = የAPI ቁልፍ ለመፍጠር ወደ <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">የTogether ዳሽቦርድ</a> ይጎብኙ።
+    .xai-credentials = የAPI ቁልፍ ለመፍጠር ወደ <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">የxAI ዳሽቦርድ</a> ይጎብኙ።
+model-comparison-guide = የሞዴል ንጽጽር መመሪያ

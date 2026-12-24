@@ -1,8 +1,8 @@
-use axum::response::IntoResponse;
+use axum::Json;
 
 use crate::{Result, middleware::mw_auth::RequireAuth};
 
 /// Handles the recipe schema endpoint.
-pub async fn recipe_schema_handler(RequireAuth(_): RequireAuth) -> Result<impl IntoResponse> {
-    Ok(schema_org::Recipe::schema().into_response())
+pub async fn recipe_schema_handler(RequireAuth(_): RequireAuth) -> Result<Json<serde_json::Value>> {
+    Ok(Json(schema_org::Recipe::schema()))
 }

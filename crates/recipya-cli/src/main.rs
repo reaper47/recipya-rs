@@ -5,7 +5,6 @@ mod server;
 mod sponsors;
 
 use dotenvy::dotenv;
-use rustls::crypto::ring;
 use support::fs::get_base_dir;
 use tracing_appender::non_blocking::WorkerGuard;
 use tracing_subscriber::EnvFilter;
@@ -30,7 +29,7 @@ async fn main() -> Result<()> {
 }
 
 fn init_crypto() {
-    ring::default_provider()
+    rustls::crypto::aws_lc_rs::default_provider()
         .install_default()
         .expect("failed to install crypto provider");
 }

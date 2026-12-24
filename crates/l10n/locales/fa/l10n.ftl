@@ -619,3 +619,60 @@ keyboard-shortcuts-select-all-recipes = انتخاب همه دستورهای آ�
 keyboard-shortcuts-select-range-recipes = یک محدوده از دستورهای پخت را انتخاب کنید (حالت انتخاب)
 translations = ترجمه‌ها
 help-improve-translations = به بهبود ترجمه‌ها کمک کنید.
+ai = هوش مصنوعی
+api-key = کلید API
+endpoint-url = URL نقطه پایانی
+model = مدل
+admin-only = این عملیات تنها توسط مدیر سیستم مجاز است.
+auth-api-connect-failed = امکان احراز هوای وجود ندارد. URL، نام کاربری و رمز عبور را بررسی کنید.
+toast-bold-ingredients-failed = نتوانست وضعیت مواد اولیه بولد تنظیم شود.
+toast-user-get-owner-failed = نتوانستیم مالک کاربر را دریافت کنیم.
+toast-add-provider-success = ارائه‌دهنده با موفقیت اضافه شد.
+toast-delete-provider-success = ارائه‌دهنده با موفقیت حذف شد.
+toast-settings-failed-delete-provider = حذف ارائه‌دهنده با شکست مواجه شد.
+toast-settings-fetch-ai-providers-configured-failed = خطا در دریافت ارائه‌دهندگان هوش مصنوعی پیکربندی‌شده.
+toast-settings-fetch-ai-providers-unconfigured-failed = خطا در دریافت ارائه‌دهندگان هوش مصنوعی پیکربندی‌نشده.
+toast-settings-insert-provider-credentials-failed = نمی‌توان اعتبارات ارائه‌دهنده را وارد کرد.
+toast-settings-edit-provider-credentials-failed = ویرایش اعتبارهای ارائه‌دهنده با شکست مواجه شد.
+toast-failed-get-database-connection = اتصال به پایگاه داده برقرار نشد.
+toast-connection-successful = اتصال با موفقیت برقرار شد.
+recipe-create-failed = ایجاد دستور غذا با شکست مواجه شد. لطفاً لاگ‌ها را بررسی کنید.
+recipe-missing =
+    .name = نام گم‌شده
+    .ingredients = مواد اولیه گم‌شده
+    .instructions = دستورالعمل‌های گم‌شده
+add-digitise-dialog-title = دیجیتالی کردن دستورهای پخت
+add-digitise-dialog-ai-tab-placeholder = دیجیتالی‌کردن دستورپخت‌ها با استفاده از یک مدل زبانی بزرگ (هوش مصنوعی).
+add-digitise-dialog-ai-tab-setup = تنظیم یک ارائه‌دهنده هوش مصنوعی
+    .description = دیجیتال‌سازی دستورپخت‌ها از یک مدل زبانی بزرگ (LLM) برای تبدیل دستورپخت شما به قالبی ساختارمند استفاده می‌کند. برای شروع، یک ارائه‌دهنده هوش مصنوعی را متصل کنید.
+add-digitise-dialog-ocr-tab-description = با استفاده از فناوری تشخیص نوری نویسه (OCR)، دستورهای آشپزی را دیجیتالی کنید.
+ai-failed-client-init = نمی‌توان کلاینت هوش مصنوعی را راه‌اندازی کرد. لطفاً اعتبارنامه‌های ارائه‌دهندگان هوش مصنوعی پیکربندی‌شده را بررسی کنید.
+llm-model-select = یک مدل را انتخاب کنید
+action-configure-ai-provider = پیکربندی ارائه‌دهنده هوش مصنوعی
+action-digitise = دیجیتالی‌سازی
+settings-connections-ai-providers = پیکربندی هوش مصنوعی
+    .description = کلید API و نقطه پایانی را برای هر ارائه‌دهنده هوش مصنوعی که می‌خواهید استفاده کنید وارد کنید.
+settings-connections-ai-providers-select-unconfigured = ارائه‌دهندگان پیکربندی‌نشده
+settings-connections-ai-providers-select-configured = ارائه‌دهندگان پیکربندی‌شده
+settings-connections-delete-provider-confirm = آیا مطمئن هستید که می‌خواهید ارائه‌دهنده «{ $name }» را حذف کنید؟
+apply-for-all-users = درخواست برای همه کاربران
+    .description-ai-providers = اعتبارنامه‌های یکسان تمام ارائه‌دهندگان پیکربندی‌شده را برای همه کاربران استفاده کنید.
+failed-extract-recipe-using-llm = استخراج دستور پخت با استفاده از مدل زبانی بزرگ { $llm } ناموفق بود. لطفاً لاگ‌ها را بررسی کنید.
+failed-fetch-user-provider = نتوانستیم ارائه‌دهندهٔ کاربر را دریافت کنیم.
+preparing-extraction = در حال آماده‌سازی استخراج…
+extracting-with-llm = استخراج با LLM { $model }…
+inserting-recipe-in-db = در حال ذخیره‌سازی دستور پخت…
+models-loading = مدل‌ها در حال بارگذاری هستند. لطفاً صبر کنید…
+provider-reconfigured = اعتبارات ارائه‌دهنده به‌روزرسانی شده‌اند.
+use-admin-credentials-for-providers = مدیر اعتبارات ارائه‌دهندگان شما را تنظیم کرده است.
+where-to-fetch =
+    .anthropic-credentials = برای ایجاد کلید API، به <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">داشبورد Anthropic</a> مراجعه کنید.
+    .deepseek-credentials = برای ایجاد کلید API، به <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">داشبورد DeepSeek</a> مراجعه کنید.
+    .fireworks-credentials = برای ایجاد کلید API، به <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">داشبورد Fireworks</a> مراجعه کنید.
+    .gemini-credentials = برای ایجاد کلید API، به <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">داشبورد Google AI</a> مراجعه کنید.
+    .githubcopilot-credentials = برای ایجاد یک رمز دسترسی شخصی، به <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">تنظیمات GitHub</a> خود مراجعه کنید.
+    .ollamacloud-credentials = برای ایجاد کلید API، به <a class="link" target="_blank" href="https://ollama.com/settings/keys">داشبورد Ollama</a> مراجعه کنید.
+    .openai-credentials = برای ایجاد کلید API، به <a class="link" target="_blank" href="https://platform.openai.com/api-keys">داشبورد OpenAI</a> مراجعه کنید.
+    .together-credentials = برای ایجاد کلید API، به <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">داشبورد Together</a> مراجعه کنید.
+    .xai-credentials = برای ایجاد کلید API، به <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">داشبورد xAI</a> مراجعه کنید.
+model-comparison-guide = راهنمای مقایسه مدل‌ها

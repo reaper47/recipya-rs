@@ -614,3 +614,60 @@ keyboard-shortcuts-select-all-recipes = Pilih semua resipi (mod pilih)
 keyboard-shortcuts-select-range-recipes = Pilih julat resipi (mod pilih)
 translations = Terjemahan
 help-improve-translations = Bantuan untuk menambah baik terjemahan.
+ai = AI
+api-key = Kunci API
+endpoint-url = URL titik akhir
+model = Model
+admin-only = Operasi hanya dibenarkan oleh pentadbir.
+auth-api-connect-failed = Tidak dapat mengesahkan identiti. Semak URL, nama pengguna dan kata laluan.
+toast-bold-ingredients-failed = Gagal menetapkan keadaan bahan tebal.
+toast-user-get-owner-failed = Gagal mendapatkan pemilik pengguna.
+toast-add-provider-success = Penyedia telah berjaya ditambah.
+toast-delete-provider-success = Pembekal telah dipadamkan.
+toast-settings-failed-delete-provider = Gagal memadam penyedia.
+toast-settings-fetch-ai-providers-configured-failed = Ralat semasa mendapatkan pembekal AI yang telah dikonfigurasikan.
+toast-settings-fetch-ai-providers-unconfigured-failed = Ralat semasa mendapatkan pembekal AI yang belum dikonfigurasikan.
+toast-settings-insert-provider-credentials-failed = Gagal memasukkan kredential penyedia.
+toast-settings-edit-provider-credentials-failed = Gagal menyunting kredential penyedia.
+toast-failed-get-database-connection = Gagal mendapatkan sambungan pangkalan data.
+toast-connection-successful = Sambungan berjaya.
+recipe-create-failed = Gagal mencipta resipi. Sila semak log.
+recipe-missing =
+    .name = Nama hilang
+    .ingredients = Bahan-bahan hilang
+    .instructions = Arahan hilang
+add-digitise-dialog-title = Digitkan resipi
+add-digitise-dialog-ai-tab-placeholder = Digitkan resipi menggunakan model bahasa besar (AI).
+add-digitise-dialog-ai-tab-setup = Sediakan penyedia AI
+    .description = Pendigitalan resipi menggunakan model bahasa besar (LLM) untuk menukar resipi anda kepada format berstruktur. Untuk bermula, sambungkan penyedia AI.
+add-digitise-dialog-ocr-tab-description = Digitkan resipi menggunakan pengecaman aksara optik (OCR).
+ai-failed-client-init = Gagal memulakan klien AI. Sila sahkan kelayakan untuk pembekal AI yang telah dikonfigurasikan.
+llm-model-select = Pilih model
+action-configure-ai-provider = Konfigurasikan penyedia AI
+action-digitise = Digitalkan
+settings-connections-ai-providers = Konfigurasi AI
+    .description = Masukkan kunci API dan titik akhir untuk setiap penyedia AI yang ingin anda gunakan.
+settings-connections-ai-providers-select-unconfigured = Penyedia yang belum dikonfigurasi
+settings-connections-ai-providers-select-configured = Penyedia yang dikonfigurasikan
+settings-connections-delete-provider-confirm = Adakah anda pasti ingin memadamkan penyedia '{ $name }'?
+apply-for-all-users = Mohon untuk semua pengguna
+    .description-ai-providers = Gunakan kredential yang sama bagi semua penyedia yang dikonfigurasikan untuk semua pengguna.
+failed-extract-recipe-using-llm = Gagal mengekstrak resipi menggunakan LLM { $llm }. Sila semak log.
+failed-fetch-user-provider = Gagal mendapatkan penyedia pengguna.
+preparing-extraction = Sedang menyediakan pengekstrakan…
+extracting-with-llm = Mengekstrak dengan LLM { $model }…
+inserting-recipe-in-db = Menyimpan resipi…
+models-loading = Model sedang dimuatkan. Sila tunggu…
+provider-reconfigured = Kredensial penyedia telah dikemas kini.
+use-admin-credentials-for-providers = Pentadbir telah menetapkan kredential untuk penyedia anda.
+where-to-fetch =
+    .anthropic-credentials = Lawati <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">papan pemuka Anthropic</a> untuk menjana kunci API.
+    .deepseek-credentials = Lawati <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">papan pemuka DeepSeek</a> untuk menjana kunci API.
+    .fireworks-credentials = Lawati <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">papan pemuka Fireworks</a> untuk menjana kunci API.
+    .gemini-credentials = Lawati <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">papan pemuka Google AI</a> untuk menjana kunci API.
+    .githubcopilot-credentials = Lawati <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">tetapan GitHub</a> anda untuk menjana token akses peribadi.
+    .ollamacloud-credentials = Lawati <a class="link" target="_blank" href="https://ollama.com/settings/keys">papan pemuka Ollama</a> untuk menjana kunci API.
+    .openai-credentials = Lawati <a class="link" target="_blank" href="https://platform.openai.com/api-keys">papan pemuka OpenAI</a> untuk menjana kunci API.
+    .together-credentials = Lawati <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">papan pemuka Together</a> untuk menjana kunci API.
+    .xai-credentials = Lawati <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">papan pemuka xAI</a> untuk menjana kunci API.
+model-comparison-guide = panduan perbandingan model

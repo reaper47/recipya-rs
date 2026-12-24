@@ -5,7 +5,7 @@ use axum::{
     http::{HeaderName, Response, StatusCode},
     response::IntoResponse,
 };
-use axum_htmx::{HX_TRIGGER, HxCurrentUrl, HxRequest};
+use axum_htmx::{HX_TRIGGER, HX_TRIGGER_AFTER_SETTLE, HxCurrentUrl, HxRequest};
 use fluent_static::support::axum::RequestLanguage;
 use jiff::civil::DateTime;
 use serde_json::json;
@@ -13,8 +13,12 @@ use tower_cookies::Cookies;
 use tracing::error;
 use uuid::Uuid;
 
+use ai::{
+    client::RealAiClient,
+    provider::{AnyProviderCredentials, ProviderCategory},
+};
 use app::{message::ToastCtx, state::AppState};
-use config::DemoState;
+use config::{AppEnvState, DemoState};
 use l10n::Messages;
 use models::{
     Recipe,
@@ -28,19 +32,46 @@ use models::{
 };
 use nutrition::NutritionDataSource;
 use repository::ModelManager;
-use support::states::AuthenticatedState;
+use support::{states::AuthenticatedState, types::nonempty::NonEmptyString};
 use templates::settings::{EmailSettingsForView, SettingsForView};
 
 use crate::{
     Error,
-    handlers::{common::export_options, recipes::common::fetch_categories_keywords},
+    handlers::{
+        common::export_options, general::render_ai_providers_config,
+        recipes::common::fetch_categories_keywords,
+    },
     middleware::mw_auth::RequireAuth,
     schemas::settings::{
         BoldIngredientsPayload, ExportDataPayload, LanguagePayload, NutritionSourcePayload,
-        PaperSizeForm, ThemePayload, TzPayload,
+        PaperSizeForm, ProviderCredentialsForm, ThemePayload, TzPayload,
+        UseAdminCredentialsPayload,
     },
     settings_router::set_language_cookie,
 };
+
+enum ProviderCredentials {
+    Endpoint(NonEmptyString),
+    Key(NonEmptyString),
+    KeyAndEndpoint(NonEmptyString, NonEmptyString),
+}
+
+impl ProviderCredentials {
+    fn parse(key: Option<String>, endpoint: Option<String>) -> crate::Result<Self> {
+        let non_empty =
+            |s: String| NonEmptyString::try_from(s.as_str()).map_err(|_| Error::InvalidPayload);
+
+        match (
+            key.map(non_empty).transpose()?,
+            endpoint.map(non_empty).transpose()?,
+        ) {
+            (None, None) => Err(Error::InvalidPayload),
+            (None, Some(e)) => Ok(Self::Endpoint(e)),
+            (Some(k), None) => Ok(Self::Key(k)),
+            (Some(k), Some(e)) => Ok(Self::KeyAndEndpoint(k, e)),
+        }
+    }
+}
 
 /// Handles rendering the settings page.
 pub async fn settings_handler(
@@ -289,6 +320,247 @@ pub async fn language_post_handler(
     }
 }
 
+/// Handles adding an API key for the caller.
+pub async fn providers_api_keys_post_handler(
+    RequireAuth(user): RequireAuth,
+    RequestLanguage(messages): RequestLanguage<Messages>,
+    State(state): State<AppState>,
+    Form(form): Form<ProviderCredentialsForm>,
+) -> impl IntoResponse {
+    let toast = ToastCtx::<AuthenticatedState>::new(&state, user.id, &messages);
+
+    let endpoint = form.endpoint.map(|s| s.to_string());
+    let Ok(credentials) = ProviderCredentials::parse(form.key, endpoint) else {
+        toast.error(&messages.toast_payload_empty()).await;
+        return Error::InvalidPayload.into_response();
+    };
+
+    let (mm, secrets, id) = (&state.mm, &state.secrets, form.provider_id);
+
+    let Ok(mut conn) = mm.pool.get().await else {
+        toast
+            .error(&messages.toast_failed_get_database_connection())
+            .await;
+        return Error::Database.into_response();
+    };
+
+    let res = match credentials {
+        ProviderCredentials::Endpoint(endpoint) => {
+            user.configure_api_provider_with_endpoint(&mut conn, id, &endpoint)
+                .await
+        }
+        ProviderCredentials::Key(key) => {
+            user.configure_api_provider_with_key(&mut conn, secrets, id, &key)
+                .await
+        }
+        ProviderCredentials::KeyAndEndpoint(key, endpoint) => {
+            user.configure_api_provider_with_key_and_endpoint(
+                &mut conn, secrets, id, &key, &endpoint,
+            )
+            .await
+        }
+    };
+    drop(conn);
+
+    if let Err(err) = res {
+        error!(?err, ?user, provider = %id, "Failed to insert provider credentials");
+        toast
+            .error(&messages.toast_settings_insert_provider_credentials_failed())
+            .await;
+        return Error::Database.into_response();
+    }
+
+    toast.success(&messages.toast_add_provider_success()).await;
+
+    let mut res = render_ai_providers_config(&messages, &toast, &state, user).await;
+    *res.status_mut() = StatusCode::CREATED;
+    res
+}
+
+/// Handles deleting the provider's credentials associated with the caller.
+pub async fn providers_api_keys_delete_handler(
+    RequireAuth(user): RequireAuth,
+    RequestLanguage(messages): RequestLanguage<Messages>,
+    axum::extract::Path(provider_id): axum::extract::Path<i64>,
+    State(state): State<AppState>,
+) -> impl IntoResponse {
+    let toast = ToastCtx::<AuthenticatedState>::new(&state, user.id, &messages);
+
+    let Ok(mut conn) = state.mm.pool.get().await else {
+        toast
+            .error(&messages.toast_failed_get_database_connection())
+            .await;
+        return Error::Database.into_response();
+    };
+
+    match user.delete_provider(&mut conn, provider_id).await {
+        Ok(()) => {
+            drop(conn);
+
+            toast
+                .success(&messages.toast_delete_provider_success())
+                .await;
+
+            render_ai_providers_config(&messages, &toast, &state, user).await
+        }
+        Err(err) => {
+            error!(?err, user = %user.id, "Failed to delete the user's AI providers");
+            toast
+                .error(&messages.toast_settings_failed_delete_provider())
+                .await;
+            Error::Database.into_response()
+        }
+    }
+}
+
+/// Handles updating the provider's credentials.
+pub async fn providers_api_keys_put_handler(
+    RequireAuth(user): RequireAuth,
+    RequestLanguage(messages): RequestLanguage<Messages>,
+    axum::extract::Path(provider_id): axum::extract::Path<i64>,
+    State(state): State<AppState>,
+    Form(form): Form<ProviderCredentialsForm>,
+) -> impl IntoResponse {
+    let toast = ToastCtx::<AuthenticatedState>::new(&state, user.id, &messages);
+
+    let endpoint = form.endpoint.map(|s| s.to_string());
+    let Ok(credentials) = ProviderCredentials::parse(form.key, endpoint) else {
+        toast.error(&messages.toast_payload_empty()).await;
+        return Error::InvalidPayload.into_response();
+    };
+
+    let (mm, secrets, id) = (&state.mm, &state.secrets, provider_id);
+
+    let res = match credentials {
+        ProviderCredentials::Endpoint(endpoint) => {
+            user.reconfigure_api_provider_with_endpoint(mm, id, &endpoint)
+                .await
+        }
+
+        ProviderCredentials::Key(key) => {
+            user.reconfigure_api_provider_with_key(mm, secrets, id, &key)
+                .await
+        }
+
+        ProviderCredentials::KeyAndEndpoint(key, endpoint) => {
+            user.reconfigure_api_provider_with_key_and_endpoint(mm, secrets, id, &key, &endpoint)
+                .await
+        }
+    };
+
+    let body = match res {
+        Ok(any) => {
+            toast.success(&messages.provider_reconfigured()).await;
+
+            match any {
+                AnyProviderCredentials::ApiKeyOnly(creds) => {
+                    templates::settings::render_provider_credentials_key_only(
+                        &messages,
+                        id,
+                        &creds.api_key.as_ref().unwrap().key_hint,
+                    )
+                    .into_response()
+                }
+                AnyProviderCredentials::EndpointOnly(creds) => {
+                    templates::settings::render_provider_credentials_endpoint_only(
+                        &messages,
+                        id,
+                        creds.endpoint.as_deref().unwrap(),
+                    )
+                    .into_response()
+                }
+                AnyProviderCredentials::ApiKeyAndEndpoint(creds) => {
+                    templates::settings::render_provider_credentials_key_and_endpoint(
+                        &messages,
+                        id,
+                        &creds.api_key.as_ref().unwrap().key_hint,
+                        creds.endpoint.as_deref().unwrap(),
+                    )
+                    .into_response()
+                }
+            }
+        }
+        Err(err) => {
+            error!(?err, ?user, provider = %id, "Failed to update provider credentials");
+            toast
+                .error(&messages.toast_settings_edit_provider_credentials_failed())
+                .await;
+            Error::Database.into_response()
+        }
+    };
+
+    let trigger = json!({
+        "provider-saved": {
+            "id": id
+        }
+    });
+    ([(HX_TRIGGER_AFTER_SETTLE, trigger.to_string())], body).into_response()
+}
+
+/// Handles testing the connection of a provider the user set up.
+pub async fn providers_api_keys_test_connection_handler(
+    RequireAuth(user): RequireAuth,
+    RequestLanguage(messages): RequestLanguage<Messages>,
+    axum::extract::Path(provider_id): axum::extract::Path<i64>,
+    State(state): State<AppState>,
+) -> impl IntoResponse {
+    let toast = ToastCtx::<AuthenticatedState>::new(&state, user.id, &messages);
+    let env = state.config.read().await.states.app_env;
+
+    match user
+        .fetch_provider(&state.mm, &ProviderCategory::Ai, provider_id)
+        .await
+    {
+        Ok((owner_id, provider)) => match env {
+            AppEnvState::Dev | AppEnvState::Prod => {
+                match RealAiClient::new(&provider, &state.secrets, owner_id).await {
+                    Ok(_) => StatusCode::NO_CONTENT.into_response(),
+                    Err(err) => {
+                        error!(?err, user_id = %user.id, "Failed to initialise AI client");
+                        toast.error(&messages.ai_failed_client_init()).await;
+                        Error::FailFetch.into_response()
+                    }
+                }
+            }
+            AppEnvState::Test => StatusCode::NO_CONTENT.into_response(),
+        },
+        Err(err) => {
+            error!(?err, user_id = %user.id, "Failed to fetch AI provider");
+            toast.error(&messages.failed_fetch_user_provider()).await;
+            Error::FailFetch.into_response()
+        }
+    }
+}
+
+/// Handles setting the 'Use the providers admin credentials for all users' setting.
+pub async fn providers_use_admin_credentials_post_handler(
+    RequireAuth(user): RequireAuth,
+    RequestLanguage(messages): RequestLanguage<Messages>,
+    State(state): State<AppState>,
+    Form(form): Form<UseAdminCredentialsPayload>,
+) -> impl IntoResponse {
+    let toast = ToastCtx::<AuthenticatedState>::new(&state, user.id, &messages);
+
+    if !user.is_admin {
+        toast.warning(&messages.admin_only()).await;
+        return Error::AdminOnly.into_response();
+    }
+
+    if let Err(err) = user
+        .update_use_admin_credentials_providers(
+            &state.mm,
+            form.apply_for_all.is_some_and(|s| &s == "on"),
+        )
+        .await
+    {
+        error!(user = ?user.id, ?err, "Error updating use admin credentials");
+        toast.error(&messages.toast_bold_ingredients_failed()).await;
+        return Error::Database.into_response();
+    }
+
+    StatusCode::NO_CONTENT.into_response()
+}
+
 /// Handles setting the bold ingredients preference for the target user.
 pub async fn set_bold_ingredients_handler(
     RequireAuth(user): RequireAuth,
@@ -305,14 +577,12 @@ pub async fn set_bold_ingredients_handler(
         )
         .await
     {
-        error!(user = ?user.id, ?err, "Error updating paper size");
-        toast
-            .error(&messages.toast_settings_update_paper_size_failed())
-            .await;
+        error!(user = ?user.id, ?err, "Error updating set bold ingredients");
+        toast.error(&messages.toast_bold_ingredients_failed()).await;
         return Error::Database.into_response();
     }
 
-    ().into_response()
+    StatusCode::NO_CONTENT.into_response()
 }
 
 /// Handles setting the nutrition source for the target user.

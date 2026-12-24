@@ -619,3 +619,60 @@ keyboard-shortcuts-select-all-recipes = Επιλογή όλων των συντ�
 keyboard-shortcuts-select-range-recipes = Επιλέξτε ένα εύρος συνταγών (λειτουργία επιλογής)
 translations = Μεταφράσεις
 help-improve-translations = Βοηθήστε στη βελτίωση των μεταφράσεων.
+ai = Τεχνητή νοημοσύνη
+api-key = Κλειδί API
+endpoint-url = URL σημείου τελικού
+model = Μοντέλο
+admin-only = Η λειτουργία επιτρέπεται μόνο από τον διαχειριστή.
+auth-api-connect-failed = Δεν κατέστη δυνατή η ελέγχου ταυτότητας. Ελέγξτε τη διεύθυνση URL, το όνομα χρήστη και τον κωδικό πρόσβασης.
+toast-bold-ingredients-failed = Αποτυχήθηκε ο καθορισμός της κατάστασης των έντονων συστατικών.
+toast-user-get-owner-failed = Αποτυχήθηκε η λήψη του ιδιοκτήτη του χρήστη.
+toast-add-provider-success = Ο πάροχος προστέθηκε με επιτυχία.
+toast-delete-provider-success = Ο πάροχος διαγράφηκε.
+toast-settings-failed-delete-provider = Αποτυχήθηκε η διαγραφή του παρόχου.
+toast-settings-fetch-ai-providers-configured-failed = Σφάλμα κατά την ανάκτηση των διαμορφωμένων παρόχων τεχνητής νοημοσύνης.
+toast-settings-fetch-ai-providers-unconfigured-failed = Σφάλμα κατά την ανάκτηση των μη διαμορφωμένων παρόχων τεχνητής νοημοσύνης.
+toast-settings-insert-provider-credentials-failed = Αποτυχήθηκε η εισαγωγή των στοιχείων σύνδεσης του παρόχου.
+toast-settings-edit-provider-credentials-failed = Αποτυχήθηκε η επεξεργασία των διαπιστευτηρίων του παρόχου.
+toast-failed-get-database-connection = Αποτυχία απόκτησης σύνδεσης στη βάση δεδομένων.
+toast-connection-successful = Η σύνδεση πραγματοποιήθηκε με επιτυχία.
+recipe-create-failed = Αποτυχία δημιουργίας της συνταγής. Ελέγξτε τα αρχεία καταγραφής.
+recipe-missing =
+    .name = Όνομα απουσιάζει
+    .ingredients = Υλικά απουσιάζουν
+    .instructions = Οδηγίες απουσιάζουν
+add-digitise-dialog-title = Ψηφιοποιήστε συνταγές
+add-digitise-dialog-ai-tab-placeholder = Ψηφιοποιήστε συνταγές χρησιμοποιώντας ένα μεγάλο γλωσσικό μοντέλο (AI).
+add-digitise-dialog-ai-tab-setup = Ρυθμίστε έναν πάροχο AI
+    .description = Η ψηφιοποίηση συνταγών χρησιμοποιεί ένα μεγάλο γλωσσικό μοντέλο (LLM) για τη μετατροπή της συνταγής σας σε δομημένη μορφή. Για να ξεκινήσετε, συνδέστε έναν πάροχο AI.
+add-digitise-dialog-ocr-tab-description = Ψηφιοποιήστε συνταγές χρησιμοποιώντας αναγνώριση χαρακτήρων μέσω οπτικής αναγνώρισης (OCR).
+ai-failed-client-init = Αποτυχήθηκε ο αρχικός προγραμματισμός του πελάτη AI. Επαληθεύστε τα διαπιστευτήρια για τους διαμορφωμένους παρόχους AI.
+llm-model-select = Επιλέξτε ένα μοντέλο
+action-configure-ai-provider = Ρύθμιση παρόχου AI
+action-digitise = Ψηφιοποίηση
+settings-connections-ai-providers = Ρυθμίσεις AI
+    .description = Εισαγάγετε το κλειδί API και το σημείο τελικού για κάθε πάροχο AI που θέλετε να χρησιμοποιήσετε.
+settings-connections-ai-providers-select-unconfigured = Μη διαμορφωμένοι πάροχοι
+settings-connections-ai-providers-select-configured = Διαμορφωμένοι πάροχοι
+settings-connections-delete-provider-confirm = Είστε βέβαιοι ότι θέλετε να διαγράψετε τον πάροχο «{ $name }»;
+apply-for-all-users = Εφαρμογή για όλους τους χρήστες
+    .description-ai-providers = Χρησιμοποιήστε τα ίδια διαπιστευτήρια όλων των διαμορφωμένων παρόχων για όλους τους χρήστες.
+failed-extract-recipe-using-llm = Αποτυχήθηκε η εξαγωγή της συνταγής χρησιμοποιώντας το LLM { $llm }. Ελέγξτε τα αρχεία καταγραφής.
+failed-fetch-user-provider = Αποτυχήθηκε η λήψη του παρόχου του χρήστη.
+preparing-extraction = Προετοιμασία εξαγωγής…
+extracting-with-llm = Εξαγωγή με LLM { $model }…
+inserting-recipe-in-db = Αποθήκευση συνταγής…
+models-loading = Τα μοντέλα φορτώνονται. Παρακαλούμε περιμένετε…
+provider-reconfigured = Τα διαπιστευτήρια του παρόχου ενημερώθηκαν.
+use-admin-credentials-for-providers = Ο διαχειριστής έχει ορίσει τα διαπιστευτήρια για τους παρόχους σας.
+where-to-fetch =
+    .anthropic-credentials = Επισκεφθείτε τον <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">πίνακα ελέγχου της Anthropic</a> για να δημιουργήσετε ένα κλειδί API.
+    .deepseek-credentials = Επισκεφθείτε τον <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">πίνακα ελέγχου της DeepSeek</a> για να δημιουργήσετε ένα κλειδί API.
+    .fireworks-credentials = Επισκεφθείτε τον <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">πίνακα ελέγχου της Fireworks</a> για να δημιουργήσετε ένα κλειδί API.
+    .gemini-credentials = Επισκεφθείτε τον <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">πίνακα ελέγχου της Google AI</a> για να δημιουργήσετε ένα κλειδί API.
+    .githubcopilot-credentials = Επισκεφθείτε τις <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">ρυθμίσεις του GitHub</a> σας για να δημιουργήσετε ένα προσωπικό διακριτικό πρόσβασης.
+    .ollamacloud-credentials = Επισκεφθείτε τον <a class="link" target="_blank" href="https://ollama.com/settings/keys">πίνακα ελέγχου της Ollama</a> για να δημιουργήσετε ένα κλειδί API.
+    .openai-credentials = Επισκεφθείτε τον <a class="link" target="_blank" href="https://platform.openai.com/api-keys">πίνακα ελέγχου της OpenAI</a> για να δημιουργήσετε ένα κλειδί API.
+    .together-credentials = Επισκεφθείτε τον <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">πίνακα ελέγχου της Together</a> για να δημιουργήσετε ένα κλειδί API.
+    .xai-credentials = Επισκεφθείτε τον <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">πίνακα ελέγχου της xAI</a> για να δημιουργήσετε ένα κλειδί API.
+model-comparison-guide = Οδηγός σύγκρισης μοντέλων

@@ -11,10 +11,14 @@ pub trait ReportTypeId {
     fn to_id(&self) -> i16;
 }
 
+/// Marker type for digitise primary report types.
+pub struct Digitise;
 /// Marker type for import primary report types.
 pub struct Import;
 /// Marker type for website primary report types.
 pub struct Website;
+/// Marker type for AI secondary report types.
+pub struct AI;
 /// Marker type for API secondary report types.
 pub struct API;
 /// Marker type for raw secondary report types.
@@ -23,12 +27,26 @@ pub struct Raw;
 pub struct Software;
 
 enum SecondaryInner {
+    Ai,
     Api,
     Raw,
     Software,
 }
 
 enum TertiaryInner {
+    //AI
+    Anthropic,
+    DeepSeek,
+    Fireworks,
+    Gemini,
+    GitHubCopilot,
+    LlamaCpp,
+    Ollama,
+    OllamaCloud,
+    Omlx,
+    OpenAI,
+    Together,
+    Xai,
     // API
     Mealie,
     Nextcloud,
@@ -67,13 +85,30 @@ enum TertiaryInner {
 
 /// A primary report type of primary report type `P`.
 pub struct PrimaryReportType<P> {
-    _p: PhantomData<P>,
+    _state: PhantomData<P>,
+}
+
+impl PrimaryReportType<Digitise> {
+    /// Creates a new Digitise primary report type.
+    pub const fn new() -> Self {
+        Self {
+            _state: PhantomData,
+        }
+    }
+}
+
+impl Default for PrimaryReportType<Digitise> {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl PrimaryReportType<Import> {
     /// Creates a new Import primary report type.
     pub const fn new() -> Self {
-        Self { _p: PhantomData }
+        Self {
+            _state: PhantomData,
+        }
     }
 }
 
@@ -86,7 +121,9 @@ impl Default for PrimaryReportType<Import> {
 impl PrimaryReportType<Website> {
     /// Creates a new Website primary report type.
     pub const fn new() -> Self {
-        Self { _p: PhantomData }
+        Self {
+            _state: PhantomData,
+        }
     }
 }
 
@@ -108,10 +145,32 @@ impl ReportTypeId for PrimaryReportType<Website> {
     }
 }
 
+impl ReportTypeId for PrimaryReportType<Digitise> {
+    fn to_id(&self) -> i16 {
+        3
+    }
+}
+
 /// Secondary types are generic over their allowed primary types.
 pub struct SecondaryReportType<Primary, Secondary> {
     inner: SecondaryInner,
-    _p: PhantomData<(Primary, Secondary)>,
+    _state: PhantomData<(Primary, Secondary)>,
+}
+
+impl SecondaryReportType<Digitise, AI> {
+    /// Creates a new secondary report type for an API.
+    pub const fn new() -> Self {
+        Self {
+            inner: SecondaryInner::Ai,
+            _state: PhantomData,
+        }
+    }
+}
+
+impl Default for SecondaryReportType<Digitise, AI> {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl SecondaryReportType<Import, API> {
@@ -119,7 +178,7 @@ impl SecondaryReportType<Import, API> {
     pub const fn new() -> Self {
         Self {
             inner: SecondaryInner::Api,
-            _p: PhantomData,
+            _state: PhantomData,
         }
     }
 }
@@ -135,7 +194,7 @@ impl SecondaryReportType<Import, Raw> {
     pub const fn new() -> Self {
         Self {
             inner: SecondaryInner::Raw,
-            _p: PhantomData,
+            _state: PhantomData,
         }
     }
 }
@@ -145,7 +204,7 @@ impl SecondaryReportType<Import, Software> {
     pub const fn new() -> Self {
         Self {
             inner: SecondaryInner::Software,
-            _p: PhantomData,
+            _state: PhantomData,
         }
     }
 }
@@ -156,6 +215,7 @@ impl<P, S> ReportTypeId for SecondaryReportType<P, S> {
             SecondaryInner::Api => 1,
             SecondaryInner::Raw => 2,
             SecondaryInner::Software => 3,
+            SecondaryInner::Ai => 4,
         }
     }
 }
@@ -169,14 +229,14 @@ impl Default for SecondaryReportType<Import, Raw> {
 /// Tertiary types are generic over their allowed primary and secondary types.
 pub struct TertiaryReportType<Primary, Secondary> {
     inner: TertiaryInner,
-    _p: PhantomData<(Primary, Secondary)>,
+    _state: PhantomData<(Primary, Secondary)>,
 }
 
 impl TertiaryReportType<Import, API> {
     const fn new(inner: TertiaryInner) -> Self {
         Self {
             inner,
-            _p: PhantomData,
+            _state: PhantomData,
         }
     }
 
@@ -200,7 +260,7 @@ impl TertiaryReportType<Import, Raw> {
     const fn new(inner: TertiaryInner) -> Self {
         Self {
             inner,
-            _p: PhantomData,
+            _state: PhantomData,
         }
     }
 
@@ -214,144 +274,128 @@ impl TertiaryReportType<Import, Software> {
     const fn new(inner: TertiaryInner) -> Self {
         Self {
             inner,
-            _p: PhantomData,
+            _state: PhantomData,
         }
     }
+}
 
+impl TertiaryReportType<Digitise, AI> {
+    const fn new(inner: TertiaryInner) -> Self {
+        Self {
+            inner,
+            _state: PhantomData,
+        }
+    }
+}
+
+macro_rules! tertiary_report_import_software_constructor {
+    ($($(#[$meta:meta])* $fn_name:ident => $variant:ident),+ $(,)?) => {
+        impl TertiaryReportType<Import, Software> {
+            $(
+                $(#[$meta])*
+                pub const fn $fn_name() -> Self {
+                    Self::new(TertiaryInner::$variant)
+                }
+            )+
+        }
+    };
+}
+
+macro_rules! tertiary_report_digitise_ai_constructor {
+    ($($(#[$meta:meta])* $fn_name:ident => $variant:ident),+ $(,)?) => {
+        impl TertiaryReportType<Digitise, AI> {
+            $(
+                $(#[$meta])*
+                pub const fn $fn_name() -> Self {
+                    Self::new(TertiaryInner::$variant)
+                }
+            )+
+        }
+    };
+}
+
+tertiary_report_import_software_constructor! {
     /// Creates a new tertiary report type for the `AccuChef` software.
-    pub const fn accuchef() -> Self {
-        Self::new(TertiaryInner::AccuChef)
-    }
-
+    accuchef => AccuChef,
     /// Creates a new tertiary report type for the `BigOven` software.
-    pub const fn bigoven() -> Self {
-        Self::new(TertiaryInner::BigOven)
-    }
-
+    bigoven => BigOven,
     /// Creates a new tertiary report type for the `ChefTap` software.
-    pub const fn cheftap() -> Self {
-        Self::new(TertiaryInner::ChefTap)
-    }
-
+    cheftap => ChefTap,
     /// Creates a new tertiary report type for the `ComputerCuisineDeluxe` software.
-    pub const fn computer_cuisine_deluxe() -> Self {
-        Self::new(TertiaryInner::ComputerCuisineDeluxe)
-    }
-
+    computer_cuisine_deluxe => ComputerCuisineDeluxe,
     /// Creates a new tertiary report type for the `CookBook` software.
-    pub const fn cookbook() -> Self {
-        Self::new(TertiaryInner::CookBook)
-    }
-
+    cookbook => CookBook,
     /// Creates a new tertiary report type for the `Cooklang` software.
-    pub const fn cooklang() -> Self {
-        Self::new(TertiaryInner::Cooklang)
-    }
-
+    cooklang => Cooklang,
     /// Creates a new tertiary report type for the `Cookmate` software.
-    pub const fn cookmate() -> Self {
-        Self::new(TertiaryInner::CookMate)
-    }
-
+    cookmate => CookMate,
     /// Creates a new tertiary report type for the `Cook'n` software.
-    pub const fn cookn() -> Self {
-        Self::new(TertiaryInner::Cookn)
-    }
-
+    cookn => Cookn,
     /// Creates a new tertiary report type for the `Copy Me That` software.
-    pub const fn copymethat() -> Self {
-        Self::new(TertiaryInner::CopyMeThat)
-    }
-
+    copymethat => CopyMeThat,
     /// Creates a new tertiary report type for the `Crouton` software.
-    pub const fn crouton() -> Self {
-        Self::new(TertiaryInner::Crouton)
-    }
-
+    crouton => Crouton,
     /// Creates a new tertiary report type for the `Home Cookin` software.
-    pub const fn home_cookin() -> Self {
-        Self::new(TertiaryInner::HomeCookin)
-    }
-
+    home_cookin => HomeCookin,
     /// Creates a new tertiary report type for the `Kalorio` software.
-    pub const fn kalorio() -> Self {
-        Self::new(TertiaryInner::Kalorio)
-    }
-
+    kalorio => Kalorio,
     /// Creates a new tertiary report type for the `Le Collectionneur de Recettes` software.
-    pub const fn lecollectionneurderecettes() -> Self {
-        Self::new(TertiaryInner::LeCollectionneurDeRecettes)
-    }
-
+    lecollectionneurderecettes => LeCollectionneurDeRecettes,
     /// Creates a new tertiary report type for the `MasterCook` software.
-    pub const fn mastercook() -> Self {
-        Self::new(TertiaryInner::MasterCook)
-    }
-
+    mastercook => MasterCook,
     /// Creates a new tertiary report type for the `MealMaster` software.
-    pub const fn mealmaster() -> Self {
-        Self::new(TertiaryInner::MealMaster)
-    }
-
+    mealmaster => MealMaster,
     /// Creates a new tertiary report type for the `Mr. Cook` software.
-    pub const fn mrcook() -> Self {
-        Self::new(TertiaryInner::MrCook)
-    }
-
+    mrcook => MrCook,
     /// Creates a new tertiary report type for the `My Recipe Box` software.
-    pub const fn myrecipebox() -> Self {
-        Self::new(TertiaryInner::MyRecipeBox)
-    }
-
+    myrecipebox => MyRecipeBox,
     /// Creates a new tertiary report type for the `Parpika` software.
-    pub const fn paprika() -> Self {
-        Self::new(TertiaryInner::Paprika)
-    }
-
+    paprika => Paprika,
     /// Creates a new tertiary report type for the `Pepperplate` software.
-    pub const fn pepperplate() -> Self {
-        Self::new(TertiaryInner::Pepperplate)
-    }
-
+    pepperplate => Pepperplate,
     /// Creates a new tertiary report type for the `Recipe Keeper` software.
-    pub const fn recipekeeper() -> Self {
-        Self::new(TertiaryInner::RecipeKeeper)
-    }
-
+    recipekeeper => RecipeKeeper,
     /// Creates a new tertiary report type for the `RecipeMD` software.
-    pub const fn recipe_md() -> Self {
-        Self::new(TertiaryInner::RecipeMD)
-    }
-
+    recipe_md => RecipeMD,
     /// Creates a new tertiary report type for the `RecipeSage` software.
-    pub const fn recipe_sage() -> Self {
-        Self::new(TertiaryInner::RecipeSage)
-    }
-
+    recipe_sage => RecipeSage,
     /// Creates a new tertiary report type for the `Recipya` software.
-    pub const fn recipya() -> Self {
-        Self::new(TertiaryInner::Recipya)
-    }
-
+    recipya => Recipya,
     /// Creates a new tertiary report type for the `Rezkonv` software.
-    pub const fn rezkonv() -> Self {
-        Self::new(TertiaryInner::Rezkonv)
-    }
-
+    rezkonv => Rezkonv,
     /// Creates a new tertiary report type for the `Saffron` software.
-    pub const fn saffron() -> Self {
-        Self::new(TertiaryInner::Saffron)
-    }
-
+    saffron => Saffron,
     /// Creates a new tertiary report type for the `ShopNCook` software.
-    pub const fn shopncook() -> Self {
-        Self::new(TertiaryInner::ShopNCook)
-    }
-
+    shopncook => ShopNCook,
     /// Creates a new tertiary report type for the `Umami` software.
-    pub const fn umami() -> Self {
-        Self::new(TertiaryInner::Umami)
-    }
+    umami => Umami,
+}
+
+tertiary_report_digitise_ai_constructor! {
+    /// Creates a new tertiary report type for the `Anthropic` provider.
+    anthropic => Anthropic,
+    /// Creates a new tertiary report type for the `DeepSeek` provider.
+    deepseek => DeepSeek,
+    /// Creates a new tertiary report type for the `Fireworks` provider.
+    fireworks => Fireworks,
+    /// Creates a new tertiary report type for the `Gemini` provider.
+    gemini => Gemini,
+    /// Creates a new tertiary report type for the `GitHub Copilot` provider.
+    github_copilot => GitHubCopilot,
+    /// Creates a new tertiary report type for the `llama.cpp` provider.
+    llama_cpp => LlamaCpp,
+    /// Creates a new tertiary report type for the `Ollama` provider.
+    ollama => Ollama,
+    /// Creates a new tertiary report type for the `Ollama Cloud` provider.
+    ollama_cloud => OllamaCloud,
+    /// Creates a new tertiary report type for the `oMLX` provider.
+    omlx => Omlx,
+    /// Creates a new tertiary report type for the `OpenAI` provider.
+    openai => OpenAI,
+    /// Creates a new tertiary report type for the `Together` provider.
+    together => Together,
+    /// Creates a new tertiary report type for the `xAI` provider.
+    xai => Xai,
 }
 
 impl<P, S> ReportTypeId for TertiaryReportType<P, S> {
@@ -388,6 +432,18 @@ impl<P, S> ReportTypeId for TertiaryReportType<P, S> {
             TertiaryInner::Pepperplate => 29,
             TertiaryInner::Umami => 30,
             TertiaryInner::ShopNCook => 31,
+            TertiaryInner::Anthropic => 32,
+            TertiaryInner::DeepSeek => 33,
+            TertiaryInner::Fireworks => 34,
+            TertiaryInner::Gemini => 35,
+            TertiaryInner::GitHubCopilot => 36,
+            TertiaryInner::LlamaCpp => 37,
+            TertiaryInner::Ollama => 38,
+            TertiaryInner::OllamaCloud => 39,
+            TertiaryInner::Omlx => 40,
+            TertiaryInner::OpenAI => 41,
+            TertiaryInner::Together => 42,
+            TertiaryInner::Xai => 43,
         }
     }
 }
@@ -438,6 +494,17 @@ impl ReportTypeFull<Import, API> {
         Self {
             primary: PrimaryReportType::<Import>::new(),
             secondary: Some(SecondaryReportType::<Import, API>::new()),
+            tertiary: Some(tertiary),
+        }
+    }
+}
+
+impl ReportTypeFull<Digitise, AI> {
+    /// Creates a new Digitise with AI report type.
+    pub const fn ai(tertiary: TertiaryReportType<Digitise, AI>) -> Self {
+        Self {
+            primary: PrimaryReportType::<Digitise>::new(),
+            secondary: Some(SecondaryReportType::<Digitise, AI>::new()),
             tertiary: Some(tertiary),
         }
     }

@@ -13,9 +13,7 @@ use test_harness::{
     build_server_sse,
 };
 
-use crate::{FSI, PDI};
-
-type Result<T> = core::result::Result<T, Box<dyn std::error::Error>>;
+use crate::{FSI, PDI, Result};
 
 fn valid_preview_form() -> PreviewForm {
     PreviewForm {

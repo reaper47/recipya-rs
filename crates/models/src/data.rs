@@ -1,5 +1,7 @@
-use config::States;
 use jiff::civil::DateTime;
+
+use ai::provider::ConfiguredProvidersWithModels;
+use config::States;
 
 use crate::RecipeDetails;
 use crate::params::SearchParams;
@@ -8,7 +10,7 @@ use crate::shopping::{ShoppingList, ShoppingListDetails};
 use crate::time::FormattedTimes;
 use crate::view::ViewMode;
 
-/// Data holds data to pass on to the templates.
+/// Holds data to pass on to the templates.
 #[derive(Default)]
 #[allow(clippy::struct_excessive_bools)]
 pub struct Data {
@@ -19,6 +21,7 @@ pub struct Data {
     pub is_preview: bool,
 
     pub about: AboutData,
+    pub ai: AiData,
     pub pagination: Option<PaginationData>,
     pub searchbar: Option<SearchbarData>,
     pub share: Option<ShareData>,
@@ -51,6 +54,12 @@ impl AboutData {
             last_updated_at,
         }
     }
+}
+
+/// Holds the data for the AI settings,
+#[derive(Default)]
+pub struct AiData {
+    pub configured_providers: ConfiguredProvidersWithModels,
 }
 
 #[derive(Debug, Eq, PartialEq)]

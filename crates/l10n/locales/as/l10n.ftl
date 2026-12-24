@@ -619,3 +619,60 @@ keyboard-shortcuts-select-all-recipes = সকলো ৰেচিপি বা�
 keyboard-shortcuts-select-range-recipes = ৰেচিপিৰ এটা পৰিসৰ বাছনি কৰক (বাছনি মোড)
 translations = অনুবাদসমূহ
 help-improve-translations = অনুবাদসমূহ উন্নত কৰাত সহায় কৰক।
+ai = কৃত্ৰিম বুদ্ধিমত্তা
+api-key = API কী
+endpoint-url = এণ্ডপইণ্ট URL
+model = মডেল
+admin-only = কেৱল প্ৰশাসকেহে এই কাৰ্য সম্পন্ন কৰিব পাৰে।
+auth-api-connect-failed = প্ৰমাণীকৰণ কৰিব নোৱাৰা গ’ল। URL, ব্যৱহাৰকাৰী নাম আৰু পাসৱৰ্ড পৰীক্ষা কৰক।
+toast-bold-ingredients-failed = বোল্ড উপাদানৰ অৱস্থা সেট কৰিবলৈ ব্যৰ্থ হৈছে।
+toast-user-get-owner-failed = ব্যৱহাৰকাৰীৰ মালিক পোৱাৰ প্ৰচেষ্টা ব্যৰ্থ হৈছে।
+toast-add-provider-success = প্ৰভিডাৰটো সফলতাৰে যোগ কৰা হৈছে।
+toast-delete-provider-success = প্ৰভাইডাৰটো মচি দিয়া হৈছে।
+toast-settings-failed-delete-provider = প্ৰভিডাৰটো মচি পেলাব নোৱাৰা গ’ল।
+toast-settings-fetch-ai-providers-configured-failed = কনফিগাৰ কৰা AI প্ৰদানকাৰীসমূহ আনিবলৈ ত্ৰুটি ঘটিল।
+toast-settings-fetch-ai-providers-unconfigured-failed = অপংকৃত AI প্ৰদাতাসমূহ আনুসন্ধান কৰোঁতে ত্ৰুটি ঘটিল।
+toast-settings-insert-provider-credentials-failed = প্ৰভিডাৰৰ ক্ৰেডেনচিয়েল সন্নিৱেশ কৰিবলৈ ব্যৰ্থ।
+toast-settings-edit-provider-credentials-failed = প্ৰভিডাৰৰ ক্ৰেডেনচিয়েল সম্পাদন কৰিবলৈ ব্যৰ্থ।
+toast-failed-get-database-connection = ডেটাবেছ কানেকচন স্থাপন কৰিব নোৱাৰা গ’ল।
+toast-connection-successful = সংযোগ সফল।
+recipe-create-failed = ৰেচিপি সৃষ্টি কৰিবলৈ ব্যৰ্থ হৈছে। অনুগ্ৰহ কৰি লগসমূহ পৰীক্ষা কৰক।
+recipe-missing =
+    .name = নাম অনুপস্থিত
+    .ingredients = উপকৰণসমূহ অনুপস্থিত
+    .instructions = নিৰ্দেশসমূহ অনুপস্থিত
+add-digitise-dialog-title = ৰেচিপি ডিজিটাইজ কৰক
+add-digitise-dialog-ai-tab-placeholder = বৃহৎ ভাষা মডেল (AI) ব্যৱহাৰ কৰি ৰেচিপিসমূহ ডিজিটাইজ কৰক।
+add-digitise-dialog-ai-tab-setup = এটি এআই প্ৰদানকাৰী স্থাপন কৰক
+    .description = ৰেচিপি ডিজিটাইজেচনে আপোনাৰ ৰেচিপিক এক গঠিত ৰূপলৈ ৰূপান্তৰ কৰিবলৈ এটা বৃহৎ ভাষা মডেল (LLM) ব্যৱহাৰ কৰে। আৰম্ভ কৰিবলৈ, এটা এআই প্ৰদানকাৰী সংযোগ কৰক।
+add-digitise-dialog-ocr-tab-description = অপটিকেল কেৰেক্টাৰ ৰিকগ্নিচন (OCR) ব্যৱহাৰ কৰি ৰেচিপিসমূহ ডিজিটাইজ কৰক।
+ai-failed-client-init = AI ক্লায়েণ্ট আৰম্ভ কৰিব নোৱাৰা গ’ল। অনুগ্ৰহ কৰি কনফিগাৰ কৰা AI প্ৰদানকাৰীসমূহৰ সন্দৰ্ভ-তথ্য পৰীক্ষা কৰক।
+llm-model-select = এটা মডেল বাছনি কৰক
+action-configure-ai-provider = এআই প্ৰদানকাৰী কনফিগাৰ কৰক
+action-digitise = ডিজিটাইজ কৰক
+settings-connections-ai-providers = AI কনফিগাৰেচন
+    .description = আপুনি ব্যৱহাৰ কৰিব বিচৰা প্ৰতিটো AI প্ৰদানকাৰীৰ বাবে API কী আৰু এণ্ডপইণ্ট প্ৰৱেশ কৰাওক।
+settings-connections-ai-providers-select-unconfigured = অপৰিকল্পিত প্ৰদানকাৰীসমূহ
+settings-connections-ai-providers-select-configured = কনফিগাৰ কৰা প্ৰদানকাৰীসমূহ
+settings-connections-delete-provider-confirm = আপুনি নিশ্চিত যে '{ $name }' প্ৰভাইডাৰটো মচিব বিচাৰে?
+apply-for-all-users = সকলো ব্যৱহাৰকাৰীৰ বাবে আবেদন কৰক
+    .description-ai-providers = সকলো ব্যৱহাৰকাৰীৰ বাবে সকলো কনফিগাৰ কৰা প্ৰদানকাৰীৰ একে সন্দৰ্ভ-তথ্য ব্যৱহাৰ কৰক।
+failed-extract-recipe-using-llm = { $llm } LLM ব্যৱহাৰ কৰি ৰেচিপিটো নিষ্কাশন কৰিবলৈ ব্যৰ্থ হৈছে। অনুগ্ৰহ কৰি লগসমূহ পৰীক্ষা কৰক।
+failed-fetch-user-provider = ব্যৱহাৰকাৰীৰ প্ৰদাতাটো আনিব বিফল হ’ল।
+preparing-extraction = নিষ্কাশন প্ৰস্তুত কৰি আছে…
+extracting-with-llm = LLM { $model } ব্যৱহাৰ কৰি নিষ্কাশন কৰি আছে…
+inserting-recipe-in-db = ৰেচিপি সঞ্চয় কৰি আছে…
+models-loading = মডেলবোৰ লোড হৈ আছে। অনুগ্ৰহ কৰি অপেক্ষা কৰক…
+provider-reconfigured = প্ৰভিডাৰৰ ক্ৰেডেনচিয়েল আপডেট কৰা হৈছে।
+use-admin-credentials-for-providers = প্ৰশাসকে আপোনাৰ প্ৰদানকাৰীসমূহৰ বাবে সন্দৰ্ভ-তথ্য নিৰ্ধাৰণ কৰিছে।
+where-to-fetch =
+    .anthropic-credentials = এটি API কী উৎপন্ন কৰিবলৈ <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic ডেছব’ৰ্ড</a> পৃষ্ঠাটো ভ্ৰমণ কৰক।
+    .deepseek-credentials = এটি API কী উৎপন্ন কৰিবলৈ <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek ডেছব’ৰ্ড</a> পৃষ্ঠাটো ভ্ৰমণ কৰক।
+    .fireworks-credentials = এটি API কী উৎপন্ন কৰিবলৈ <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks ডেছব’ৰ্ড</a> পৃষ্ঠাটো ভ্ৰমণ কৰক।
+    .gemini-credentials = এটি API কী উৎপন্ন কৰিবলৈ <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI ডেছব’ৰ্ড</a> পৃষ্ঠাটো ভ্ৰমণ কৰক।
+    .githubcopilot-credentials = এটি ব্যক্তিগত অ্যাক্সেছ টোকেন উৎপন্ন কৰিবলৈ আপোনাৰ <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub সেটিংস</a> পৃষ্ঠাটো ভ্ৰমণ কৰক।
+    .ollamacloud-credentials = এটি API কী উৎপন্ন কৰিবলৈ <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama ডেছব’ৰ্ড</a> পৃষ্ঠাটো ভ্ৰমণ কৰক।
+    .openai-credentials = এটি API কী উৎপন্ন কৰিবলৈ <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI ডেছব’ৰ্ড</a> পৃষ্ঠাটো ভ্ৰমণ কৰক।
+    .together-credentials = এটি API কী উৎপন্ন কৰিবলৈ <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together ডেছব’ৰ্ড</a> পৃষ্ঠাটো ভ্ৰমণ কৰক।
+    .xai-credentials = এটি API কী উৎপন্ন কৰিবলৈ <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI ডেছব’ৰ্ড</a> পৃষ্ঠাটো ভ্ৰমণ কৰক।
+model-comparison-guide = মডেল তুলনা গাইড

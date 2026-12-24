@@ -619,3 +619,60 @@ keyboard-shortcuts-select-all-recipes = Välj alla recept (markeringsläge)
 keyboard-shortcuts-select-range-recipes = Välj ett intervall av recept (markeringsläge)
 translations = Översättningar
 help-improve-translations = Hjälp till att förbättra översättningarna.
+ai = AI
+api-key = API-nyckel
+endpoint-url = Slutpunkts-URL
+model = Modell
+admin-only = Endast administratören får utföra denna åtgärd.
+auth-api-connect-failed = Kunde inte autentisera. Kontrollera URL:en, användarnamnet och lösenordet.
+toast-bold-ingredients-failed = Det gick inte att ställa in tillståndet för feta ingredienser.
+toast-user-get-owner-failed = Kunde inte hämta användarens ägare.
+toast-add-provider-success = Leverantören har lagts till framgångsrikt.
+toast-delete-provider-success = Leverantören har raderats.
+toast-settings-failed-delete-provider = Det gick inte att ta bort leverantören.
+toast-settings-fetch-ai-providers-configured-failed = Fel vid hämtning av konfigurerade AI-leverantörer.
+toast-settings-fetch-ai-providers-unconfigured-failed = Fel vid hämtning av okonfigurerade AI-leverantörer.
+toast-settings-insert-provider-credentials-failed = Det gick inte att infoga leverantörsuppgifter.
+toast-settings-edit-provider-credentials-failed = Det gick inte att redigera leverantörens inloggningsuppgifter.
+toast-failed-get-database-connection = Kunde inte ansluta till databasen.
+toast-connection-successful = Anslutningen lyckades.
+recipe-create-failed = Det gick inte att skapa receptet. Kontrollera loggfilerna.
+recipe-missing =
+    .name = Saknat namn
+    .ingredients = Saknade ingredienser
+    .instructions = Saknade anvisningar
+add-digitise-dialog-title = Digitalisera recept
+add-digitise-dialog-ai-tab-placeholder = Digitalisera recept med hjälp av en stor språkmodell (AI).
+add-digitise-dialog-ai-tab-setup = Ställ in en AI-leverantör
+    .description = Receptdigitalisering använder en stor språkmodell (LLM) för att omvandla ditt recept till ett strukturerat format. För att komma igång, anslut en AI-leverantör.
+add-digitise-dialog-ocr-tab-description = Digitalisera recept med optisk teckenigenkänning (OCR).
+ai-failed-client-init = Det gick inte att initiera AI-klienten. Kontrollera inloggningsuppgifterna för de konfigurerade AI-leverantörerna.
+llm-model-select = Välj en modell
+action-configure-ai-provider = Konfigurera AI-leverantör
+action-digitise = Digitalisera
+settings-connections-ai-providers = AI-konfiguration
+    .description = Ange API-nyckeln och slutpunkten för varje AI-leverantör som du vill använda.
+settings-connections-ai-providers-select-unconfigured = Okonfigurerade leverantörer
+settings-connections-ai-providers-select-configured = Konfigurerade leverantörer
+settings-connections-delete-provider-confirm = Är du säker på att du vill ta bort leverantören '{ $name }'?
+apply-for-all-users = Gäller för alla användare
+    .description-ai-providers = Använd samma autentiseringsuppgifter som alla konfigurerade leverantörer för alla användare.
+failed-extract-recipe-using-llm = Det gick inte att extrahera receptet med hjälp av { $llm }-LLM:n. Kontrollera loggarna.
+failed-fetch-user-provider = Kunde inte hämta användarens leverantör.
+preparing-extraction = Förbereder extraktion…
+extracting-with-llm = Extraherar med LLM { $model }…
+inserting-recipe-in-db = Sparar recept…
+models-loading = Modeller laddas. Vänta…
+provider-reconfigured = Leverantörens inloggningsuppgifter har uppdaterats.
+use-admin-credentials-for-providers = Administratören har angett uppgifterna för dina leverantörer.
+where-to-fetch =
+    .anthropic-credentials = Besök <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropics instrumentpanel</a> för att generera en API-nyckel.
+    .deepseek-credentials = Besök <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeeks instrumentpanel</a> för att generera en API-nyckel.
+    .fireworks-credentials = Besök <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks instrumentpanel</a> för att generera en API-nyckel.
+    .gemini-credentials = Besök <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Googles AI-instrumentpanel</a> för att generera en API-nyckel.
+    .githubcopilot-credentials = Besök dina <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub-inställningar</a> för att generera en personlig åtkomsttoken.
+    .ollamacloud-credentials = Besök <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollamas instrumentpanel</a> för att generera en API-nyckel.
+    .openai-credentials = Besök <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI:s instrumentpanel</a> för att generera en API-nyckel.
+    .together-credentials = Besök <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Togethers instrumentpanel</a> för att generera en API-nyckel.
+    .xai-credentials = Besök <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI:s instrumentpanel</a> för att generera en API-nyckel.
+model-comparison-guide = guide för jämförelse av modeller

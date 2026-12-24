@@ -5,6 +5,7 @@ use itertools::Itertools;
 use uuid::Uuid;
 
 use repository::{ModelManager, schema};
+use support::types::nonempty::NonEmptyVec;
 
 use crate::Recipe;
 use crate::recipe::helpers::{
@@ -16,7 +17,6 @@ use crate::recipe::structs::nutrition::NutritionDetails;
 use crate::recipe::structs::recipe::RecipeForCreate;
 use crate::recipe::structs::time::TimesForInsert;
 use crate::settings::UserSettingDetails;
-use crate::types::NonEmptyVec;
 use crate::{Error, Result};
 
 impl Recipe {

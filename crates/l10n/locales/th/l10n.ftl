@@ -614,3 +614,60 @@ keyboard-shortcuts-select-all-recipes = เลือกสูตรอาหา�
 keyboard-shortcuts-select-range-recipes = เลือกช่วงของสูตรอาหาร (โหมดเลือก)
 translations = การแปล
 help-improve-translations = ช่วยปรับปรุงคำแปล
+ai = ปัญญาประดิษฐ์
+api-key = คีย์ API
+endpoint-url = URL ของเอนด์พอยต์
+model = โมเดล
+admin-only = การดำเนินการนี้อนุญาตให้ทำได้โดยผู้ดูแลระบบเท่านั้น
+auth-api-connect-failed = ไม่สามารถยืนยันตัวตนได้ โปรดตรวจสอบ URL ชื่อผู้ใช้ และรหัสผ่าน
+toast-bold-ingredients-failed = ไม่สามารถตั้งค่าสถานะส่วนผสมแบบตัวหนาได้
+toast-user-get-owner-failed = ไม่สามารถรับข้อมูลเจ้าของของผู้ใช้ได้
+toast-add-provider-success = เพิ่มผู้ให้บริการสำเร็จแล้ว
+toast-delete-provider-success = ผู้ให้บริการถูกลบแล้ว
+toast-settings-failed-delete-provider = ไม่สามารถลบผู้ให้บริการได้
+toast-settings-fetch-ai-providers-configured-failed = เกิดข้อผิดพลาดขณะดึงข้อมูลผู้ให้บริการ AI ที่กำหนดค่าไว้
+toast-settings-fetch-ai-providers-unconfigured-failed = เกิดข้อผิดพลาดขณะรับข้อมูลผู้ให้บริการ AI ที่ยังไม่ได้กำหนดค่า
+toast-settings-insert-provider-credentials-failed = ไม่สามารถแทรกข้อมูลประจำตัวของผู้ให้บริการได้
+toast-settings-edit-provider-credentials-failed = ไม่สามารถแก้ไขข้อมูลประจำตัวของผู้ให้บริการได้
+toast-failed-get-database-connection = ไม่สามารถสร้างการเชื่อมต่อฐานข้อมูลได้
+toast-connection-successful = เชื่อมต่อสำเร็จแล้ว
+recipe-create-failed = ไม่สามารถสร้างสูตรอาหารได้ โปรดตรวจสอบล็อก
+recipe-missing =
+    .name = ไม่มีชื่อ
+    .ingredients = ไม่มีส่วนผสม
+    .instructions = ไม่มีคำแนะนำ
+add-digitise-dialog-title = แปลงสูตรอาหารเป็นดิจิทัล
+add-digitise-dialog-ai-tab-placeholder = แปลงสูตรอาหารให้เป็นดิจิทัลด้วยแบบจำลองภาษาขนาดใหญ่ (AI)
+add-digitise-dialog-ai-tab-setup = ตั้งค่าผู้ให้บริการ AI
+    .description = การแปลงสูตรอาหารเป็นข้อมูลโครงสร้างจะใช้แบบจำลองภาษาขนาดใหญ่ (LLM) เพื่อเปลี่ยนสูตรอาหารของคุณให้อยู่ในรูปแบบที่มีโครงสร้าง เพื่อเริ่มต้น ให้เชื่อมต่อกับผู้ให้บริการ AI
+add-digitise-dialog-ocr-tab-description = แปลงสูตรอาหารเป็นข้อความด้วยการจดจำอักขระด้วยแสง (OCR)
+ai-failed-client-init = ไม่สามารถเริ่มต้นไคลเอนต์ AI ได้ โปรดตรวจสอบข้อมูลประจำตัวสำหรับผู้ให้บริการ AI ที่กำหนดค่าไว้
+llm-model-select = เลือกโมเดล
+action-configure-ai-provider = กำหนดค่าผู้ให้บริการ AI
+action-digitise = แปลงเป็นดิจิทัล
+settings-connections-ai-providers = การตั้งค่า AI
+    .description = ป้อนคีย์ API และเอนด์พอยต์สำหรับผู้ให้บริการ AI แต่ละรายที่คุณต้องการใช้งาน
+settings-connections-ai-providers-select-unconfigured = ผู้ให้บริการที่ยังไม่ได้กำหนดค่า
+settings-connections-ai-providers-select-configured = ผู้ให้บริการที่กำหนดค่าไว้
+settings-connections-delete-provider-confirm = คุณแน่ใจว่าต้องการลบผู้ให้บริการ '{ $name }' หรือไม่?
+apply-for-all-users = ใช้สำหรับผู้ใช้ทั้งหมด
+    .description-ai-providers = ใช้ข้อมูลประจำตัวเดียวกันของผู้ให้บริการที่กำหนดค่าไว้ทั้งหมดสำหรับผู้ใช้ทั้งหมด
+failed-extract-recipe-using-llm = ไม่สามารถสกัดสูตรอาหารโดยใช้ LLM { $llm } ได้ โปรดตรวจสอบล็อก
+failed-fetch-user-provider = ไม่สามารถดึงข้อมูลผู้ให้บริการของผู้ใช้ได้
+preparing-extraction = กำลังเตรียมการสกัด…
+extracting-with-llm = กำลังสกัดด้วย LLM { $model }…
+inserting-recipe-in-db = กำลังบันทึกสูตรอาหาร…
+models-loading = กำลังโหลดโมเดล โปรดรอสักครู่…
+provider-reconfigured = ข้อมูลประจำตัวของผู้ให้บริการได้รับการอัปเดตแล้ว
+use-admin-credentials-for-providers = ผู้ดูแลระบบได้ตั้งค่าข้อมูลประจำตัวสำหรับผู้ให้บริการของคุณแล้ว
+where-to-fetch =
+    .anthropic-credentials = ไปที่ <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">แดชบอร์ด Anthropic</a> เพื่อสร้างคีย์ API
+    .deepseek-credentials = ไปที่ <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">แดชบอร์ด DeepSeek</a> เพื่อสร้างคีย์ API
+    .fireworks-credentials = ไปที่ <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">แดชบอร์ด Fireworks</a> เพื่อสร้างคีย์ API
+    .gemini-credentials = ไปที่ <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">แดชบอร์ด Google AI</a> เพื่อสร้างคีย์ API
+    .githubcopilot-credentials = ไปที่ <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">การตั้งค่า GitHub</a> ของคุณเพื่อสร้างโทเคนการเข้าถึงส่วนบุคคล
+    .ollamacloud-credentials = ไปที่ <a class="link" target="_blank" href="https://ollama.com/settings/keys">แดชบอร์ด Ollama</a> เพื่อสร้างคีย์ API
+    .openai-credentials = ไปที่ <a class="link" target="_blank" href="https://platform.openai.com/api-keys">แดชบอร์ด OpenAI</a> เพื่อสร้างคีย์ API
+    .together-credentials = ไปที่ <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">แดชบอร์ด Together</a> เพื่อสร้างคีย์ API
+    .xai-credentials = ไปที่ <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">แดชบอร์ด xAI</a> เพื่อสร้างคีย์ API
+model-comparison-guide = คู่มือเปรียบเทียบโมเดล

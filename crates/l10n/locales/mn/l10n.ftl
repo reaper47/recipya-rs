@@ -619,3 +619,60 @@ keyboard-shortcuts-select-all-recipes = Бүх жорыг сонгох (сонг
 keyboard-shortcuts-select-range-recipes = Жорын хүрээг сонгоно уу (сонголтын горим)
 translations = Орчуулгууд
 help-improve-translations = Орчуулгуудыг сайжруулахад тусална уу.
+ai = Хиймэл оюун ухаан
+api-key = API түлхүүр
+endpoint-url = Эндпоинтын URL
+model = Загвар
+admin-only = Энэ үйлдлийг зөвхөн администратор гүйцэтгэх боломжтой.
+auth-api-connect-failed = Нэвтрэх боломжгүй боллоо. Хаяг, хэрэглэгчийн нэр болон нууц үгийг шалгана уу.
+toast-bold-ingredients-failed = Бүдүүн орцны төлөвийг тохируулахад алдаа гарлаа.
+toast-user-get-owner-failed = Хэрэглэгчийн эзэмшигчийг авахад алдаа гарлаа.
+toast-add-provider-success = Нийлүүлэгчийг амжилттай нэмэв.
+toast-delete-provider-success = Нийлүүлэгчийг устгалаа.
+toast-settings-failed-delete-provider = Провайдерийг устгахад алдаа гарлаа.
+toast-settings-fetch-ai-providers-configured-failed = Тохиргоотой AI үйлчилгээний эх сурвалжуудыг авахад алдаа гарлаа.
+toast-settings-fetch-ai-providers-unconfigured-failed = Тохиргоогүй AI үйлчилгээний эх сурвалжуудыг авахад алдаа гарлаа.
+toast-settings-insert-provider-credentials-failed = Нийлүүлэгчийн баталгаажуулалтын мэдээллийг оруулахад алдаа гарлаа.
+toast-settings-edit-provider-credentials-failed = Нийлүүлэгчийн баталгаажуулалтын мэдээллийг засварлахад алдаа гарлаа.
+toast-failed-get-database-connection = Өгөгдлийн сангийн холболтыг байгуулж чадсангүй.
+toast-connection-successful = Холболт амжилттай боллоо.
+recipe-create-failed = Жорыг үүсгэхэд алдаа гарлаа. Логуудыг шалгана уу.
+recipe-missing =
+    .name = Нэрийг оруулаагүй
+    .ingredients = Орцнуудыг оруулаагүй
+    .instructions = Зааврыг оруулаагүй
+add-digitise-dialog-title = Жорыг дижиталчилна уу
+add-digitise-dialog-ai-tab-placeholder = Том хэмжээний хэлний загвар (AI)-ыг ашиглан жорыг дижиталчилна уу.
+add-digitise-dialog-ai-tab-setup = AI нийлүүлэгчийг тохируулах
+    .description = Жорыг дижиталчлах үйл явц нь том хэлний загвар (LLM)-ыг ашиглан жорыг бүтцэтэй форматад хөрвүүлдэг. Эхлэхийн тулд AI нийлүүлэгчтэй холбогдоно уу.
+add-digitise-dialog-ocr-tab-description = Оптик тэмдэгт таньж унших (OCR) технологийг ашиглан жорыг дижиталчилна уу.
+ai-failed-client-init = AI клиентийг анхдагч байдлаар ажиллуулах боломжгүй боллоо. Тохиргоотой AI үйлчилгээний үйлдвэрлэгчдийн баталгаажуулалтын мэдээллийг шалгана уу.
+llm-model-select = Загвар сонгоно уу
+action-configure-ai-provider = AI нийлүүлэгчийг тохируулах
+action-digitise = Цахимжуулах
+settings-connections-ai-providers = AI тохиргоо
+    .description = Ашиглахыг хүссэн AI үйлчилгээ бүрийн API түлхүүр болон төгсгөлөг цэгийг оруулна уу.
+settings-connections-ai-providers-select-unconfigured = Тохиргоогүй үйлчилгээний үзүүлэгчид
+settings-connections-ai-providers-select-configured = Тохиргоотой үйлчилгээ үзүүлэгчид
+settings-connections-delete-provider-confirm = '{ $name }' нийлүүлэгчийг устгахыг үнэхээр хүсэж байна уу?
+apply-for-all-users = Бүх хэрэглэгчдэд хүсэлт гаргах
+    .description-ai-providers = Бүх хэрэглэгчдийн хувьд тохируулсан бүх үйлчилгээний нэгэн адил баталгаажуулалтын мэдээллийг ашигла.
+failed-extract-recipe-using-llm = { $llm } LLM-ийг ашиглан жорыг гаргаж авахад бүтэлгүйтлээ. Логуудыг шалгана уу.
+failed-fetch-user-provider = Хэрэглэгчийн нийлүүлэгчийг авах боломжгүй боллоо.
+preparing-extraction = Хүртэлж буй байна…
+extracting-with-llm = LLM { $model } ашиглан гаргаж байна…
+inserting-recipe-in-db = Жор хадгалагдаж байна…
+models-loading = Загварууд ачаалагдаж байна. Та хүлээгээрэй…
+provider-reconfigured = Нэвтрэх мэдээллийн баталгаажуулалтын өгөгдлийг шинэчиллээ.
+use-admin-credentials-for-providers = Администратор таны үйлчилгээний хаягуудын баталгаажуулалтын мэдээллийг тохируулсан.
+where-to-fetch =
+    .anthropic-credentials = API түлхүүр үүсгэхийн тулд <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic хянах самбар</a>-ыг нээгээрэй.
+    .deepseek-credentials = API түлхүүр үүсгэхийн тулд <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek хянах самбар</a>-ыг нээгээрэй.
+    .fireworks-credentials = API түлхүүр үүсгэхийн тулд <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks хянах самбар</a>-ыг нээгээрэй.
+    .gemini-credentials = API түлхүүр үүсгэхийн тулд <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI хянах самбар</a>-ыг нээгээрэй.
+    .githubcopilot-credentials = Хувийн хандалтын токен үүсгэхийн тулд <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub тохиргоо</a>-оо нээгээрэй.
+    .ollamacloud-credentials = API түлхүүр үүсгэхийн тулд <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama хянах самбар</a>-ыг нээгээрэй.
+    .openai-credentials = API түлхүүр үүсгэхийн тулд <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI хянах самбар</a>-ыг нээгээрэй.
+    .together-credentials = API түлхүүр үүсгэхийн тулд <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together хянах самбар</a>-ыг нээгээрэй.
+    .xai-credentials = API түлхүүр үүсгэхийн тулд <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI хянах самбар</a>-ыг нээгээрэй.
+model-comparison-guide = загваруудыг харьцуулах заавар

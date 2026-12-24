@@ -12,6 +12,7 @@ use axum::{
         sse::{Event, KeepAlive},
     },
 };
+use axum_htmx::HX_TRIGGER;
 use fluent_static::support::axum::RequestLanguage;
 use futures::Stream;
 use reqwest::header::{CONTENT_DISPOSITION, CONTENT_TYPE};
@@ -23,6 +24,7 @@ use tracing::{Instrument, Span, error, warn};
 use url::Url;
 use uuid::Uuid;
 
+use ai::provider::ProviderCategory;
 use app::message::ToastCtx;
 use app::state::AppState;
 use l10n::Messages;
@@ -31,6 +33,7 @@ use models::{
     download::Download,
     paper::PaperSize,
     params::{DownloadParams, FetchParams, SearchParams},
+    settings::UserSettingDetails,
     user::User,
 };
 use support::{
@@ -283,6 +286,60 @@ pub async fn paper_sizes_handler(
         &messages,
     )
     .into_response()
+}
+
+/// Handles fetching the caller's configured and unconfigured API providers of the AI category.
+pub async fn providers_ai_handler(
+    RequireAuth(user): RequireAuth,
+    RequestLanguage(messages): RequestLanguage<Messages>,
+    State(state): State<AppState>,
+) -> impl IntoResponse {
+    let toast = ToastCtx::<AuthenticatedState>::new(&state, user.id, &messages);
+
+    render_ai_providers_config(&messages, &toast, &state, user).await
+}
+
+pub(super) async fn render_ai_providers_config(
+    messages: &Messages,
+    toast: &ToastCtx<'_, AuthenticatedState>,
+    state: &AppState,
+    user: User,
+) -> axum::response::Response {
+    let (_, (configured, unconfigured)) =
+        match user.api_providers(&state.mm, &ProviderCategory::Ai).await {
+            Ok(c) => c,
+            Err(err) => {
+                error!(?err, user = %user.id, "Failed to get the user's AI providers");
+                toast
+                    .error(&messages.toast_settings_fetch_ai_providers_configured_failed())
+                    .await;
+                return Error::Database.into_response();
+            }
+        };
+
+    let settings = match UserSettingDetails::get(&state.mm, user.id).await {
+        Ok(settings) => settings,
+        Err(err) => {
+            error!(caller_user_id= %user.id, ?err, "Error fetching user settings");
+            toast
+                .error(&messages.toast_users_fetch_settings_failed())
+                .await;
+            return Error::Database.into_response();
+        }
+    };
+
+    (
+        StatusCode::OK,
+        [(HX_TRIGGER, "providers-changed")],
+        templates::settings::render_ai_providers_config(
+            messages,
+            &configured,
+            unconfigured,
+            user.is_admin,
+            &settings,
+        ),
+    )
+        .into_response()
 }
 
 /// Handles searching for suggestions.

@@ -619,3 +619,60 @@ keyboard-shortcuts-select-all-recipes = Избери ги сите рецепт�
 keyboard-shortcuts-select-range-recipes = Изберете опсег на рецепти (режим на избор)
 translations = Преводи
 help-improve-translations = Помогнете да се подобрат преводите.
+ai = Вештачка интелигенција
+api-key = API-клуч
+endpoint-url = URL на крајната точка
+model = Модел
+admin-only = Операцијата е дозволена само за администраторот.
+auth-api-connect-failed = Не можеше да се потврди автентичноста. Проверете ја адресата URL, корисничкото име и лозинката.
+toast-bold-ingredients-failed = Не успеа да се постави состојбата на состојките за грубо печатење.
+toast-user-get-owner-failed = Не успеа да се добие сопственикот на корисникот.
+toast-add-provider-success = Додавањето на добавувачот беше успешно.
+toast-delete-provider-success = Давателот е избришан.
+toast-settings-failed-delete-provider = Не успеа да се избрише добавувачот.
+toast-settings-fetch-ai-providers-configured-failed = Грешка при преземањето на конфигурираните AI-провајдери.
+toast-settings-fetch-ai-providers-unconfigured-failed = Грешка при преземањето на неконфигурираните AI-провајдери.
+toast-settings-insert-provider-credentials-failed = Невозможно е да се внесат овластувањата на добавувачот.
+toast-settings-edit-provider-credentials-failed = Не успеа да се уредат овластувањата на добавувачот.
+toast-failed-get-database-connection = Не успеа да се воспостави врската со базата на податоци.
+toast-connection-successful = Врската беше успешно воспоставена.
+recipe-create-failed = Не успеа да се создаде рецепт. Проверете ги дневниците.
+recipe-missing =
+    .name = Насловот недостига
+    .ingredients = Состојките недостигаат
+    .instructions = Упатствата недостигаат
+add-digitise-dialog-title = Дигитализирај ги рецептите
+add-digitise-dialog-ai-tab-placeholder = Дигитализирајте ги рецептите со помош на голем јазичен модел (AI).
+add-digitise-dialog-ai-tab-setup = Постави AI-провајдер
+    .description = Дигитализацијата на рецепти користи голем јазичен модел (LLM) за да го претвори вашиот рецепт во структуриран формат. За да започнете, поврзете AI-провајдер.
+add-digitise-dialog-ocr-tab-description = Дигитализирајте рецепти со помош на оптичко препознавање знаци (OCR).
+ai-failed-client-init = Не успеа да се иницијализира AI-клиентот. Проверете ги идентификационите податоци за конфигурираните AI-провајдери.
+llm-model-select = Изберете модел
+action-configure-ai-provider = Конфигурирај го AI-провајдерот
+action-digitise = Дигитализирај
+settings-connections-ai-providers = Конфигурација на вештачка интелигенција
+    .description = Внесете го API-клучот и крајната точка за секој провајдер на вештачка интелигенција што сакате да го користите.
+settings-connections-ai-providers-select-unconfigured = Не конфигурирани провајдери
+settings-connections-ai-providers-select-configured = Конфигурирани провајдери
+settings-connections-delete-provider-confirm = Сигурни ли сте дека сакате да го избришете добавувачот „{ $name }“?
+apply-for-all-users = Применi за сите корисници
+    .description-ai-providers = Користете ги истите идентификациони податоци на сите конфигурирани провајдери за сите корисници.
+failed-extract-recipe-using-llm = Не успеа да се извлече рецептот со помош на LLM-от { $llm }. Проверете ги дневниците.
+failed-fetch-user-provider = Не успеа да се преземе корисничкиот провајдер.
+preparing-extraction = Се подготвува извлекувањето…
+extracting-with-llm = Извлекување со LLM { $model }…
+inserting-recipe-in-db = Се зачувува рецептот…
+models-loading = Моделите се вчитуваат. Ве молиме почекајте…
+provider-reconfigured = Овластувањата на добавувачот се ажурирани.
+use-admin-credentials-for-providers = Администраторот ги поставил идентификационните податоци за вашите провајдери.
+where-to-fetch =
+    .anthropic-credentials = Посетете го <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">контролното табло на Anthropic</a> за да генерирате API-клуч.
+    .deepseek-credentials = Посетете го <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">контролното табло на DeepSeek</a> за да генерирате API-клуч.
+    .fireworks-credentials = Посетете го <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">контролното табло на Fireworks</a> за да генерирате API-клуч.
+    .gemini-credentials = Посетете го <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">контролното табло на Google AI</a> за да генерирате API-клуч.
+    .githubcopilot-credentials = Посетете ги вашите <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">поставки на GitHub</a> за да генерирате личен пристапен токен.
+    .ollamacloud-credentials = Посетете го <a class="link" target="_blank" href="https://ollama.com/settings/keys">контролното табло на Ollama</a> за да генерирате API-клуч.
+    .openai-credentials = Посетете го <a class="link" target="_blank" href="https://platform.openai.com/api-keys">контролното табло на OpenAI</a> за да генерирате API-клуч.
+    .together-credentials = Посетете го <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">контролното табло на Together</a> за да генерирате API-клуч.
+    .xai-credentials = Посетете го <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">контролното табло на xAI</a> за да генерирате API-клуч.
+model-comparison-guide = водич за споредба на модели

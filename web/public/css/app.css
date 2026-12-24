@@ -94,6 +94,18 @@ dialog::backdrop,
     display: inline-block;
 }
 
+.status-bar-left-success {
+    --pr: 0.5rem;
+    padding: 1rem var(--pr) 1rem 1rem;
+    background: linear-gradient(green 0 0) left / var(--pr) 100% no-repeat;
+}
+
+.status-bar-left-error {
+    --pr: 0.5rem;
+    padding: 1rem var(--pr) 1rem 1rem;
+    background: linear-gradient(tomato 0 0) left / var(--pr) 100% no-repeat;
+}
+
 /* JSON Syntax Highlighting Colors */
 .json-key {
     color: #9cdcfe;

@@ -619,3 +619,60 @@ keyboard-shortcuts-select-all-recipes = Atlasīt visas receptes (izvēles režī
 keyboard-shortcuts-select-range-recipes = Atlasiet recepšu diapazonu (izvēles režīms)
 translations = Tulkojumi
 help-improve-translations = Palīdziet uzlabot tulkojumus.
+ai = Mākslīgais intelekts
+api-key = API atslēga
+endpoint-url = Galapunkta URL
+model = Modelis
+admin-only = Šo darbību drīkst veikt tikai administrators.
+auth-api-connect-failed = Neizdevās autentificēties. Pārbaudiet URL, lietotājvārdu un paroli.
+toast-bold-ingredients-failed = Neizdevās iestatīt trekno sastāvdaļu stāvokli.
+toast-user-get-owner-failed = Neizdevās iegūt lietotāja īpašnieku.
+toast-add-provider-success = Pakalpojumu sniedzējs ir veiksmīgi pievienots.
+toast-delete-provider-success = Pakalpojumu sniedzējs ir dzēsts.
+toast-settings-failed-delete-provider = Neizdevās dzēst pakalpojumu sniedzēju.
+toast-settings-fetch-ai-providers-configured-failed = Neizdevās iegūt konfigurētos AI pakalpojumu sniedzējus.
+toast-settings-fetch-ai-providers-unconfigured-failed = Neizdevās iegūt nekonfigurētos AI pakalpojumu sniedzējus.
+toast-settings-insert-provider-credentials-failed = Neizdevās ievietot pakalpojumu sniedzēja pieteikumdatus.
+toast-settings-edit-provider-credentials-failed = Neizdevās rediģēt pakalpojumu sniedzēja pieteikšanās datus.
+toast-failed-get-database-connection = Neizdevās izveidot savienojumu ar datubāzi.
+toast-connection-successful = Savienojums izveidots veiksmīgi.
+recipe-create-failed = Neizdevās izveidot recepti. Lūdzu, pārbaudiet žurnālus.
+recipe-missing =
+    .name = Nosaukums nav norādīts
+    .ingredients = Sastāvdaļi nav norādīti
+    .instructions = Gatavošanas norādījumi nav norādīti
+add-digitise-dialog-title = Digitalizēt receptes
+add-digitise-dialog-ai-tab-placeholder = Digitalizējiet receptes, izmantojot lielo valodas modeli (AI).
+add-digitise-dialog-ai-tab-setup = Iestatīt AI pakalpojumu sniedzēju
+    .description = Receptes digitalizēšanai tiek izmantots liels valodas modelis (LLM), lai pārveidotu jūsu recepti strukturētā formātā. Lai sāktu, izveidojiet savienojumu ar AI pakalpojumu sniedzēju.
+add-digitise-dialog-ocr-tab-description = Digitalizējiet receptes, izmantojot optisko rakstzīmju atpazīšanu (OCR).
+ai-failed-client-init = Neizdevās inicializēt AI klientu. Lūdzu, pārbaudiet konfigurēto AI pakalpojumu sniedzēju pieteikšanās datus.
+llm-model-select = Izvēlieties modeli
+action-configure-ai-provider = Konfigurēt AI pakalpojumu sniedzēju
+action-digitise = Digitalizēt
+settings-connections-ai-providers = AI konfigurācija
+    .description = Ievadiet API atslēgu un galapunktu katram AI pakalpojumu sniedzējam, kuru vēlaties izmantot.
+settings-connections-ai-providers-select-unconfigured = Neiekārtoti pakalpojumu sniedzēji
+settings-connections-ai-providers-select-configured = Konfigurētie pakalpojumu sniedzēji
+settings-connections-delete-provider-confirm = Vai tiešām vēlaties dzēst pakalpojumu sniedzēju „{ $name }”?
+apply-for-all-users = Piemērot visiem lietotājiem
+    .description-ai-providers = Visiem lietotājiem izmantot tās pašas pieteikšanās rekvizītus, kas iestatīti visiem konfigurētajiem pakalpojumu sniedzējiem.
+failed-extract-recipe-using-llm = Neizdevās izvilkt recepti, izmantojot { $llm } LLM. Lūdzu, pārbaudiet žurnālus.
+failed-fetch-user-provider = Neizdevās iegūt lietotāja pakalpojumu sniedzēju.
+preparing-extraction = Gatavo izvilkšanu…
+extracting-with-llm = Izgūšana ar LLM { $model }…
+inserting-recipe-in-db = Saglabājam recepti…
+models-loading = Modeļi tiek ielādēti. Lūdzu, pagaidiet…
+provider-reconfigured = Piegādātāja pieteikšanās dati ir atjaunināti.
+use-admin-credentials-for-providers = Administrators ir norādījis jūsu pakalpojumu sniedzēju pieteikšanās datus.
+where-to-fetch =
+    .anthropic-credentials = Apmeklējiet <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic informācijas paneli</a>, lai izveidotu API atslēgu.
+    .deepseek-credentials = Apmeklējiet <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek informācijas paneli</a>, lai izveidotu API atslēgu.
+    .fireworks-credentials = Apmeklējiet <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks informācijas paneli</a>, lai izveidotu API atslēgu.
+    .gemini-credentials = Apmeklējiet <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI informācijas paneli</a>, lai izveidotu API atslēgu.
+    .githubcopilot-credentials = Apmeklējiet savas <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub iestatīšanas</a>, lai izveidotu personīgo piekļuves žetonu.
+    .ollamacloud-credentials = Apmeklējiet <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama informācijas paneli</a>, lai izveidotu API atslēgu.
+    .openai-credentials = Apmeklējiet <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI informācijas paneli</a>, lai izveidotu API atslēgu.
+    .together-credentials = Apmeklējiet <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together informācijas paneli</a>, lai izveidotu API atslēgu.
+    .xai-credentials = Apmeklējiet <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI informācijas paneli</a>, lai izveidotu API atslēgu.
+model-comparison-guide = modeļu salīdzināšanas ceļvedis

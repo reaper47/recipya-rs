@@ -614,3 +614,60 @@ keyboard-shortcuts-select-all-recipes = Recetas todas selecciones (selección mo
 keyboard-shortcuts-select-range-recipes = Recetas un rango selekta (selekshon modo)
 translations = Traducciones
 help-improve-translations = Tradukshonkuna allichaypaq yanapay.
+ai = AI
+api-key = API llave
+endpoint-url = URL del endpoint
+model = Modelo
+admin-only = Operaciónqa administradorwan llalltaqman llaptaqman.
+auth-api-connect-failed = Autentifikashon no por. Revisa URL, nòmbe di usuario i kontraseña.
+toast-bold-ingredients-failed = Bold ingredientes estado aymarañani.
+toast-user-get-owner-failed = Usuripaqkunaq allawqan manallataqaykama.
+toast-add-provider-success = Proveedor exitosamente agregado.
+toast-delete-provider-success = Proveedor eliminado.
+toast-settings-failed-delete-provider = Proveedor eliminaytaq manatiraykuy.
+toast-settings-fetch-ai-providers-configured-failed = Error fetching configured AI providers.
+toast-settings-fetch-ai-providers-unconfigured-failed = Mancharayku unconfigured AI providers.
+toast-settings-insert-provider-credentials-failed = Provedor credencialeskuna insertayta munasqachu.
+toast-settings-edit-provider-credentials-failed = Proveedorpa credencialesnan editayta mana atiparqa.
+toast-failed-get-database-connection = Base de datos konektashon mana atakuy.
+toast-connection-successful = Conexión exitosa.
+recipe-create-failed = Receta kapturayta munasqa. Logesqaqta rikuy.
+recipe-missing =
+    .name = Nomsay quillqaq
+    .ingredients = Ingrediente quillqaq
+    .instructions = Paso-kuna quillqaq
+add-digitise-dialog-title = Recetas digitalizay
+add-digitise-dialog-ai-tab-placeholder = Recetas digitalizas modelo linguistico huch’ay (AI) usaspa.
+add-digitise-dialog-ai-tab-setup = AI proveedor konfiguray
+    .description = Recetay digitalizaynakuqa runakuna simi modelu (LLM) huktaqmi, imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq imaytaq im
+add-digitise-dialog-ocr-tab-description = Recetas digitalizas caracterizaciones ópticas (OCR) usas.
+ai-failed-client-init = AI kliente inisiyalisayta mana atikachu. AI proveedore-kuna konfiguraytaqanpa credenciales-kuna verifikaykuy.
+llm-model-select = Modelo hukayta munay
+action-configure-ai-provider = AI proveedor konfiguray
+action-digitise = Digitalizay
+settings-connections-ai-providers = Configuración de IA
+    .description = Ingrese la clave API y el punto final para cada proveedor de IA que desee utilizar.
+settings-connections-ai-providers-select-unconfigured = Mankhachasqa proveedores
+settings-connections-ai-providers-select-configured = Mankuq provider-kuna
+settings-connections-delete-provider-confirm = ¿Estás seguro de que deseas eliminar el proveedor '{ $name }'?
+apply-for-all-users = Tukuy usuariospaq apply ruway
+    .description-ai-providers = Tukuy usuariospaq konfigurado provider-kunaqa credenciales-kuna huknataqmi ushachkan.
+failed-extract-recipe-using-llm = { $llm } LLM harkhachkaptin receta extracta mana atinman. Logesqaqa rikuy.
+failed-fetch-user-provider = Usapaypaq provider manam allinchu.
+preparing-extraction = Extracción preparakusqan…
+extracting-with-llm = LLM { $model }-wan extractiykuy…
+inserting-recipe-in-db = Receta guardándose…
+models-loading = Modelos kachkariyachkan. Chaymanay…
+provider-reconfigured = Pakariy qhapaqkuna chaskaykuyta chaskaykuyta.
+use-admin-credentials-for-providers = Administradorka suyaykuq provider-niypaqa credenciales-ta set-kaptin.
+where-to-fetch =
+    .anthropic-credentials = <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic kontrol panel</a> manraykuy API key-llaqta.
+    .deepseek-credentials = <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek kontrol panel</a> manraykuy API key-llaqta.
+    .fireworks-credentials = <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks kontrol panel</a> manraykuy API key-llaqta.
+    .gemini-credentials = <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI kontrol panel</a> manraykuy API key-llaqta.
+    .githubcopilot-credentials = <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub konfigurasyon</a> manraykuy personal access token-llaqta.
+    .ollamacloud-credentials = <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama kontrol panel</a> manraykuy API key-llaqta.
+    .openai-credentials = <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI kontrol panel</a> manraykuy API key-llaqta.
+    .together-credentials = <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together kontrol panel</a> manraykuy API key-llaqta.
+    .xai-credentials = <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI kontrol panel</a> manraykuy API key-llaqta.
+model-comparison-guide = model comparacion yachayniy

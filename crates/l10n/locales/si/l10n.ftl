@@ -619,3 +619,60 @@ keyboard-shortcuts-select-all-recipes = සියලුම වට්ටෝරු
 keyboard-shortcuts-select-range-recipes = වටපිටාවක් තෝරන්න (තෝරාගැනීමේ මාදිලිය)
 translations = පරිවර්තන
 help-improve-translations = පරිවර්තන වැඩිදියුණු කිරීමට උපකාර කරන්න.
+ai = කෘත්‍රිම බුද්ධිය
+api-key = API යතුරුපුවරුව
+endpoint-url = අන්ත ලිපිනය
+model = මොඩලය
+admin-only = මෙම ක්‍රියාව පරිපාලකයාට පමණක් අවසරය ඇත.
+auth-api-connect-failed = සත්‍යාපනය කළ නොහැක. URL, පරිශීලක නාමය සහ රහස් වචනය පරීක්ෂා කරන්න.
+toast-bold-ingredients-failed = බෝල්ඩ් සංඝටක තත්ත්වය සකස් කිරීමට අසමත් විය.
+toast-user-get-owner-failed = පරිශීලකයාගේ හිමිකරු ලබාගැනීමට අසමත් විය.
+toast-add-provider-success = සැපයුම්කරු සාර්ථකව එක් කර ඇත.
+toast-delete-provider-success = සැපයුම්කරු අයිති කර ඇත.
+toast-settings-failed-delete-provider = සැපයුම්කරු මකා දැමීමට අසමත් විය.
+toast-settings-fetch-ai-providers-configured-failed = සකසා තිබෙන AI සැපයුම්කරුවන් ලබාගැනීමේදී දෝෂයක් ඇති විය.
+toast-settings-fetch-ai-providers-unconfigured-failed = විනිවැදි නොවන AI සැපයුම්කරුවන් ලබාගැනීමේදී දෝෂයක් ඇති විය.
+toast-settings-insert-provider-credentials-failed = සැපයුම්කරු සහතික ඇතුළත් කිරීමට අසමත් විය.
+toast-settings-edit-provider-credentials-failed = සැපයුම්කරුගේ සහතික විස්තර සංස්කරණය කිරීමට අසමත් විය.
+toast-failed-get-database-connection = දත්ත සමුදා සම්බන්ධතාවයක් ලබාගැනීමට අසමත් විය.
+toast-connection-successful = සම්බන්ධතාව සාර්ථක විය.
+recipe-create-failed = වට්ටෝරුව නිර්මාණය කිරීමට අසමත් විය. කරුණාකර ලොග් පරීක්ෂා කරන්න.
+recipe-missing =
+    .name = නම අතුරුදහන්
+    .ingredients = අමුද්‍රව්‍ය අතුරුදහන්
+    .instructions = උපදෙස් අතුරුදහන්
+add-digitise-dialog-title = පාක්‍ය ලේඛනය කරන්න
+add-digitise-dialog-ai-tab-placeholder = විශාල භාෂා ආකෘතියක් (AI) භාවිතයෙන් වට්ටෝරු ඩිජිටල් කරන්න.
+add-digitise-dialog-ai-tab-setup = AI සැපයුම්කරුවෙකු සකසන්න
+    .description = වට්ටෝරු ඩිජිටලීකරණය සඳහා විශාල භාෂා ආකෘතියක් (LLM) භාවිත කරමින් ඔබේ වට්ටෝරුව ව්‍යුහගත ආකාරයකට පරිවර්තනය කරයි. ආරම්භ කිරීමට, AI සැපයුම්කරුවෙකු සම්බන්ධ කරන්න.
+add-digitise-dialog-ocr-tab-description = දෘශ්‍ය අක්ෂර හඳුනාගැනීම (OCR) භාවිතයෙන් වට්ටෝරු ඩිජිටල්කරණය කරන්න.
+ai-failed-client-init = AI ක්ලයන්ටය ආරම්භ කිරීමට අසමත් විය. සක්‍රිය කර ඇති AI සැපයුම්කරුවන් සඳහා විශ්වාසනීයතා තොරතුරු තහවුරු කරන්න.
+llm-model-select = මොඩලයක් තෝරන්න
+action-configure-ai-provider = AI සැපයුම්කරු සකසන්න
+action-digitise = ඩිජිටල්කරණය කරන්න
+settings-connections-ai-providers = AI වින්යාසය
+    .description = ඔබට භාවිත කිරීමට අවශ්‍ය සෑම AI සැපයුම්කරු සඳහාම API යතුර සහ අන්තය ඇතුළත් කරන්න.
+settings-connections-ai-providers-select-unconfigured = සකස් නොකළ සැපයුම්කරුවන්
+settings-connections-ai-providers-select-configured = සකසා තිබෙන සැපයුම්කරුවන්
+settings-connections-delete-provider-confirm = ඔබ '{ $name }' සැපයුම්කරු මකා දැමීමට අදහස් කරන බවට සහතිකද?
+apply-for-all-users = සියලු පරිශීලකයන් සඳහා යෙදුම් කරන්න
+    .description-ai-providers = සකසා ඇති සියලු සපයන්නන්ගේ එකම සත්‍යාපන තොරතුරු සියලු පරිශීලකයන් සඳහා භාවිත කරන්න.
+failed-extract-recipe-using-llm = { $llm } LLM භාවිතයෙන් වට්ටෝරුව ව්‍යුත්පන්න කිරීමට අසමත් විය. කරුණාකර ලොග් පරීක්ෂා කරන්න.
+failed-fetch-user-provider = පරිශීලකයාගේ සැපයුම්කරු ලබාගැනීමට අසමත් විය.
+preparing-extraction = නිස්සාරණය සූදානම් කරමින්…
+extracting-with-llm = LLM { $model } භාවිතයෙන් උපුටාගන්නා…
+inserting-recipe-in-db = පිළිතුරු සංරක්ෂණය කරමින්…
+models-loading = ආකෘති පටුන් කරමින් පවතී. කරුණාකර බලා සිටින්න…
+provider-reconfigured = සැපයුම්කරුගේ සහතික යාවත්කාලීන කර ඇත.
+use-admin-credentials-for-providers = පරිපාලකයා ඔබේ සැපයුම්කරුවන් සඳහා තහවුරු කරන තොරතුරු සකසා ඇත.
+where-to-fetch =
+    .anthropic-credentials = API යතුරක් ජනනය කිරීමට <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic ඩෑෂ්බෝඩය</a> වෙත යන්න.
+    .deepseek-credentials = API යතුරක් ජනනය කිරීමට <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek ඩෑෂ්බෝඩය</a> වෙත යන්න.
+    .fireworks-credentials = API යතුරක් ජනනය කිරීමට <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks ඩෑෂ්බෝඩය</a> වෙත යන්න.
+    .gemini-credentials = API යතුරක් ජනනය කිරීමට <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI ඩෑෂ්බෝඩය</a> වෙත යන්න.
+    .githubcopilot-credentials = පුද්ගලික ප්‍රවේශ ටෝකනයක් ජනනය කිරීමට ඔබේ <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub සැකසුම්</a> වෙත යන්න.
+    .ollamacloud-credentials = API යතුරක් ජනනය කිරීමට <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama ඩෑෂ්බෝඩය</a> වෙත යන්න.
+    .openai-credentials = API යතුරක් ජනනය කිරීමට <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI ඩෑෂ්බෝඩය</a> වෙත යන්න.
+    .together-credentials = API යතුරක් ජනනය කිරීමට <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together ඩෑෂ්බෝඩය</a> වෙත යන්න.
+    .xai-credentials = API යතුරක් ජනනය කිරීමට <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI ඩෑෂ්බෝඩය</a> වෙත යන්න.
+model-comparison-guide = ආකෘති සංසන්දන මාර්ගෝපදේශය

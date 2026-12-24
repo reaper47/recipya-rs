@@ -962,8 +962,10 @@ fn render_source(source: &Source, messages: &Messages) -> Markup {
                         (messages.unknown())
                     }
                 } @else {
-                    p class="no-underline print:hidden" {
-                        (messages.recipe_page_source())
+                    p class="text-center no-underline print:hidden" {
+                        (messages.recipe_page_source()) ":"
+                        br;
+                        (other)
                     }
                     p class="hidden print:block print:whitespace-nowrap print:overflow-hidden print:text-ellipsis print:max-w-xs" {
                         (other)

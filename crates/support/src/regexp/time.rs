@@ -4,6 +4,11 @@ use std::sync::LazyLock;
 use regex::Regex;
 use whatlang::{Lang, detect_lang};
 
+/// Matches a date-like segment in a hyphen-delimited string.
+pub static DATE_REGEX: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"-(\d{4}-\d{2}-\d{2}|\d{8}|\d{2}-\d{4}|\d{2}-\d{2})(-|$)").expect("valid regex")
+});
+
 macro_rules! time_regexes {
     ($($lang:ident => $regex:expr),* $(,)?) => {
         $(

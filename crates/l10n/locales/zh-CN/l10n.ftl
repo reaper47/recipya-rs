@@ -614,3 +614,60 @@ keyboard-shortcuts-select-all-recipes = 选择所有食谱（选择模式）
 keyboard-shortcuts-select-range-recipes = 选择一批食谱（选择模式）
 translations = 翻译
 help-improve-translations = 帮助改进翻译。
+ai = 人工智能
+api-key = API 密钥
+endpoint-url = 端点 URL
+model = 模型
+admin-only = 仅管理员可执行此操作。
+auth-api-connect-failed = 无法验证身份。请检查网址、用户名和密码。
+toast-bold-ingredients-failed = 设置粗体配料状态失败。
+toast-user-get-owner-failed = 无法获取用户的所有者。
+toast-add-provider-success = 提供商已成功添加。
+toast-delete-provider-success = 提供商已被删除。
+toast-settings-failed-delete-provider = 无法删除提供商。
+toast-settings-fetch-ai-providers-configured-failed = 获取已配置的 AI 提供商时出错。
+toast-settings-fetch-ai-providers-unconfigured-failed = 获取未配置的 AI 提供商时出错。
+toast-settings-insert-provider-credentials-failed = 无法插入提供商凭据。
+toast-settings-edit-provider-credentials-failed = 无法编辑提供商凭据。
+toast-failed-get-database-connection = 无法获取数据库连接。
+toast-connection-successful = 连接成功。
+recipe-create-failed = 无法创建食谱。请检查日志。
+recipe-missing =
+    .name = 名称缺失
+    .ingredients = 配料缺失
+    .instructions = 步骤缺失
+add-digitise-dialog-title = 将食谱数字化
+add-digitise-dialog-ai-tab-placeholder = 使用大语言模型（AI）将食谱数字化。
+add-digitise-dialog-ai-tab-setup = 设置 AI 提供商
+    .description = 食谱数字化功能使用大型语言模型 (LLM) 将您的食谱转换为结构化格式。要开始使用，请连接一个 AI 提供商。
+add-digitise-dialog-ocr-tab-description = 使用光学字符识别 (OCR) 功能将食谱数字化。
+ai-failed-client-init = 无法初始化 AI 客户端。请验证已配置的 AI 提供商的凭据。
+llm-model-select = 选择模型
+action-configure-ai-provider = 配置 AI 提供商
+action-digitise = 数字化
+settings-connections-ai-providers = AI 配置
+    .description = 输入您想要使用的每个 AI 提供商的 API 密钥和端点。
+settings-connections-ai-providers-select-unconfigured = 未配置的提供商
+settings-connections-ai-providers-select-configured = 已配置的提供商
+settings-connections-delete-provider-confirm = 您确定要删除“{ $name }”提供商吗？
+apply-for-all-users = 为所有用户应用
+    .description-ai-providers = 为所有用户统一使用所有已配置提供程序的相同凭据。
+failed-extract-recipe-using-llm = 无法使用 { $llm } LLM 提取食谱。请检查日志。
+failed-fetch-user-provider = 无法获取用户提供商。
+preparing-extraction = 正在准备提取…
+extracting-with-llm = 正在使用 LLM { $model } 提取…
+inserting-recipe-in-db = 正在保存食谱…
+models-loading = 模型正在加载。请稍候…
+provider-reconfigured = 提供商凭据已更新。
+use-admin-credentials-for-providers = 管理员已为您的提供商设置了凭据。
+where-to-fetch =
+    .anthropic-credentials = 请访问 <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic 控制面板</a> 生成 API 密钥。
+    .deepseek-credentials = 请访问 <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek 控制面板</a> 生成 API 密钥。
+    .fireworks-credentials = 请访问 <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks 控制面板</a> 生成 API 密钥。
+    .gemini-credentials = 请访问 <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI 控制面板</a> 生成 API 密钥。
+    .githubcopilot-credentials = 请访问您的 <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub 设置</a> 生成个人访问令牌。
+    .ollamacloud-credentials = 请访问 <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama 控制面板</a> 生成 API 密钥。
+    .openai-credentials = 请访问 <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI 控制面板</a> 生成 API 密钥。
+    .together-credentials = 请访问 <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together 控制面板</a> 生成 API 密钥。
+    .xai-credentials = 请访问 <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI 控制面板</a> 生成 API 密钥。
+model-comparison-guide = 型号对比指南

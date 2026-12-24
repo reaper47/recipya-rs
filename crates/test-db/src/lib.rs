@@ -11,7 +11,7 @@ use tokio::sync::OnceCell;
 use url::Url;
 use uuid::Uuid;
 
-use config::{Config, States};
+use config::{AppEnvState, Config};
 use repository::{DbPool, MIGRATIONS, ModelManager, build_db_url_from_env, make_db_pool};
 
 type Result<T> = core::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
@@ -43,15 +43,19 @@ pub fn db_url() -> &'static String {
 
 /// Provides a default config for the tests.
 pub fn default_config() -> Config {
+    setup_env();
+
     Config {
         base_url: "http://localhost:8078".into(),
         database_url: db_url().clone(),
-        states: States::default(),
+        states: config::States {
+            app_env: AppEnvState::Test,
+            ..Default::default()
+        },
     }
 }
 
 fn test_database_url() -> String {
-    setup_env();
     format!("{}/recipya_test", build_db_url_from_env())
 }
 
@@ -63,7 +67,7 @@ fn test_database_url() -> String {
 pub fn setup_env() {
     let _ = dotenvy::dotenv();
 
-    // SAFETY:
+    // SAFETY: `std::env::set_var` is unsound if another thread reads or writes the environment concurrently.
     unsafe {
         std::env::set_var("APP_ENV", "test");
     }
@@ -111,7 +115,7 @@ impl TestDb {
         ensure_template_exists(&admin_url).await?;
 
         {
-            let conn = make_db_pool(&admin_url).await?;
+            let conn = make_db_pool(&admin_url, false).await?;
             sql_query(format!("DROP DATABASE IF EXISTS \"{db_name}\";"))
                 .execute(&mut conn.get().await?)
                 .await?;
@@ -131,7 +135,7 @@ impl TestDb {
                     .expect("failed to run migrations");
             })
             .await
-            .expect("Migration task failed");
+            .expect("migration task failed for db");
         }
 
         let mut config = config.unwrap_or_default();
@@ -156,7 +160,7 @@ fn admin_database_url() -> String {
 /// Assisted by Claude *Sonnet 5* because I struggled with deleting schemas
 /// without user intervention to prevent database bloat.
 async fn sweep_stale_test_databases(admin_url: &str) -> Result<()> {
-    let pool = make_db_pool(admin_url).await?;
+    let pool = make_db_pool(admin_url, false).await?;
     let mut conn = pool.get().await?;
 
     sql_query(format!("SELECT pg_advisory_lock({DB_SWEEP_LOCK_ID})"))
@@ -200,7 +204,7 @@ async fn sweep_stale_test_databases(admin_url: &str) -> Result<()> {
 /// Assisted by Claude *Sonnet 5* because I struggled understanding why so many tests were
 /// failing randomly while refactoring the tests to drastically improve the time it takes to run them.
 async fn ensure_template_exists(admin_url: &str) -> Result<()> {
-    let pool = make_db_pool(admin_url).await?;
+    let pool = make_db_pool(admin_url, false).await?;
     let mut conn = pool.get().await?;
 
     sql_query(format!("SELECT pg_advisory_lock({TEMPLATE_LOCK_ID})"))

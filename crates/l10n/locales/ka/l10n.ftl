@@ -619,3 +619,60 @@ keyboard-shortcuts-select-all-recipes = ყველა რეცეპტის
 keyboard-shortcuts-select-range-recipes = შეარჩიეთ რეცეპტების დიაპაზონი (შერჩევის რეჟიმი)
 translations = თარგმნები
 help-improve-translations = დაეხმარეთ თარგმნების გაუმჯობესებას.
+ai = ხელოვნური ინტელექტი
+api-key = API გასაღები
+endpoint-url = Endpointhi URL
+model = მოდელი
+admin-only = ოპერაცია მხოლოდ ადმინისტრატორის მიერ არის ნებადართული.
+auth-api-connect-failed = ვერ მოხდა ავტენტიფიკაცია. შეამოწმეთ URL, მომხმარებლის სახელი და პაროლი.
+toast-bold-ingredients-failed = ვერ შევძელით მარცვლეულების მდგომარეობის დაყენება.
+toast-user-get-owner-failed = მომხმარებლის მფლობელის მიღება ვერ შეძლებულა.
+toast-add-provider-success = პროვაიდერი წარმატებით დაემატა.
+toast-delete-provider-success = პროვაიდერი წაიშალა.
+toast-settings-failed-delete-provider = პროვაიდერის წაშლა ვერ შედგა.
+toast-settings-fetch-ai-providers-configured-failed = შეცდომა კონფიგურირებული AI მომწოდებლების მოპოვებისას.
+toast-settings-fetch-ai-providers-unconfigured-failed = შეუცვლელი AI პროვაიდერების მოპოვების შეცდომა.
+toast-settings-insert-provider-credentials-failed = მომწოდებლის სერტიფიკატების ჩასმა ვერ შედგა.
+toast-settings-edit-provider-credentials-failed = მომწოდებლის ავტორიზაციის მონაცემების რედაქტირება ვერ შედგა.
+toast-failed-get-database-connection = მონაცემთა ბაზასთან კავშირის დამყარება ვერ შეძლეთ.
+toast-connection-successful = კავშირი წარმატებით დამყარდა.
+recipe-create-failed = რეცეპტის შექმნა ვერ მოხერხდა. გთხოვთ, შეამოწმოთ ჟურნალები.
+recipe-missing =
+    .name = დაკარგული სახელწოდება
+    .ingredients = დაკარგული ინგრედიენტები
+    .instructions = დაკარგული მითითებები
+add-digitise-dialog-title = რეცეპტების ციფრულ ფორმატში გადაყვანა
+add-digitise-dialog-ai-tab-placeholder = რეცეპტების დიგიტალიზება დიდი ენობრივი მოდელის (AI) გამოყენებით.
+add-digitise-dialog-ai-tab-setup = AI პროვაიდერის დაყენება
+    .description = რეცეპტების ციფრულ ფორმატში გადაყვანა იყენებს დიდ ენობრივ მოდელს (LLM), რათა თქვენი რეცეპტი სტრუქტურირებულ ფორმატში გარდაქმნას. დასაწყებად დააკავშირეთ AI პროვაიდერი.
+add-digitise-dialog-ocr-tab-description = რეცეპტების დიგიტალიზაცია ოპტიკური სიმბოლოების ამოცნობის (OCR) მეშვეობით.
+ai-failed-client-init = AI-კლიენტის დაწყება ვერ მოხერხდა. გთხოვთ, შეამოწმოთ კონფიგურირებული AI-მომწოდებლების ავტორიზაციის მონაცემები.
+llm-model-select = აირჩიეთ მოდელი
+action-configure-ai-provider = AI პროვაიდერის კონფიგურირება
+action-digitise = დიგიტალიზაცია
+settings-connections-ai-providers = AI-კონფიგურაცია
+    .description = შეიყვანეთ API-ს გასაღები და ენდპოინტი თითოეული AI-პროვაიდერისთვის, რომლის გამოყენებაც გსურთ.
+settings-connections-ai-providers-select-unconfigured = დაუკონფიგურირებელი პროვაიდერები
+settings-connections-ai-providers-select-configured = დაკონფიგურირებული პროვაიდერები
+settings-connections-delete-provider-confirm = დარწმუნებული ხართ, რომ გსურთ '{ $name }' პროვაიდერის წაშლა?
+apply-for-all-users = გამოიყენეთ ყველა მომხმარებლისთვის
+    .description-ai-providers = გამოიყენეთ ყველა დაკონფიგურებული პროვაიდერის იგივე რეკვიზიტები ყველა მომხმარებლისთვის.
+failed-extract-recipe-using-llm = შეუძლებელი იყო რეცეპტის ამოღება { $llm } LLM-ის გამოყენებით. გთხოვთ, შეამოწმოთ ჟურნალები.
+failed-fetch-user-provider = მომხმარებლის პროვაიდერის მიღება ვერ მოხერხდა.
+preparing-extraction = ექსტრაქციის მომზადება…
+extracting-with-llm = LLM-ით ამოღება { $model }…
+inserting-recipe-in-db = რეცეპტის შენახვა…
+models-loading = მოდელები იტვირთება. გთხოვთ, დაელოდოთ…
+provider-reconfigured = პროვაიდერის ავტორიზაციის მონაცემები განახლდა.
+use-admin-credentials-for-providers = ადმინისტრატორმა თქვენი პროვაიდერებისთვის ავტორიზაციის მონაცემები დააყენა.
+where-to-fetch =
+    .anthropic-credentials = ეწვიეთ <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic-ის პანელს</a> API გასაღების შესაქმნელად.
+    .deepseek-credentials = ეწვიეთ <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek-ის პანელს</a> API გასაღების შესაქმნელად.
+    .fireworks-credentials = ეწვიეთ <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks-ის პანელს</a> API გასაღების შესაქმნელად.
+    .gemini-credentials = ეწვიეთ <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI-ის პანელს</a> API გასაღების შესაქმნელად.
+    .githubcopilot-credentials = ეწვიეთ თქვენს <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub-ის პარამეტრებს</a> პირადი წვდომის ტოკენის შესაქმნელად.
+    .ollamacloud-credentials = ეწვიეთ <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama-ის პანელს</a> API გასაღების შესაქმნელად.
+    .openai-credentials = ეწვიეთ <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI-ის პანელს</a> API გასაღების შესაქმნელად.
+    .together-credentials = ეწვიეთ <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together-ის პანელს</a> API გასაღების შესაქმნელად.
+    .xai-credentials = ეწვიეთ <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI-ის პანელს</a> API გასაღების შესაქმნელად.
+model-comparison-guide = მოდელების შედარების გზამკვლევი

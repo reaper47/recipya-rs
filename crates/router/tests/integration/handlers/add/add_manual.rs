@@ -24,9 +24,8 @@ use models::{Recipe, RecipeDetails};
 use test_db::default_config;
 use test_harness::{assert_must_be_logged_in, build_server_logged_in};
 
+use crate::Result;
 use crate::handlers::helpers::create_form;
-
-type Result<T> = core::result::Result<T, Box<dyn std::error::Error>>;
 
 const BASE_URI: &str = "/recipes/add/manual";
 

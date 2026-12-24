@@ -619,3 +619,60 @@ keyboard-shortcuts-select-all-recipes = Agħżel ir-riċetti kollha (modalità t
 keyboard-shortcuts-select-range-recipes = Agħżel medda ta’ riċetti (modalità ta’ għażla)
 translations = Traduzzjonijiet
 help-improve-translations = Għin biex titjiebu t-traduzzjonijiet.
+ai = AI
+api-key = Key tal-API
+endpoint-url = URL tal-Endpoint
+model = Mudell
+admin-only = L-operazzjoni hija permessa biss mill-amministratur.
+auth-api-connect-failed = Ma rnexxilx l-awtentikazzjoni. Iċċekkja l-URL, l-isem tal-utent u l-password.
+toast-bold-ingredients-failed = Ma rnexxiex li jiġi stabbilit l-istat tal-ingredjenti bold.
+toast-user-get-owner-failed = Ma rnexxiex li tinkiseb is-sid tal-utent.
+toast-add-provider-success = Il-provvedur żdied b’suċċess.
+toast-delete-provider-success = Il-provvedur ġie imħassar.
+toast-settings-failed-delete-provider = Ma rnexxiexx li tħassar il-provveditur.
+toast-settings-fetch-ai-providers-configured-failed = Żball fil-ġbir tal-providers tal-AI ikkonfigurati.
+toast-settings-fetch-ai-providers-unconfigured-failed = Żball fil-ġib ta’ provduri AI mhux ikkonfigurati.
+toast-settings-insert-provider-credentials-failed = Ma rnexxiexx li jintwerġu l-akkreditivi tal-provveditur.
+toast-settings-edit-provider-credentials-failed = Ma rnexxilx li jiġu editjati l-kredenzjali tal-provveditur.
+toast-failed-get-database-connection = Ma rnexxilx tikseb konnessjoni mad-database.
+toast-connection-successful = Konnessjoni effettwata b’suċċess.
+recipe-create-failed = Ma rnexxiex joħloq ir-riċetta. Jekk jogħġbok iċċekkja l-logs.
+recipe-missing =
+    .name = Jisem nieqes
+    .ingredients = Ingredjenti nieqsa
+    .instructions = Istruzzjonijiet nieqsa
+add-digitise-dialog-title = Diġitizza r-riċetti
+add-digitise-dialog-ai-tab-placeholder = Diġitizza r-riċetti permezz ta’ mudell lingwistiku kbir (AI).
+add-digitise-dialog-ai-tab-setup = Ipprepara fornitur tal-AI
+    .description = Id-diġitalizzazzjoni tar-riċetti tuża mudell lingwistiku kbir (LLM) biex tikkonverti r-riċetta tiegħek f’format strutturato. Biex tibda, qabbel fornitur tal-AI.
+add-digitise-dialog-ocr-tab-description = Diġitizza r-riċetti permezz tar-rikonoxximent ottiku tal-karattri (OCR).
+ai-failed-client-init = Ma rnexxiexx li jinizzjalizza l-klijent tal-AI. Jekk jogħġbok ivverifika l-identifikaturi tal-awtentikazzjoni għall-providers tal-AI ikkonfigurati.
+llm-model-select = Agħżel mudell
+action-configure-ai-provider = Ikkonfigura l-provveditur tal-AI
+action-digitise = Diġitalizza
+settings-connections-ai-providers = Konfigurazzjoni tal-AI
+    .description = Daħħal il-kjuva tal-API u l-punt finali għal kull fornitur tal-AI li trid tuża.
+settings-connections-ai-providers-select-unconfigured = Proveduri mhux ikkonfigurati
+settings-connections-ai-providers-select-configured = Proveduri kkonfigurati
+settings-connections-delete-provider-confirm = Tassew trid tħassar il-provditur '{ $name }'?
+apply-for-all-users = Applika għall-utenti kollha
+    .description-ai-providers = Uża l-istess kredenzjali tal-providers ikkonfigurati għall-utenti kollha.
+failed-extract-recipe-using-llm = Ma rnexxiexx li jiġi estratt ir-riċetta bl-użu tal-LLM { $llm }. Jekk jogħġbok iċċekkja l-logs.
+failed-fetch-user-provider = Ma rnexxiexx li jiġi ġibet il-provditur tal-utent.
+preparing-extraction = Tħejji għall-estrazzjoni…
+extracting-with-llm = Qed nestratt bil-LLM { $model }…
+inserting-recipe-in-db = Qed issejvja r-riċetta…
+models-loading = Il-mudelli qed jiġu tniżżel. Jekk jogħġbok stenna…
+provider-reconfigured = Il-kredenzjali tal-provveditur ġew aġġornati.
+use-admin-credentials-for-providers = L-amministratur iddeċieda l-akkreditivi għall-providers tiegħek.
+where-to-fetch =
+    .anthropic-credentials = Żur id-<a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">dashboard ta’ Anthropic</a> biex tiġġenera key tal-API.
+    .deepseek-credentials = Żur id-<a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">dashboard ta’ DeepSeek</a> biex tiġġenera key tal-API.
+    .fireworks-credentials = Żur id-<a class="link" target="_blank" href="https://app.fireworks.ai/account/home">dashboard ta’ Fireworks</a> biex tiġġenera key tal-API.
+    .gemini-credentials = Żur id-<a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">dashboard ta’ Google AI</a> biex tiġġenera key tal-API.
+    .githubcopilot-credentials = Żur is-<a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">settings ta’ GitHub</a> biex tiġġenera token ta’ aċċess personali.
+    .ollamacloud-credentials = Żur id-<a class="link" target="_blank" href="https://ollama.com/settings/keys">dashboard ta’ Ollama</a> biex tiġġenera key tal-API.
+    .openai-credentials = Żur id-<a class="link" target="_blank" href="https://platform.openai.com/api-keys">dashboard ta’ OpenAI</a> biex tiġġenera key tal-API.
+    .together-credentials = Żur id-<a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">dashboard ta’ Together</a> biex tiġġenera key tal-API.
+    .xai-credentials = Żur id-<a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">dashboard ta’ xAI</a> biex tiġġenera key tal-API.
+model-comparison-guide = gwida tal-paragun tal-mudelli

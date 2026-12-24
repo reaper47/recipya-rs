@@ -614,3 +614,60 @@ keyboard-shortcuts-select-all-recipes = ເລືອກສູດອາຫານ�
 keyboard-shortcuts-select-range-recipes = ເລືອກຊ່ວງຂອງສູດອາຫານ (ໂໝດເລືອກ)
 translations = ການແປງ
 help-improve-translations = ຊ່ວຍປັບປຸງການແປງ.
+ai = ປັນຍາປະດິษฐ์
+api-key = ກີ API
+endpoint-url = ທີ່ຢູ່ URL ຂອງເອນດ໌ພອຍ
+model = ໂມເດລ
+admin-only = ການດຳເນີນການນີ້ອະນຸຍາດໃຫ້ເຮັດໄດ້ໂດຍຜູ້ບໍລິຫານເທົ່ານັ້ນ.
+auth-api-connect-failed = ບໍ່ສາມາດກວດສອບຕົວตนໄດ້. ກະລຸນາກວດສອບ URL, ຊື່ຜູ້ໃຊ້ ແລະ ລະຫັດຜ່ານ.
+toast-bold-ingredients-failed = ບໍ່ສາມາດຕັ້ງຄ່າສະຖານະສ່ວນປະກອບແບບໜາໄດ້.
+toast-user-get-owner-failed = ບໍ່ສາມາດດຶງຂໍ້ມູນເຈົ້າຂອງຂອງຜູ້ໃຊ້ໄດ້.
+toast-add-provider-success = ໄດ້ເພີ່ມຜູ້ໃຫ້ບໍລິການສຳເລັດແລ້ວ.
+toast-delete-provider-success = ຜູ້ໃຫ້ບໍລິການໄດ້ຖືກລຶບແລ້ວ.
+toast-settings-failed-delete-provider = ບໍ່ສາມາດລຶບຜູ້ໃຫ້ບໍລິການໄດ້.
+toast-settings-fetch-ai-providers-configured-failed = ຂໍ້ຜິດພາດໃນການດຶງຂໍ້ມູນຜູ້ໃຫ້ບໍລິການ AI ທີ່ໄດ້ກຳນົດໄວ້.
+toast-settings-fetch-ai-providers-unconfigured-failed = ກຳລັງດຶງຂໍ້ມູນຜູ້ໃຫ້ບໍລິການ AI ທີ່ຍັງບໍ່ໄດ້ກຳນົດຄ່າເກີດຂໍ້ຜິດພາດ.
+toast-settings-insert-provider-credentials-failed = ບໍ່ສາມາດແຊກຂໍ້ມູນສາກຂອງຜູ້ໃຫ້ບໍລິການໄດ້.
+toast-settings-edit-provider-credentials-failed = ບໍ່ສາມາດແກ້ໄຂຂໍ້ມູນຮັບຮອງຂອງຜູ້ໃຫ້ບໍລິການໄດ້.
+toast-failed-get-database-connection = ບໍ່ສາມາດສ້າງການເຊື່ອມຕໍ່ຖານຂໍ້ມູນໄດ້.
+toast-connection-successful = ເຊື່ອມຕໍ່ສຳເລັດ.
+recipe-create-failed = ບໍ່ສາມາດສ້າງສູດອາຫານໄດ້. ກະລຸນາກວດສອບບັນທຶກ.
+recipe-missing =
+    .name = ບໍ່ມີຊື່
+    .ingredients = ບໍ່ມີສ່ວນປະກອບ
+    .instructions = ບໍ່ມີຄຳແນະນຳ
+add-digitise-dialog-title = ດິຈິຕອລໄຊ້ສູດອາຫານ
+add-digitise-dialog-ai-tab-placeholder = ດິຈິຕອລໄລຊ໌ສູດອາຫານໂດຍໃຊ້ແບບຈຳລອງພາສາຂະໜາດໃຫຍ່ (AI).
+add-digitise-dialog-ai-tab-setup = ຕັ້ງຄ່າຜູ້ໃຫ້ບໍລິການ AI
+    .description = ການດິຈິຕອລໄລຊ໌ສູດອາຫານໃຊ້ແບບຈຳລອງພາສາຂະໜາດໃຫຍ່ (LLM) ເພື່ອປ່ຽນສູດອາຫານຂອງທ່ານໃຫ້ເປັນຮູບແບບທີ່ມີໂຄງສ້າງ. ເພື່ອເລີ່ມຕົ້ນ, ໃຫ້ເຊື່ອມຕໍ່ຜູ້ໃຫ້ບໍລິການ AI.
+add-digitise-dialog-ocr-tab-description = ດິຈິຕ້າໄລຊ์ສູດອາຫານໂດຍໃຊ້ການຮັບຮູ້ຕົວອັກສອນດ້ວຍແສງ (OCR).
+ai-failed-client-init = ບໍ່ສາມາດເລີ່ມຕົ້ນລູກຄ້າ AI ໄດ້. ກະລຸນາກວດສອບຂໍ້ມູນຢືນຢັນສຳລັບຜູ້ໃຫ້ບໍລິການ AI ທີ່ໄດ້ກຳນົດໄວ້.
+llm-model-select = ເລືອກໂມເດລ
+action-configure-ai-provider = ການກຳນົດຄ່າຜູ້ໃຫ້ບໍລິການ AI
+action-digitise = ດິຈິຕອລໄຊ
+settings-connections-ai-providers = ການຕັ້ງຄ່າ AI
+    .description = ປ້ອນກุญแจ API ແລະ ເອນດ໌ພອຍນ໌ສຳລັບແຕ່ລະຜູ້ໃຫ້ບໍລິການ AI ທີ່ທ່ານຕ້ອງການໃຊ້.
+settings-connections-ai-providers-select-unconfigured = ຜູ້ໃຫ້ບໍລິການທີ່ຍັງບໍ່ໄດ້ກຳນົດຄ່າ
+settings-connections-ai-providers-select-configured = ຜູ້ໃຫ້ບໍລິການທີ່ໄດ້ກຳນົດຄ່າໄວ້
+settings-connections-delete-provider-confirm = ເຈົ້າແນ່ໃຈແລ້ວວ່າຕ້ອງການລຶບຜູ້ໃຫ້ບໍລິການ '{ $name }' ຫຼືບໍ່?
+apply-for-all-users = ສະໝັກໃຊ້ສຳລັບຜູ້ໃຊ້ທຸກຄົນ
+    .description-ai-providers = ໃຊ້ຂໍ້ມູນຮັບຮອງດຽວກັນຂອງຜູ້ໃຫ້ບໍລິການທີ່ກຳນົດໄວ້ທັງໝົດສຳລັບຜູ້ໃຊ້ທຸກຄົນ.
+failed-extract-recipe-using-llm = ບໍ່ສາມາດສະກຸດສູດອາຫານໂດຍໃຊ້ LLM { $llm } ໄດ້. ກະລຸນາກວດສອບບັນທຶກ.
+failed-fetch-user-provider = ບໍ່ສາມາດດຶງຂໍ້ມູນຜູ້ໃຫ້ບໍລິການຂອງຜູ້ໃຊ້ໄດ້.
+preparing-extraction = ກຳລັງກະກຽມການສົ່ງອອກ…
+extracting-with-llm = ການດຶງຂໍ້ມູນດ້ວຍ LLM { $model }…
+inserting-recipe-in-db = ກຳລັງບັນທຶກສູດອາຫານ…
+models-loading = ກຳລັງໂຫຼດໂມເດລ. ກະລຸນາລໍຖ້າ…
+provider-reconfigured = ຂໍ້ມູນເຊື່ອຖືຂອງຜູ້ໃຫ້ບໍລິການໄດ້ຖືກອັບເດດແລ້ວ.
+use-admin-credentials-for-providers = ຜູ້ດູແລະໄດ້ກຳນົດຂໍ້ມູນລັບສຳລັບຜູ້ໃຫ້ບໍລິການຂອງທ່ານ.
+where-to-fetch =
+    .anthropic-credentials = ໄປທີ່ <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">ແດຊບອດ Anthropic</a> ເພື່ອສ້າງແກະ API.
+    .deepseek-credentials = ໄປທີ່ <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">ແດຊບອດ DeepSeek</a> ເພື່ອສ້າງແກະ API.
+    .fireworks-credentials = ໄປທີ່ <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">ແດຊບອດ Fireworks</a> ເພື່ອສ້າງແກະ API.
+    .gemini-credentials = ໄປທີ່ <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">ແດຊບອດ Google AI</a> ເພື່ອສ້າງແກະ API.
+    .githubcopilot-credentials = ໄປທີ່ <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">ການຕັ້ງຄ່າ GitHub</a> ຂອງທ່ານ ເພື່ອສ້າງແທັກເຂົ້າເຖິງສ່ວນຕົວ.
+    .ollamacloud-credentials = ໄປທີ່ <a class="link" target="_blank" href="https://ollama.com/settings/keys">ແດຊບອດ Ollama</a> ເພື່ອສ້າງແກະ API.
+    .openai-credentials = ໄປທີ່ <a class="link" target="_blank" href="https://platform.openai.com/api-keys">ແດຊບອດ OpenAI</a> ເພື່ອສ້າງແກະ API.
+    .together-credentials = ໄປທີ່ <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">ແດຊບອດ Together</a> ເພື່ອສ້າງແກະ API.
+    .xai-credentials = ໄປທີ່ <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">ແດຊບອດ xAI</a> ເພື່ອສ້າງແກະ API.
+model-comparison-guide = ຄູ່ມືປຽບທຽບໂມເດລ

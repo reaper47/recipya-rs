@@ -15,6 +15,7 @@ pub fn general_routes(state: &AppState) -> Router<AppState> {
         .route("/download", get(h::download_handler))
         .route("/fetch", get(h::fetch_handler))
         .route("/paper-sizes", get(h::paper_sizes_handler))
+        .route("/providers/ai", get(h::providers_ai_handler))
         .route("/search-suggestions", get(h::search_suggestions_handler))
         .route("/sse", get(h::sse_handler))
         .route(

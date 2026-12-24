@@ -8,6 +8,7 @@ pub type Result<T> = core::result::Result<T, Error>;
 /// Enumeration of errors related to the models.
 #[derive(Debug, From)]
 pub enum Error {
+    AdminOnly,
     DuplicateEntity,
     DuplicateEntityWithID(i64),
     EmptyInput,
@@ -35,6 +36,8 @@ pub enum Error {
     Nutrition(nutrition::Error),
     #[from]
     Scraper(recipya_scraper::Error),
+    #[from]
+    Secrets(secrets::Error),
     #[from]
     Repository(repository::Error),
     #[from]

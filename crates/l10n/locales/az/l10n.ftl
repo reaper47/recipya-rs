@@ -619,3 +619,60 @@ keyboard-shortcuts-select-all-recipes = Bütün reseptləri seç (seçim rejimi)
 keyboard-shortcuts-select-range-recipes = Reseptlərin diapazonunu seçin (seçim rejimi)
 translations = Tərcümələr
 help-improve-translations = Tərcümələrin yaxşılaşdırılmasına kömək edin.
+ai = Süni intellekt
+api-key = API açarı
+endpoint-url = Uç nöqtə URL-i
+model = Model
+admin-only = Əməliyyat yalnız administrator tərəfindən icra edilə bilər.
+auth-api-connect-failed = Doğrulama aparılmadı. URL-ni, istifadəçi adını və parolu yoxlayın.
+toast-bold-ingredients-failed = Qalın maddələrin vəziyyəti təyin edilə bilmədi.
+toast-user-get-owner-failed = İstifadəçinin sahibini əldə etmək mümkün olmadı.
+toast-add-provider-success = Provayder uğurla əlavə edildi.
+toast-delete-provider-success = Provayder silindi.
+toast-settings-failed-delete-provider = Provayderi silmək mümkün olmadı.
+toast-settings-fetch-ai-providers-configured-failed = Konfiqurasiya olunmuş süni intellekt provayderləri götürülərkən xəta baş verdi.
+toast-settings-fetch-ai-providers-unconfigured-failed = Konfiqurasiya edilməmiş süni intellekt provayderləri əldə edərkən xəta baş verdi.
+toast-settings-insert-provider-credentials-failed = Provayder etimadnamələri daxil edilmədi.
+toast-settings-edit-provider-credentials-failed = Provayder etimadnamələrini redaktə etmək mümkün olmadı.
+toast-failed-get-database-connection = Veritabanı bağlantısı əldə edilmədi.
+toast-connection-successful = Bağlantı uğurlu oldu.
+recipe-create-failed = Resept yaradılmadı. Zəhmət olmasa, jurnalları yoxlayın.
+recipe-missing =
+    .name = Adı çatışmır
+    .ingredients = Tərkibi çatışmır
+    .instructions = Təlimatları çatışmır
+add-digitise-dialog-title = Reseptləri rəqəmsallaşdır
+add-digitise-dialog-ai-tab-placeholder = Reseptləri böyük dil modelindən (AI) istifadə etməklə rəqəmsallaşdırın.
+add-digitise-dialog-ai-tab-setup = Süni intellekt təminatçısını qurun
+    .description = Reseptin rəqəmsallaşdırılması reseptinizi strukturlandırılmış formata çevirmək üçün böyük dil modelindən (LLM) istifadə edir. Başlamaq üçün bir süni intellekt təminatçısını əlaqələndirin.
+add-digitise-dialog-ocr-tab-description = Reseptləri optik simvolların tanınması (OCR) vasitəsilə rəqəmsallaşdırın.
+ai-failed-client-init = Süni intellekt müştərisini başlatmaq mümkün olmadı. Konfiqurasiya edilmiş süni intellekt provayderləri üçün etibarlılıq məlumatlarını yoxlayın.
+llm-model-select = Model seçin
+action-configure-ai-provider = Süni intellekt provayderini konfiqurasiya et
+action-digitise = Rəqəmləşdirmək
+settings-connections-ai-providers = Süni intellekt konfiqurasiyası
+    .description = İstifadə etmək istədiyiniz hər bir süni intellekt provayderi üçün API açarını və uclar nöqtəsini daxil edin.
+settings-connections-ai-providers-select-unconfigured = Konfiqurasiya edilməmiş provayderlər
+settings-connections-ai-providers-select-configured = Konfiqurasiya edilmiş provayderlər
+settings-connections-delete-provider-confirm = '{ $name }' provayderini silmək istədiyinizə əminsinizmi?
+apply-for-all-users = Bütün istifadəçilər üçün tətbiq et
+    .description-ai-providers = Bütün istifadəçilər üçün konfiqurasiya edilmiş bütün provayderlərin eyni etibarlılıq məlumatlarından istifadə edin.
+failed-extract-recipe-using-llm = { $llm } LLM-dən istifadə edərək resepti çıxarmaq mümkün olmadı. Zəhmət olmasa, jurnalları yoxlayın.
+failed-fetch-user-provider = İstifadəçinin provayderini əldə etmək mümkün olmadı.
+preparing-extraction = Çıxarma hazırlanır…
+extracting-with-llm = LLM ilə çıxarma { $model }…
+inserting-recipe-in-db = Resept saxlanılır…
+models-loading = Modellər yüklənir. Zəhmət olmasa, gözləyin…
+provider-reconfigured = Provayder etibarlılıq məlumatları yenilənib.
+use-admin-credentials-for-providers = Administrator provayderləriniz üçün etibarlılıq məlumatlarını təyin edib.
+where-to-fetch =
+    .anthropic-credentials = API açarı yaratmaq üçün <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic idarəetmə panelinə</a> daxil olun.
+    .deepseek-credentials = API açarı yaratmaq üçün <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek idarəetmə panelinə</a> daxil olun.
+    .fireworks-credentials = API açarı yaratmaq üçün <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks idarəetmə panelinə</a> daxil olun.
+    .gemini-credentials = API açarı yaratmaq üçün <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI idarəetmə panelinə</a> daxil olun.
+    .githubcopilot-credentials = Şəxsi giriş tokenu yaratmaq üçün <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub parametrlərinizə</a> daxil olun.
+    .ollamacloud-credentials = API açarı yaratmaq üçün <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama idarəetmə panelinə</a> daxil olun.
+    .openai-credentials = API açarı yaratmaq üçün <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI idarəetmə panelinə</a> daxil olun.
+    .together-credentials = API açarı yaratmaq üçün <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together idarəetmə panelinə</a> daxil olun.
+    .xai-credentials = API açarı yaratmaq üçün <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI idarəetmə panelinə</a> daxil olun.
+model-comparison-guide = model müqayisəsi bələdçisi

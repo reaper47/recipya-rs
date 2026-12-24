@@ -619,3 +619,60 @@ keyboard-shortcuts-select-all-recipes = എല്ലാ റെസിപ്പി
 keyboard-shortcuts-select-range-recipes = റെസിപ്പികളുടെ ഒരു പരിധി തിരഞ്ഞെടുക്കുക (തിരഞ്ഞെടുപ്പ് മോഡ്)
 translations = പരിഭാഷകൾ
 help-improve-translations = തർജ്ജമകൾ മെച്ചപ്പെടുത്താൻ സഹായിക്കുക.
+ai = AI
+api-key = API കീ
+endpoint-url = എൻഡ്‌പോയിന്റ് URL
+model = മോഡൽ
+admin-only = ഈ പ്രവർത്തനം ആഡ്മിനിസ്ട്രേറ്റർക്ക് മാത്രമേ അനുവദനീയമായിരിക്കൂ.
+auth-api-connect-failed = പ്രാമാണീകരണം നടത്താൻ കഴിഞ്ഞില്ല. URL, ഉപയോക്തൃപേര്, പാസ്‌വേർഡ് എന്നിവ പരിശോധിക്കുക.
+toast-bold-ingredients-failed = ബോൾഡ് ഇംഗ്രീഡിയന്റ് അവസ്ഥ സജ്ജീകരിക്കാൻ പരാജയപ്പെട്ടു.
+toast-user-get-owner-failed = ഉപയോക്താവിന്റെ ഉടമയെ കണ്ടെത്താൻ പരാജയപ്പെട്ടു.
+toast-add-provider-success = പ്രൊവൈഡർ വിജയകരമായി ചേർത്തു.
+toast-delete-provider-success = പ്രൊവൈഡർ ഡിലീറ്റ് ചെയ്തു.
+toast-settings-failed-delete-provider = പ്രൊവൈഡർ ഡിലീറ്റ് ചെയ്യാൻ പരാജയപ്പെട്ടു.
+toast-settings-fetch-ai-providers-configured-failed = ക്രമീകരിച്ചിരിക്കുന്ന AI പ്രൊവൈഡറുകളെ കൈപ്പറ്റുന്നതിൽ പിശക്.
+toast-settings-fetch-ai-providers-unconfigured-failed = ക്രമീകരിക്കപ്പെടാത്ത AI പ്രൊവൈഡറുകളെ വായിക്കുന്നതിൽ പിശക്.
+toast-settings-insert-provider-credentials-failed = പ്രൊവൈഡർ ക്രെഡൻഷ്യലുകൾ ചേർക്കാൻ പരാജയപ്പെട്ടു.
+toast-settings-edit-provider-credentials-failed = പ്രൊവൈഡർ ക്രെഡൻഷ്യലുകൾ എഡിറ്റ് ചെയ്യാൻ പരാജയപ്പെട്ടു.
+toast-failed-get-database-connection = ഡാറ്റാബേസ് കണക്ഷൻ നേടുന്നതിൽ പരാജയപ്പെട്ടു.
+toast-connection-successful = കണക്ഷൻ വിജയിച്ചു.
+recipe-create-failed = പാചകക്കുറിപ്പ് സൃഷ്ടിക്കാൻ പരാജയപ്പെട്ടു. ദയവായി ലോഗുകൾ പരിശോധിക്കുക.
+recipe-missing =
+    .name = പേര് ലഭ്യമല്ല
+    .ingredients = ചേരുവകൾ ലഭ്യമല്ല
+    .instructions = നിർദേശങ്ങൾ ലഭ്യമല്ല
+add-digitise-dialog-title = പാചകക്കുറിപ്പുകൾ ഡിജിറ്റൈസ് ചെയ്യുക
+add-digitise-dialog-ai-tab-placeholder = ഒരു വലിയ ഭാഷാ മോഡൽ (AI) ഉപയോഗിച്ച് പാചകക്കുറിപ്പുകൾ ഡിജിറ്റൈസ് ചെയ്യുക.
+add-digitise-dialog-ai-tab-setup = ഒരു AI പ്രൊവൈഡർ ക്രമീകരിക്കുക
+    .description = റെസിപ്പി ഡിജിറ്റൈസേഷൻ നിങ്ങളുടെ റെസിപ്പിയെ ഘടനാപരമായ ഫോർമാറ്റിലേക്ക് പരിവർത്തനം ചെയ്യാൻ ഒരു വലിയ ഭാഷാ മോഡൽ (LLM) ഉപയോഗിക്കുന്നു. തുടങ്ങാൻ, ഒരു AI പ്രൊവൈഡർ കണക്റ്റ് ചെയ്യുക.
+add-digitise-dialog-ocr-tab-description = ഓപ്റ്റിക്കൽ കാരക്ടർ റെക്കഗ്നിഷൻ (OCR) ഉപയോഗിച്ച് പാചകക്കുറിപ്പുകൾ ഡിജിറ്റൈസ് ചെയ്യുക.
+ai-failed-client-init = AI ക്ലയന്റ് ഇനിഷ്യലൈസ് ചെയ്യാൻ പരാജയപ്പെട്ടു. ക്രമീകരിച്ചിരിക്കുന്ന AI പ്രൊവൈഡർമാരുടെ ക്രെഡൻഷ്യലുകൾ പരിശോധിക്കുക.
+llm-model-select = ഒരു മോഡൽ തിരഞ്ഞെടുക്കുക
+action-configure-ai-provider = AI പ്രൊവൈഡർ ക്രമീകരിക്കുക
+action-digitise = ഡിജിറ്റൈസ് ചെയ്യുക
+settings-connections-ai-providers = AI ക്രമീകരണം
+    .description = നിങ്ങൾ ഉപയോഗിക്കാൻ ആഗ്രഹിക്കുന്ന ഓരോ AI പ്രൊവൈഡറിനും API കീയും എൻഡ്‌പോയിന്റും നൽകുക.
+settings-connections-ai-providers-select-unconfigured = ക്രമീകരിക്കപ്പെട്ടിട്ടില്ലാത്ത പ്രൊവൈഡറുകൾ
+settings-connections-ai-providers-select-configured = ക്രമീകരിച്ച പ്രൊവൈഡറുകൾ
+settings-connections-delete-provider-confirm = '{ $name }' പ്രൊവൈഡർ ഡിലീറ്റ് ചെയ്യാൻ നിങ്ങൾ ഉറപ്പാണോ?
+apply-for-all-users = എല്ലാ ഉപയോക്താക്കൾക്കും അപേക്ഷിക്കുക
+    .description-ai-providers = ക്രമീകരിച്ചിരിക്കുന്ന എല്ലാ പ്രൊവൈഡറുകളുടെയും അതേ ക്രെഡൻഷ്യലുകൾ എല്ലാ ഉപയോക്താക്കൾക്കും ഉപയോഗിക്കുക.
+failed-extract-recipe-using-llm = { $llm } LLM ഉപയോഗിച്ച് റെസിപ്പി എക്സ്ട്രാക്ട് ചെയ്യാൻ പരാജയപ്പെട്ടു. ദയവായി ലോഗുകൾ പരിശോധിക്കുക.
+failed-fetch-user-provider = ഉപയോക്താവിന്റെ പ്രൊവൈഡർ ലഭിക്കാൻ പരാജയപ്പെട്ടു.
+preparing-extraction = എക്‌സ്ട്രാക്ഷൻ തയ്യാറാക്കുന്നു…
+extracting-with-llm = LLM ഉപയോഗിച്ച് എക്സ്ട്രാക്ട് ചെയ്യുന്നു { $model }…
+inserting-recipe-in-db = പാചകക്കുറിപ്പ് സേവ് ചെയ്യുന്നു…
+models-loading = മോഡലുകൾ ലോഡ് ചെയ്യുകയാണ്. ദയവായി കാത്തിരിക്കൂ…
+provider-reconfigured = പ്രൊവൈഡർ ക്രെഡൻഷ്യലുകൾ അപ്ഡേറ്റ് ചെയ്തിട്ടുണ്ട്.
+use-admin-credentials-for-providers = അഡ്മിനിസ്ട്രേറ്റർ നിങ്ങളുടെ പ്രൊവൈഡറുകൾക്കായുള്ള ക്രെഡൻഷ്യലുകൾ സജ്ജീകരിച്ചിട്ടുണ്ട്.
+where-to-fetch =
+    .anthropic-credentials = ഒരു API കീ സൃഷ്ടിക്കാൻ <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic ഡാഷ്ബോർഡ്</a> സന്ദർശിക്കുക.
+    .deepseek-credentials = ഒരു API കീ സൃഷ്ടിക്കാൻ <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek ഡാഷ്ബോർഡ്</a> സന്ദർശിക്കുക.
+    .fireworks-credentials = ഒരു API കീ സൃഷ്ടിക്കാൻ <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks ഡാഷ്ബോർഡ്</a> സന്ദർശിക്കുക.
+    .gemini-credentials = ഒരു API കീ സൃഷ്ടിക്കാൻ <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI ഡാഷ്ബോർഡ്</a> സന്ദർശിക്കുക.
+    .githubcopilot-credentials = ഒരു വ്യക്തിഗത ആക്സസ് ടോക്കൻ സൃഷ്ടിക്കാൻ നിങ്ങളുടെ <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub സെറ്റിങ്ങുകൾ</a> സന്ദർശിക്കുക.
+    .ollamacloud-credentials = ഒരു API കീ സൃഷ്ടിക്കാൻ <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama ഡാഷ്ബോർഡ്</a> സന്ദർശിക്കുക.
+    .openai-credentials = ഒരു API കീ സൃഷ്ടിക്കാൻ <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI ഡാഷ്ബോർഡ്</a> സന്ദർശിക്കുക.
+    .together-credentials = ഒരു API കീ സൃഷ്ടിക്കാൻ <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together ഡാഷ്ബോർഡ്</a> സന്ദർശിക്കുക.
+    .xai-credentials = ഒരു API കീ സൃഷ്ടിക്കാൻ <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI ഡാഷ്ബോർഡ്</a> സന്ദർശിക്കുക.
+model-comparison-guide = മോഡൽ താരതമ്യ മാർഗദർശി

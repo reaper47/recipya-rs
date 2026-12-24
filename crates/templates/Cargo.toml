@@ -14,6 +14,7 @@ rust-version.workspace = true
 build = "build.rs"
 
 [dependencies]
+ai.workspace = true
 config.workspace = true
 fluent-static.workspace = true
 integrations.workspace = true

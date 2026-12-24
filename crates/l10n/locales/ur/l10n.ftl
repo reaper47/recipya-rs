@@ -619,3 +619,60 @@ keyboard-shortcuts-select-all-recipes = تمام رسپیز منتخب کریں 
 keyboard-shortcuts-select-range-recipes = نسخوں کی ایک حد منتخب کریں (منتخب کرنے کا موڈ)
 translations = ترجمے
 help-improve-translations = ترجموں کو بہتر بنانے میں مدد کریں۔
+ai = مصنوعی ذہانت
+api-key = API کلید
+endpoint-url = اختتامی نقطے کا URL
+model = ماڈل
+admin-only = یہ عمل صرف ایڈمنسٹریٹر ہی انجام دے سکتا ہے۔
+auth-api-connect-failed = تصدیق نہیں ہو سکی۔ URL، صارف نام اور پاس ورڈ چیک کریں۔
+toast-bold-ingredients-failed = بولڈ اجزا کی حالت مقرر کرنے میں ناکامی۔
+toast-user-get-owner-failed = صارف کے مالک کو حاصل کرنے میں ناکامی ہوئی۔
+toast-add-provider-success = فراہم کنندہ کامیابی سے شامل کر دیا گیا ہے۔
+toast-delete-provider-success = فراہم کنندہ حذف کر دیا گیا ہے۔
+toast-settings-failed-delete-provider = فراہم کنندہ کو حذف کرنے میں ناکامی ہو گئی۔
+toast-settings-fetch-ai-providers-configured-failed = تشکیل شدہ AI فراہم کنندگان کو حاصل کرتے وقت خطا پیش آئی۔
+toast-settings-fetch-ai-providers-unconfigured-failed = غیر مرتب شدہ AI فراہم کنندگان کو حاصل کرتے ہوئے خطا پیش آئی۔
+toast-settings-insert-provider-credentials-failed = فراہم کنندہ کے تصدیقی معلومات داخل کرنا ناکام ہو گیا۔
+toast-settings-edit-provider-credentials-failed = فراہم کنندہ کے شناختی معلومات میں ترمیم ناکام ہو گئی۔
+toast-failed-get-database-connection = ڈیٹا بیس کنکشن حاصل کرنے میں ناکام۔
+toast-connection-successful = رابطہ کامیاب ہو گیا۔
+recipe-create-failed = نسخہ بنانے میں ناکامی۔ براہِ کرم لاگس چیک کریں۔
+recipe-missing =
+    .name = نام غائب ہے
+    .ingredients = اجزا غائب ہیں
+    .instructions = ہدایات غائب ہیں
+add-digitise-dialog-title = نسخے ڈیجیٹائز کریں
+add-digitise-dialog-ai-tab-placeholder = بڑے زبان ماڈل (AI) کے ذریعے نسخوں کو ڈیجیٹائز کریں۔
+add-digitise-dialog-ai-tab-setup = AI فراہم کنندہ ترتیب دیں
+    .description = ریسیپٹ ڈیجیٹائزیشن ایک بڑے زبان ماڈل (LLM) کا استعمال کرتے ہوئے آپ کی ریسیپٹ کو ایک منظم فارمیٹ میں تبدیل کرتی ہے۔ آغاز کرنے کے لیے، ایک AI فراہم کنندہ منسلک کریں۔
+add-digitise-dialog-ocr-tab-description = آپٹیکل کارکٹر ریکگنیشن (OCR) کے ذریعے نسخے ڈیجیٹائز کریں۔
+ai-failed-client-init = AI کلائنٹ کو انیشلائز کرنا ناکام ہو گیا۔ براہِ کرم کنفیگر کردہ AI فراہم کنندگان کے شناختی معلومات کی تصدیق کریں۔
+llm-model-select = ایک ماڈل منتخب کریں
+action-configure-ai-provider = AI فراہم کنندہ کو ترتیب دیں
+action-digitise = ڈیجیٹلائز کریں
+settings-connections-ai-providers = AI ترتیبات
+    .description = ہر اس AI فراہم کنندہ کے لیے API کلید اور اینڈ پوائنٹ درج کریں جسے آپ استعمال کرنا چاہتے ہیں۔
+settings-connections-ai-providers-select-unconfigured = غیر مرتب کردہ فراہم کنندگان
+settings-connections-ai-providers-select-configured = تشکیل شدہ فراہم کنندگان
+settings-connections-delete-provider-confirm = کیا آپ یقینی طور پر '{ $name }' پرووائیڈر کو حذف کرنا چاہتے ہیں؟
+apply-for-all-users = تمام صارفین کے لیے درخواست دیں
+    .description-ai-providers = تمام صارفین کے لیے تمام تشکیل شدہ فراہم کنندگان کے یکساں شناختی معلومات استعمال کریں۔
+failed-extract-recipe-using-llm = { $llm } ایل ایل ایم کے ذریعے نسخہ اخذ کرنے میں ناکام۔ براہِ کرم لاگ دیکھیں۔
+failed-fetch-user-provider = صارف کے فراہم کنندہ کو حاصل کرنا ناکام رہا۔
+preparing-extraction = استخراج تیار ہو رہا ہے…
+extracting-with-llm = LLM { $model } کے ساتھ نکالا جا رہا ہے…
+inserting-recipe-in-db = نسخہ محفوظ کیا جا رہا ہے…
+models-loading = ماڈلز لوڈ ہو رہے ہیں۔ براہِ کرم انتظار کریں…
+provider-reconfigured = فراہم کنندہ کے تصدیقی اعداد و شمار اپ ڈیٹ کر دیے گئے ہیں۔
+use-admin-credentials-for-providers = منتظم نے آپ کے فراہم کنندگان کے لیے شناختی معلومات مقرر کر دی ہیں۔
+where-to-fetch =
+    .anthropic-credentials = API کلید تیار کرنے کے لیے <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic ڈیش بورڈ</a> ملاحظہ کریں۔
+    .deepseek-credentials = API کلید تیار کرنے کے لیے <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek ڈیش بورڈ</a> ملاحظہ کریں۔
+    .fireworks-credentials = API کلید تیار کرنے کے لیے <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks ڈیش بورڈ</a> ملاحظہ کریں۔
+    .gemini-credentials = API کلید تیار کرنے کے لیے <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI ڈیش بورڈ</a> ملاحظہ کریں۔
+    .githubcopilot-credentials = ذاتی رسائی ٹوکن تیار کرنے کے لیے اپنے <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub ترتیبات</a> ملاحظہ کریں۔
+    .ollamacloud-credentials = API کلید تیار کرنے کے لیے <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama ڈیش بورڈ</a> ملاحظہ کریں۔
+    .openai-credentials = API کلید تیار کرنے کے لیے <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI ڈیش بورڈ</a> ملاحظہ کریں۔
+    .together-credentials = API کلید تیار کرنے کے لیے <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together ڈیش بورڈ</a> ملاحظہ کریں۔
+    .xai-credentials = API کلید تیار کرنے کے لیے <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI ڈیش بورڈ</a> ملاحظہ کریں۔
+model-comparison-guide = ماڈل موازنہ رہنما

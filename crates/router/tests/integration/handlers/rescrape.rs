@@ -66,7 +66,7 @@ mod tests_get {
 
         let res = server.get(&base_uri(recipe_id)).await;
 
-        res.assert_status_internal_server_error();
+        res.assert_status_bad_request();
         assert_sse_message(&mut ws_server, r#"{"notification":{"type":"toast","message":"Error scraping recipe or recipe source is not a URL.","status":"alert-error","title":"Operation failed"}}"# ).await;
         Ok(())
     }

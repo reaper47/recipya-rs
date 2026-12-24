@@ -10,6 +10,7 @@ use diesel_migrations::{EmbeddedMigrations, MigrationHarness, embed_migrations};
 use futures_util::FutureExt;
 use postgres_rustls::MakeTlsConnector;
 use rustls::pki_types::CertificateDer;
+use rustls::pki_types::pem::PemObject;
 use rustls::{ClientConfig, RootCertStore};
 use tokio_postgres::{Config, NoTls};
 use tokio_rustls::TlsConnector;
@@ -33,9 +34,15 @@ impl DbPool {
 }
 
 /// Creates and initializes a `PostgreSQL` connection pool.
-pub async fn make_db_pool(database_url: &str) -> Result<DbPool, bb8::RunError> {
+pub async fn make_db_pool(
+    database_url: &str,
+    apply_migrations: bool,
+) -> Result<DbPool, bb8::RunError> {
     let mut config = ManagerConfig::<PgConn>::default();
-    config.custom_setup = Box::new(|url| establish(url).boxed());
+    config.custom_setup = Box::new(move |url| {
+        let url = url.to_owned();
+        async move { establish(&url, apply_migrations).await }.boxed()
+    });
 
     let manager = AsyncDieselConnectionManager::<PgConn>::new_with_config(database_url, config);
     let pool = bb8::Pool::builder().max_size(20).build(manager).await?;
@@ -98,13 +105,18 @@ pub fn create_database_if_not_exists(
 }
 
 /// Establishes a connection to the `PostgreSQL` database and applies migrations.
-async fn establish(database_url: &str) -> ConnectionResult<AsyncPgConnection> {
-    diesel::PgConnection::establish(database_url)
-        .expect("error connecting to database")
-        .run_pending_migrations(MIGRATIONS)
-        .unwrap_or_else(|err| {
-            panic!("migrations should have been applied for {database_url}: {err}")
-        });
+async fn establish(
+    database_url: &str,
+    apply_migrations: bool,
+) -> ConnectionResult<AsyncPgConnection> {
+    if apply_migrations {
+        diesel::PgConnection::establish(database_url)
+            .expect("error connecting to database")
+            .run_pending_migrations(MIGRATIONS)
+            .unwrap_or_else(|err| {
+                panic!("migrations should have been applied for {database_url}: {err}")
+            });
+    }
 
     if database_url.contains("localhost") || database_url.contains("host.docker.internal") {
         let (client, connection) =
@@ -127,9 +139,19 @@ async fn establish(database_url: &str) -> ConnectionResult<AsyncPgConnection> {
         let pg_cert = include_bytes!("../../../pg_cert.pem");
 
         let mut root_cert_store = RootCertStore::empty();
-        root_cert_store.add_parsable_certificates([CertificateDer::from(pg_cert.as_ref())]);
+        for cert in CertificateDer::pem_slice_iter(pg_cert) {
+            let cert = cert.map_err(|err| {
+                ConnectionError::BadConnection(format!("Invalid PEM certificate: {err}"))
+            })?;
+            root_cert_store.add(cert).map_err(|err| {
+                ConnectionError::BadConnection(format!("Invalid root certificate: {err}"))
+            })?;
+        }
 
-        let client_config = ClientConfig::builder()
+        let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
+        let client_config = ClientConfig::builder_with_provider(provider)
+            .with_safe_default_protocol_versions()
+            .map_err(|err| ConnectionError::BadConnection(format!("TLS config error: {err}")))?
             .with_root_certificates(root_cert_store)
             .with_no_client_auth();
 

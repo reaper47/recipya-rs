@@ -20,7 +20,7 @@ impl ModelManager {
     /// Creates a new instance of the model manager.
     pub async fn new(database_url: &str) -> Result<Self> {
         Ok(Self {
-            pool: make_db_pool(database_url).await?,
+            pool: make_db_pool(database_url, true).await?,
         })
     }
 

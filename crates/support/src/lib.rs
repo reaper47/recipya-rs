@@ -10,3 +10,4 @@ pub mod software;
 pub mod states;
 pub mod strings;
 pub mod time;
+pub mod types;

@@ -619,3 +619,60 @@ keyboard-shortcuts-select-all-recipes = ಎಲ್ಲಾ ರೆಸಿಪಿಗಳ
 keyboard-shortcuts-select-range-recipes = ರೆಸಿಪಿಗಳ ವ್ಯಾಪ್ತಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ (ಆಯ್ಕೆ ಮೋಡ್)
 translations = ಅನುವಾದಗಳು
 help-improve-translations = ಅನುವಾದಗಳನ್ನು ಸುಧಾರಿಸಲು ಸಹಾಯ ಮಾಡಿ.
+ai = ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ
+api-key = API ಕೀಲಿ
+endpoint-url = ಎಂಡ್‌ಪಾಯಿಂಟ್ URL
+model = ಮಾದರಿ
+admin-only = ಕಾರ್ಯಾಚರಣೆಯನ್ನು ಆಡ್ಮಿನಿಸ್ಟ್ರೇಟರ್ ಮಾತ್ರ ಅನುಮತಿಸಬಹುದು.
+auth-api-connect-failed = ಪ್ರಾಮಾಣೀಕರಣ ವಿಫಲವಾಯಿತು. URL, ಬಳಕೆದಾರನಾಮ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.
+toast-bold-ingredients-failed = ಬೋಲ್ಡ್ ಪದಾರ್ಥಗಳ ಸ್ಥಿತಿಯನ್ನು ನಿಗದಿಪಡಿಸುವಲ್ಲಿ ವಿಫಲವಾಯಿತು.
+toast-user-get-owner-failed = ಬಳಕೆದಾರರ ಮಾಲೀಕರನ್ನು ಪಡೆಯಲು ವಿಫಲವಾಯಿತು.
+toast-add-provider-success = ಪ್ರೊವೈಡರ್‌ನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಸೇರಿಸಲಾಗಿದೆ.
+toast-delete-provider-success = ಪ್ರೊವೈಡರ್ ಅನ್ನು ಅಳಿಸಲಾಗಿದೆ.
+toast-settings-failed-delete-provider = ಪ್ರೊವೈಡರ್ ಅನ್ನು ಅಳಿಸಲು ವಿಫಲವಾಯಿತು.
+toast-settings-fetch-ai-providers-configured-failed = ಕ್ರಮಬದ್ಧಗೊಳಿಸಲಾದ AI ಪ್ರೊವೈಡರ್‌ಗಳನ್ನು ಪಡೆಯುವಾಗ ದೋಷ ಉಂಟಾಯಿತು.
+toast-settings-fetch-ai-providers-unconfigured-failed = ಕ್ರಮಬದ್ಧಗೊಳಿಸದ AI ಪ್ರೊವೈಡರ್‌ಗಳನ್ನು ಪಡೆಯುವಾಗ ದೋಷ ಉಂಟಾಯಿತು.
+toast-settings-insert-provider-credentials-failed = ಪೂರೈಕೆದಾರರ ಸಾಕ್ಷ್ಯಾಂಶಗಳನ್ನು ಸೇರಿಸಲು ವಿಫಲವಾಯಿತು.
+toast-settings-edit-provider-credentials-failed = ಪೂರೈಕೆದಾರರ ಸಾಕ್ಷ್ಯಾಂಶಗಳನ್ನು ಸಂಪಾದಿಸಲು ವಿಫಲವಾಯಿತು.
+toast-failed-get-database-connection = ಡೇಟಾಬೇಸ್ ಸಂಪರ್ಕವನ್ನು ಪಡೆಯಲು ವಿಫಲವಾಯಿತು.
+toast-connection-successful = ಸಂಪರ್ಕ ಯಶಸ್ವಿಯಾಯಿತು.
+recipe-create-failed = ವಿಧಾನವನ್ನು ಸೃಷ್ಟಿಸಲು ವಿಫಲವಾಯಿತು. ದಯವಿಟ್ಟು ಲಾಗ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.
+recipe-missing =
+    .name = ಹೆಸರು ಕಾಣೆಯಾಗಿದೆ
+    .ingredients = ಪದಾರ್ಥಗಳು ಕಾಣೆಯಾಗಿವೆ
+    .instructions = ಸೂಚನೆಗಳು ಕಾಣೆಯಾಗಿವೆ
+add-digitise-dialog-title = ಪಾಕವಿಧಾನಗಳನ್ನು ಡಿಜಿಟಲೀಕರಿಸಿ
+add-digitise-dialog-ai-tab-placeholder = ದೊಡ್ಡ ಭಾಷಾ ಮಾದರಿಯನ್ನು (AI) ಬಳಸಿಕೊಂಡು ಪಾಕವಿಧಾನಗಳನ್ನು ಡಿಜಿಟಲೀಕರಿಸಿ.
+add-digitise-dialog-ai-tab-setup = AI ಪೂರೈಕೆದಾರವನ್ನು ಸಜ್ಜುಗೊಳಿಸಿ
+    .description = ಪಾಕವಿಧಾನ ಡಿಜಿಟಲೀಕರಣವು ನಿಮ್ಮ ಪಾಕವಿಧಾನವನ್ನು ರಚಿತ ರೂಪಕ್ಕೆ ಪರಿವರ್ತಿಸಲು ದೊಡ್ಡ ಭಾಷಾ ಮಾದರಿಯನ್ನು (LLM) ಬಳಸುತ್ತದೆ. ಆರಂಭಿಸಲು, AI ಪೂರೈಕೆದಾರವನ್ನು ಸಂಪರ್ಕಿಸಿ.
+add-digitise-dialog-ocr-tab-description = ಆಪ್ಟಿಕಲ್ ಕ್ಯಾರೆಕ್ಟರ್ ರೆಕಗ್ನಿಷನ್ (OCR) ಬಳಸಿ ಪಾಕವಿಧಾನಗಳನ್ನು ಡಿಜಿಟಲೀಕರಿಸಿ.
+ai-failed-client-init = AI ಕ್ಲೈಂಟ್ ಅನ್ನು ಆರಂಭಿಸಲು ವಿಫಲವಾಯಿತು. ಕ್ರಮಬದ್ಧಗೊಳಿಸಲಾದ AI ಪೂರೈಕೆದಾರರ ಪ್ರಮಾಣೀಕರಣ ಮಾಹಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ.
+llm-model-select = ಮಾದರಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ
+action-configure-ai-provider = AI ಪ್ರೊವೈಡರ್‌ ಅನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಿ
+action-digitise = ಡಿಜಿಟಲೀಕರಿಸಿ
+settings-connections-ai-providers = AI ಕಾನ್ಫಿಗರೇಶನ್
+    .description = ನೀವು ಬಳಸಲು ಬಯಸುವ ಪ್ರತಿಯೊಂದು AI ಪ್ರೊವೈಡರ್‌ಗಾಗಿ API ಕೀ ಮತ್ತು ಎಂಡ್‌ಪಾಯಿಂಟ್ ಅನ್ನು ನಮೂದಿಸಿ.
+settings-connections-ai-providers-select-unconfigured = ಕ್ರಮಬದ್ಧಗೊಳಿಸದ ಪ್ರದಾತರು
+settings-connections-ai-providers-select-configured = ಕಾನ್ಫಿಗರ್ ಮಾಡಲಾದ ಪ್ರೊವೈಡರ್‌ಗಳು
+settings-connections-delete-provider-confirm = ನೀವು '{ $name }' ಪ್ರೊವೈಡರ್ ಅನ್ನು ಅಳಿಸಲು ಬಯಸುತ್ತೀರಾ?
+apply-for-all-users = ಎಲ್ಲ ಬಳಕೆದಾರರಿಗೆ ಅನ್ವಯಿಸಿ
+    .description-ai-providers = ಎಲ್ಲ ಬಳಕೆದಾರರಿಗಾಗಿ ಕಾನ್ಫಿಗರ್ ಮಾಡಲಾದ ಎಲ್ಲ ಪ್ರೊವೈಡರ್‌ಗಳ ಅದೇ ಪ್ರಮಾಣೀಕರಣ ವಿವರಗಳನ್ನು ಬಳಸಿ.
+failed-extract-recipe-using-llm = { $llm } LLM ಬಳಸಿ ಪಾಕವಿಧಾನವನ್ನು ಸಂಗ್ರಹಿಸಲು ವಿಫಲವಾಯಿತು. ದಯವಿಟ್ಟು ಲಾಗ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.
+failed-fetch-user-provider = ಬಳಕೆದಾರರ ಪ್ರೊವೈಡರ್ ಅನ್ನು ಪಡೆಯಲು ವಿಫಲವಾಯಿತು.
+preparing-extraction = ನಿರ್ಗಮನವನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ…
+extracting-with-llm = LLM { $model } ಬಳಸಿ ಹೊರತೆಗೆಯುತ್ತಿದೆ…
+inserting-recipe-in-db = ಪಾಕವಿಧಾನವನ್ನು ಉಳಿಸಲಾಗುತ್ತಿದೆ…
+models-loading = ಮಾದರಿಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ. ದಯವಿಟ್ಟು ಕಾಯಿರಿ…
+provider-reconfigured = ಪ್ರೊವೈಡರ್ ಕ್ರೆಡೆನ್ಷಿಯಲ್‌ಗಳನ್ನು ನವೀಕರಿಸಲಾಗಿದೆ.
+use-admin-credentials-for-providers = ವ್ಯವಸ್ಥಾಪಕರು ನಿಮ್ಮ ಪ್ರೊವೈಡರ್‌ಗಳಿಗಾಗಿ ಪ್ರಮಾಣೀಕರಣ ಮಾಹಿತಿಯನ್ನು ನಿಗದಿಪಡಿಸಿದ್ದಾರೆ.
+where-to-fetch =
+    .anthropic-credentials = API ಕೀ ಅನ್ನು ರಚಿಸಲು <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</a> ಅನ್ನುเยี่ยมಿಸಿ.
+    .deepseek-credentials = API ಕೀ ಅನ್ನು ರಚಿಸಲು <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</a> ಅನ್ನುเยี่ยมಿಸಿ.
+    .fireworks-credentials = API ಕೀ ಅನ್ನು ರಚಿಸಲು <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</a> ಅನ್ನುเยี่ยมಿಸಿ.
+    .gemini-credentials = API ಕೀ ಅನ್ನು ರಚಿಸಲು <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</a> ಅನ್ನುเยี่ยมಿಸಿ.
+    .githubcopilot-credentials = ವೈಯಕ್ತಿಕ ಪ್ರವೇಶ ಟೋಕನ್ ಅನ್ನು ರಚಿಸಲು ನಿಮ್ಮ <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub ಸೆಟ್ಟಿಂಗ್‌ಗಳು</a> ಅನ್ನುเยี่ยมಿಸಿ.
+    .ollamacloud-credentials = API ಕೀ ಅನ್ನು ರಚಿಸಲು <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</a> ಅನ್ನುเยี่ยมಿಸಿ.
+    .openai-credentials = API ಕೀ ಅನ್ನು ರಚಿಸಲು <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</a> ಅನ್ನುเยี่ยมಿಸಿ.
+    .together-credentials = API ಕೀ ಅನ್ನು ರಚಿಸಲು <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</a> ಅನ್ನುเยี่ยมಿಸಿ.
+    .xai-credentials = API ಕೀ ಅನ್ನು ರಚಿಸಲು <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</a> ಅನ್ನುเยี่ยมಿಸಿ.
+model-comparison-guide = ಮಾದರಿ ಹೋಲಿಕೆ ಮಾರ್ಗದರ್ಶಿ
