@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = API ކީއެއް ޖެނެރޭޓް ކުރުމަށް <a class="link" target="_blank" href="https://platform.openai.com/api-keys">އޯޕަންއައި ޑެޝްބޯޑަށް</a> ދެއްވާ.
     .together-credentials = API ކީއެއް ޖެނެރޭޓް ކުރުމަށް <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">ޓުގެތަރް ޑެޝްބޯޑަށް</a> ދެއްވާ.
     .xai-credentials = API ކީއެއް ޖެނެރޭޓް ކުރުމަށް <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI ޑެޝްބޯޑަށް</a> ދެއްވާ.
+model-comparison-guide = މޮޑެލް އަޅާކިޔުމުގެ މަގުދެއްކުން

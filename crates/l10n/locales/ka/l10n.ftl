@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = ეწვიეთ <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI-ის პანელს</a> API გასაღების შესაქმნელად.
     .together-credentials = ეწვიეთ <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together-ის პანელს</a> API გასაღების შესაქმნელად.
     .xai-credentials = ეწვიეთ <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI-ის პანელს</a> API გასაღების შესაქმნელად.
+model-comparison-guide = მოდელების შედარების გზამკვლევი

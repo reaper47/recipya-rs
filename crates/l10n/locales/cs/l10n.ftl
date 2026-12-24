@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Navštivte <a class="link" target="_blank" href="https://platform.openai.com/api-keys">panel OpenAI</a> a vygenerujte si klíč API.
     .together-credentials = Navštivte <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">panel Together</a> a vygenerujte si klíč API.
     .xai-credentials = Navštivte <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">panel xAI</a> a vygenerujte si klíč API.
+model-comparison-guide = Průvodce porovnáním modelů

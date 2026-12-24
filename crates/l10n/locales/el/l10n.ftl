@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Επισκεφθείτε τον <a class="link" target="_blank" href="https://platform.openai.com/api-keys">πίνακα ελέγχου της OpenAI</a> για να δημιουργήσετε ένα κλειδί API.
     .together-credentials = Επισκεφθείτε τον <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">πίνακα ελέγχου της Together</a> για να δημιουργήσετε ένα κλειδί API.
     .xai-credentials = Επισκεφθείτε τον <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">πίνακα ελέγχου της xAI</a> για να δημιουργήσετε ένα κλειδί API.
+model-comparison-guide = Οδηγός σύγκρισης μοντέλων

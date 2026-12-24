@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Visiteu el tauler d’OpenAI a <a class="link" target="_blank" href="https://platform.openai.com/api-keys">https://platform.openai.com/api-keys</a> per generar una clau API.
     .together-credentials = Visiteu el tauler de Together a <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys</a> per generar una clau API.
     .xai-credentials = Visiteu el tauler d’xAI a <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">https://grok.com/dashboard/api-keys</a> per generar una clau API.
+model-comparison-guide = Guia de comparació de models

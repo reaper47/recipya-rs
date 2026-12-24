@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Ewch i <a class="link" target="_blank" href="https://platform.openai.com/api-keys">dangosfwrdd OpenAI</a> i gynhyrchu allwed API.
     .together-credentials = Ewch i <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">dangosfwrdd Together</a> i gynhyrchu allwed API.
     .xai-credentials = Ewch i <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">dangosfwrdd xAI</a> i gynhyrchu allwed API.
+model-comparison-guide = canllaw cymharu modelau

@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = API କୀ ସୃଷ୍ଟି କରିବା ପାଇଁ <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI ଡ୍ୟାଶ୍‌ବୋର୍ଡ</a> ଯାଆନ୍ତୁ।
     .together-credentials = API କୀ ସୃଷ୍ଟି କରିବା ପାଇଁ <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together ଡ୍ୟାଶ୍‌ବୋର୍ଡ</a> ଯାଆନ୍ତୁ।
     .xai-credentials = API କୀ ସୃଷ୍ଟି କରିବା ପାଇଁ <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI ଡ୍ୟାଶ୍‌ବୋର୍ଡ</a> ଯାଆନ୍ତୁ।
+model-comparison-guide = ମଡେଲ୍ ତୁଳନା ମାର୍ଗଦର୍ଶିକା

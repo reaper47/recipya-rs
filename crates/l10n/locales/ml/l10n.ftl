@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = ഒരു API കീ സൃഷ്ടിക്കാൻ <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI ഡാഷ്ബോർഡ്</a> സന്ദർശിക്കുക.
     .together-credentials = ഒരു API കീ സൃഷ്ടിക്കാൻ <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together ഡാഷ്ബോർഡ്</a> സന്ദർശിക്കുക.
     .xai-credentials = ഒരു API കീ സൃഷ്ടിക്കാൻ <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI ഡാഷ്ബോർഡ്</a> സന്ദർശിക്കുക.
+model-comparison-guide = മോഡൽ താരതമ്യ മാർഗദർശി

@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Látogasson el az <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI-kezelőfelületre</a>, hogy API-kulcsot generáljon.
     .together-credentials = Látogasson el az <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together-kezelőfelületre</a>, hogy API-kulcsot generáljon.
     .xai-credentials = Látogasson el az <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI-kezelőfelületre</a>, hogy API-kulcsot generáljon.
+model-comparison-guide = Modellösszehasonlító útmutató

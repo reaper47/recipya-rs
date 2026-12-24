@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = בקרו ב<a class="link" target="_blank" href="https://platform.openai.com/api-keys">לוח הבקרה של OpenAI</a> כדי ליצור מפתח API.
     .together-credentials = בקרו ב<a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">לוח הבקרה של Together</a> כדי ליצור מפתח API.
     .xai-credentials = בקרו ב<a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">לוח הבקרה של xAI</a> כדי ליצור מפתח API.
+model-comparison-guide = מדריך להשוואת דגמים

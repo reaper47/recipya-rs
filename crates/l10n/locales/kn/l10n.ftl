@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = API ಕೀ ಅನ್ನು ರಚಿಸಲು <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</a> ಅನ್ನುเยี่ยมಿಸಿ.
     .together-credentials = API ಕೀ ಅನ್ನು ರಚಿಸಲು <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</a> ಅನ್ನುเยี่ยมಿಸಿ.
     .xai-credentials = API ಕೀ ಅನ್ನು ರಚಿಸಲು <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</a> ಅನ್ನುเยี่ยมಿಸಿ.
+model-comparison-guide = ಮಾದರಿ ಹೋಲಿಕೆ ಮಾರ್ಗದರ್ಶಿ

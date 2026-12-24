@@ -670,3 +670,4 @@ where-to-fetch =
     .openai-credentials = Truy cập <a class="link" target="_blank" href="https://platform.openai.com/api-keys">bảng điều khiển OpenAI</a> để tạo khóa API.
     .together-credentials = Truy cập <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">bảng điều khiển Together</a> để tạo khóa API.
     .xai-credentials = Truy cập <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">bảng điều khiển xAI</a> để tạo khóa API.
+model-comparison-guide = hướng dẫn so sánh mẫu

@@ -2,10 +2,10 @@ use std::collections::{BTreeMap, HashMap};
 
 use async_trait::async_trait;
 use genai::{
-    Client, ModelIden,
+    Client, ModelIden, ServiceTarget,
     adapter::AdapterKind::{self, GeminiIx, OpenAIResp},
     chat::{ChatMessage, ChatOptions, ChatRequest, ChatResponseFormat, ContentPart},
-    resolver::{AuthData, AuthResolver},
+    resolver::{AuthData, AuthResolver, Endpoint, ServiceTargetResolver},
 };
 use tracing::error;
 use uuid::Uuid;
@@ -55,17 +55,20 @@ impl RealAiClient {
         user_id: Uuid,
     ) -> Result<Self> {
         let mut auth: HashMap<AdapterKind, AuthData> = HashMap::new();
+        let mut endpoints: HashMap<AdapterKind, Endpoint> = HashMap::new();
 
         for (provider, _) in providers.iter() {
-            let name = provider.name().as_str_lowercase();
-            let kind = AdapterKind::from_lower_str(name)
-                .ok_or_else(|| Error::FailResolveAdapterKind(name.into()))?;
+            let kind = provider.adapter_kind()?;
 
-            let (encrypted_key, _endpoint) = providers.find_encrypted_credentials(&kind);
+            let (encrypted_key, endpoint) = providers.find_encrypted_credentials(&kind);
 
             if let Some(encrypted_key) = encrypted_key {
                 let key = secrets.decrypt_with_master_key(&encrypted_key, user_id)?;
                 auth.insert(kind, AuthData::from_single(key));
+            }
+
+            if let Some(endpoint) = endpoint {
+                endpoints.insert(kind, Endpoint::from_owned(endpoint));
             }
 
             if let Some((_, v)) = auth.get_key_value(&AdapterKind::OpenAI) {
@@ -77,14 +80,32 @@ impl RealAiClient {
             }
         }
 
+        let auth_clone = auth.clone();
         let auth_resolver = AuthResolver::from_resolver_fn(
             move |model_iden: ModelIden| -> std::result::Result<Option<AuthData>, genai::resolver::Error> {
-                Ok(auth.get(&model_iden.adapter_kind).cloned())
+                Ok(auth_clone.get(&model_iden.adapter_kind).cloned())
+            },
+        );
+
+        let auth_clone = auth.clone();
+        let target_resolver = ServiceTargetResolver::from_resolver_fn(
+            move |service_target: ServiceTarget| -> std::result::Result<ServiceTarget, genai::resolver::Error> {
+                let model = service_target.model;
+                let endpoint = endpoints.get(&model.adapter_kind).cloned().unwrap_or(service_target.endpoint);
+                let auth = auth_clone.get(&model.adapter_kind).cloned().unwrap_or(service_target.auth);
+                let model = ModelIden::new(AdapterKind::OpenAI, model.model_name);
+
+                Ok(ServiceTarget {
+                    endpoint,
+                    auth,
+                    model,
+                })
             },
         );
 
         let client = Client::builder()
             .with_auth_resolver(auth_resolver)
+            .with_service_target_resolver(target_resolver)
             .build()?;
 
         let models = providers.to_models(&client).await?;

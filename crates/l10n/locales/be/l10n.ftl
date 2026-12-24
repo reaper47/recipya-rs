@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Навядзіцеся ў <a class="link" target="_blank" href="https://platform.openai.com/api-keys">панэль кіравання OpenAI</a>, каб згенераваць API-ключ.
     .together-credentials = Навядзіцеся ў <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">панэль кіравання Together</a>, каб згенераваць API-ключ.
     .xai-credentials = Навядзіцеся ў <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">панэль кіравання xAI</a>, каб згенераваць API-ключ.
+model-comparison-guide = параўнальнае кіраўніцтва па мадэлях

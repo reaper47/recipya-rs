@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Apsilankite <a class="link" target="_blank" href="https://platform.openai.com/api-keys">„OpenAI“ valdymo skydelyje</a>, kad sugeneruotumėte API raktą.
     .together-credentials = Apsilankite <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">„Together“ valdymo skydelyje</a>, kad sugeneruotumėte API raktą.
     .xai-credentials = Apsilankite <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">„xAI“ valdymo skydelyje</a>, kad sugeneruotumėte API raktą.
+model-comparison-guide = modelio palyginimo vadovas

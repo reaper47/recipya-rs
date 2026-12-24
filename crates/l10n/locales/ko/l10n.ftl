@@ -670,3 +670,4 @@ where-to-fetch =
     .openai-credentials = API 키를 생성하려면 <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI 대시보드</a>를 방문하세요.
     .together-credentials = API 키를 생성하려면 <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together 대시보드</a>를 방문하세요.
     .xai-credentials = API 키를 생성하려면 <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI 대시보드</a>를 방문하세요.
+model-comparison-guide = 모델 비교 가이드

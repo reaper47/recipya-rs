@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = API சாவியை உருவாக்க, <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI டாஷ்போர்டை</a> பார்வையிடவும்.
     .together-credentials = API சாவியை உருவாக்க, <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together டாஷ்போர்டை</a> பார்வையிடவும்.
     .xai-credentials = API சாவியை உருவாக்க, <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI டாஷ்போர்டை</a> பார்வையிடவும்.
+model-comparison-guide = மாதிரி ஒப்பீட்டு வழிகாட்டி

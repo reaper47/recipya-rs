@@ -670,3 +670,4 @@ where-to-fetch =
     .openai-credentials = 請造訪 <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI 控制台</a> 產生 API 金鑰。
     .together-credentials = 請造訪 <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together 控制台</a> 產生 API 金鑰。
     .xai-credentials = 請造訪 <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI 控制台</a> 產生 API 金鑰。
+model-comparison-guide = 模型比較指南

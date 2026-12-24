@@ -670,3 +670,4 @@ where-to-fetch =
     .openai-credentials = APIキーを生成するには、<a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAIダッシュボード</a>にアクセスしてください。
     .together-credentials = APIキーを生成するには、<a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Togetherダッシュボード</a>にアクセスしてください。
     .xai-credentials = APIキーを生成するには、<a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAIダッシュボード</a>にアクセスしてください。
+model-comparison-guide = モデル比較ガイド

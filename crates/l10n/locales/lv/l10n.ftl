@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Apmeklējiet <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI informācijas paneli</a>, lai izveidotu API atslēgu.
     .together-credentials = Apmeklējiet <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together informācijas paneli</a>, lai izveidotu API atslēgu.
     .xai-credentials = Apmeklējiet <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI informācijas paneli</a>, lai izveidotu API atslēgu.
+model-comparison-guide = modeļu salīdzināšanas ceļvedis

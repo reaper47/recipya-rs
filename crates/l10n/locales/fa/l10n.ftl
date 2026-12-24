@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = برای ایجاد کلید API، به <a class="link" target="_blank" href="https://platform.openai.com/api-keys">داشبورد OpenAI</a> مراجعه کنید.
     .together-credentials = برای ایجاد کلید API، به <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">داشبورد Together</a> مراجعه کنید.
     .xai-credentials = برای ایجاد کلید API، به <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">داشبورد xAI</a> مراجعه کنید.
+model-comparison-guide = راهنمای مقایسه مدل‌ها

@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = एपीआई कुञ्जी उत्पन्न गर्न <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI ड्यासबोर्ड</a> मा जानुहोस्।
     .together-credentials = एपीआई कुञ्जी उत्पन्न गर्न <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together ड्यासबोर्ड</a> मा जानुहोस्।
     .xai-credentials = एपीआई कुञ्जी उत्पन्न गर्न <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI ड्यासबोर्ड</a> मा जानुहोस्।
+model-comparison-guide = मोडेल तुलना मार्गदर्शिका

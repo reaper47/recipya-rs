@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = API కీని రూపొందించడానికి <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI డ్యాష్‌బోర్డ్‌కు</a> వెళ్లండి.
     .together-credentials = API కీని రూపొందించడానికి <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together డ్యాష్‌బోర్డ్‌కు</a> వెళ్లండి.
     .xai-credentials = API కీని రూపొందించడానికి <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI డ్యాష్‌బోర్డ్‌కు</a> వెళ్లండి.
+model-comparison-guide = మోడల్ పోలిక మార్గదర్శిని

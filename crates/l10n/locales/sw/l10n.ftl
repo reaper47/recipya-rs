@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Tembelea <a class="link" target="_blank" href="https://platform.openai.com/api-keys">dashibodi ya OpenAI</a> ili kuzalisha ufunguo wa API.
     .together-credentials = Tembelea <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">dashibodi ya Together</a> ili kuzalisha ufunguo wa API.
     .xai-credentials = Tembelea <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">dashibodi ya xAI</a> ili kuzalisha ufunguo wa API.
+model-comparison-guide = mwongozo wa kulinganisha modeli

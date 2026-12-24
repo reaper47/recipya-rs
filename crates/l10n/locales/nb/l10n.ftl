@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Besøk <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI-kontrollpanelet</a> for å generere en API-nøkkel.
     .together-credentials = Besøk <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together-kontrollpanelet</a> for å generere en API-nøkkel.
     .xai-credentials = Besøk <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI-kontrollpanelet</a> for å generere en API-nøkkel.
+model-comparison-guide = veiledning for modell sammenligning

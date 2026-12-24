@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Vizitu la <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI-instrumentpanelon</a> por generi API-ŝlosilon.
     .together-credentials = Vizitu la <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together-instrumentpanelon</a> por generi API-ŝlosilon.
     .xai-credentials = Vizitu la <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI-instrumentpanelon</a> por generi API-ŝlosilon.
+model-comparison-guide = gvidilo pri komparo de modeloj

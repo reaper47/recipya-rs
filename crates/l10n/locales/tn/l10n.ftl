@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Etela <a class="link" target="_blank" href="https://platform.openai.com/api-keys">lekhabinamo la OpenAI</a> ho hlahisa thakholo ea API.
     .together-credentials = Etela <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">lekhabinamo la Together</a> ho hlahisa thakholo ea API.
     .xai-credentials = Etela <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">lekhabinamo la xAI</a> ho hlahisa thakholo ea API.
+model-comparison-guide = tataiso ea ho bapisa mehlala

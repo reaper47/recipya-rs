@@ -670,3 +670,4 @@ where-to-fetch =
     .openai-credentials = API कुंजी उत्पन्न करने के लिए <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI डैशबोर्ड</a> पर जाएँ।
     .together-credentials = API कुंजी उत्पन्न करने के लिए <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together डैशबोर्ड</a> पर जाएँ।
     .xai-credentials = API कुंजी उत्पन्न करने के लिए <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI डैशबोर्ड</a> पर जाएँ।
+model-comparison-guide = मॉडल तुलना मार्गदर्शिका

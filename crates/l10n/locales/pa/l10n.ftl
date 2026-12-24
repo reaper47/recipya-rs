@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = API ਕੁੰਜੀ ਬਣਾਉਣ ਲਈ <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI ਡੈਸ਼ਬੋਰਡ</a> 'ਤੇ ਜਾਓ।
     .together-credentials = API ਕੁੰਜੀ ਬਣਾਉਣ ਲਈ <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together ਡੈਸ਼ਬੋਰਡ</a> 'ਤੇ ਜਾਓ।
     .xai-credentials = API ਕੁੰਜੀ ਬਣਾਉਣ ਲਈ <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI ਡੈਸ਼ਬੋਰਡ</a> 'ਤੇ ਜਾਓ।
+model-comparison-guide = ਮਾਡਲ ਤੁਲਨਾ ਗਾਈਡ

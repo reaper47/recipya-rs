@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Bir API anahtarı oluşturmak için <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI kontrol panelini</a> ziyaret edin.
     .together-credentials = Bir API anahtarı oluşturmak için <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together kontrol panelini</a> ziyaret edin.
     .xai-credentials = Bir API anahtarı oluşturmak için <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI kontrol panelini</a> ziyaret edin.
+model-comparison-guide = model karşılaştırma kılavuzu

@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Vizitați <a class="link" target="_blank" href="https://platform.openai.com/api-keys">panoul OpenAI</a> pentru a genera o cheie API.
     .together-credentials = Vizitați <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">panoul Together</a> pentru a genera o cheie API.
     .xai-credentials = Vizitați <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">panoul xAI</a> pentru a genera o cheie API.
+model-comparison-guide = Ghid de comparare a modelelor

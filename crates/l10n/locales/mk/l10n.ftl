@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Посетете го <a class="link" target="_blank" href="https://platform.openai.com/api-keys">контролното табло на OpenAI</a> за да генерирате API-клуч.
     .together-credentials = Посетете го <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">контролното табло на Together</a> за да генерирате API-клуч.
     .xai-credentials = Посетете го <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">контролното табло на xAI</a> за да генерирате API-клуч.
+model-comparison-guide = водич за споредба на модели

@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = API કી જનરેટ કરવા માટે <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI ડેશબોર્ડ</a> પર જાઓ.
     .together-credentials = API કી જનરેટ કરવા માટે <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together ડેશબોર્ડ</a> પર જાઓ.
     .xai-credentials = API કી જનરેટ કરવા માટે <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI ડેશબોર્ડ</a> પર જાઓ.
+model-comparison-guide = મોડેલ તુલના માર્ગદર્શિકા

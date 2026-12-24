@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Bisitatu <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI-ren kontrol-panela</a> API-gakoa sortzeko.
     .together-credentials = Bisitatu <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together-ren kontrol-panela</a> API-gakoa sortzeko.
     .xai-credentials = Bisitatu <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI-ren kontrol-panela</a> API-gakoa sortzeko.
+model-comparison-guide = modeloen konparazio-gida

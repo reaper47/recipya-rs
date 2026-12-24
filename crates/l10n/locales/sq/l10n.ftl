@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Vizitoni <a class="link" target="_blank" href="https://platform.openai.com/api-keys">panelin e OpenAI-së</a> për të gjeneruar një çelës API.
     .together-credentials = Vizitoni <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">panelin e Together-it</a> për të gjeneruar një çelës API.
     .xai-credentials = Vizitoni <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">panelin e xAI-së</a> për të gjeneruar një çelës API.
+model-comparison-guide = udhëzues krahasimi modelesh

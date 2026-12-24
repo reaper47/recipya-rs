@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = একটি API কী তৈরি করতে <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI ড্যাশবোর্ড</a> পরিদর্শন করুন।
     .together-credentials = একটি API কী তৈরি করতে <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together ড্যাশবোর্ড</a> পরিদর্শন করুন।
     .xai-credentials = একটি API কী তৈরি করতে <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI ড্যাশবোর্ড</a> পরিদর্শন করুন।
+model-comparison-guide = মডেল তুলনা গাইড

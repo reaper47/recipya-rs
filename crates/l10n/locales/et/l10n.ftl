@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Külastage <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI juhtpaneeli</a>, et genereerida API-võti.
     .together-credentials = Külastage <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together juhtpaneeli</a>, et genereerida API-võti.
     .xai-credentials = Külastage <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI juhtpaneeli</a>, et genereerida API-võti.
+model-comparison-guide = mudelite võrdlemise juhend

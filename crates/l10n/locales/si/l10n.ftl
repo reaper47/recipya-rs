@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = API යතුරක් ජනනය කිරීමට <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI ඩෑෂ්බෝඩය</a> වෙත යන්න.
     .together-credentials = API යතුරක් ජනනය කිරීමට <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together ඩෑෂ්බෝඩය</a> වෙත යන්න.
     .xai-credentials = API යතුරක් ජනනය කිරීමට <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI ඩෑෂ්බෝඩය</a> වෙත යන්න.
+model-comparison-guide = ආකෘති සංසන්දන මාර්ගෝපදේශය

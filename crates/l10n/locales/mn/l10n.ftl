@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = API түлхүүр үүсгэхийн тулд <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI хянах самбар</a>-ыг нээгээрэй.
     .together-credentials = API түлхүүр үүсгэхийн тулд <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together хянах самбар</a>-ыг нээгээрэй.
     .xai-credentials = API түлхүүр үүсгэхийн тулд <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI хянах самбар</a>-ыг нээгээрэй.
+model-comparison-guide = загваруудыг харьцуулах заавар

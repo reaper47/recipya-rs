@@ -670,3 +670,4 @@ where-to-fetch =
     .openai-credentials = <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI kontrol panel</a> manraykuy API key-llaqta.
     .together-credentials = <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together kontrol panel</a> manraykuy API key-llaqta.
     .xai-credentials = <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI kontrol panel</a> manraykuy API key-llaqta.
+model-comparison-guide = model comparacion yachayniy

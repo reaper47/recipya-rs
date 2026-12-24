@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Tlōka <a class="link" target="_blank" href="https://platform.openai.com/api-keys">dashboard ya OpenAI</a> ukuze ugenise khoyi ye-API.
     .together-credentials = Tlōka <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">dashboard ya Together</a> ukuze ugenise khoyi ye-API.
     .xai-credentials = Tlōka <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">dashboard ya xAI</a> ukuze ugenise khoyi ye-API.
+model-comparison-guide = guide ya kufanisa modela

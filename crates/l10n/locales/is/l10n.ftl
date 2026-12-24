@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Farðu á <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI-stýriborðið</a> til að búa til API-lykil.
     .together-credentials = Farðu á <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together-stýriborðið</a> til að búa til API-lykil.
     .xai-credentials = Farðu á <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI-stýriborðið</a> til að búa til API-lykil.
+model-comparison-guide = Handbók um samanburð líkana

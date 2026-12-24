@@ -235,37 +235,49 @@ fn add_digitise_dialog(messages: &Messages) -> Markup {
                 }
                 div class="tabs tabs-lift pt-4" {
                     // Tab #1: Digitise recipes using an LLM (AI)
-                    label .tab title=(messages.add_digitise_dialog_ai_tab_placeholder()) {
-                        input type="radio" name="digitise-recipe-tab" checked _="on click set #digitise-recipes-dialog-container.style.width to ''";
-                        (messages.ai())
-                    }
-                    div #digitise-dialog-ai-content class="tab-content bg-base-100 border-base-300 p-3" {
-                        p .text-sm {
-                            "Models are loading. Please wait."
-                        }
-                    }
+                    (digitise_with_llm_tab(messages))
 
                     // Tab #2: Digitise recipes using traditional OCR technology
-                    label .tab title=(messages.add_digitise_dialog_ocr_tab_description()) {
-                        input type="radio" name="digitise-recipe-tab" _="on click set #digitise-recipes-dialog-container.style.width to ''";
-                        (messages.import_recipes_dialog_api())
+                }
+            }
+        }
+    }
+}
+
+fn digitise_with_llm_tab(messages: &Messages) -> Markup {
+    html! {
+        label .tab title=(messages.add_digitise_dialog_ai_tab_placeholder()) {
+            input type="radio" name="digitise-recipe-tab" checked _="on click set #digitise-recipes-dialog-container.style.width to ''";
+            (messages.ai())
+        }
+        div #digitise-dialog-ai-content class="tab-content bg-base-100 border-base-300 p-3" {
+            p .text-sm {
+                "Models are loading. Please wait."
+            }
+        }
+    }
+}
+
+#[allow(unused)]
+fn digitise_with_api_tab(messages: &Messages) -> Markup {
+    html! {
+        label .tab title=(messages.add_digitise_dialog_ocr_tab_description()) {
+            input type="radio" name="digitise-recipe-tab" _="on click set #digitise-recipes-dialog-container.style.width to ''";
+            (messages.import_recipes_dialog_api())
+        }
+        div class="tab-content bg-base-100 border-base-300 p-3" {
+            form .space-y-4
+                    hx-post="/recipes/add/digitise/ocr"
+                    hx-indicator="#fullscreen-loader"
+                    hx-swap="none"
+                    hx-on:htmx:before-request="if(!this.checkValidity()) return false; document.querySelector('#digitise-recipes-dialog').close()" {
+                div {
+                    p .text-sm {
+                        "Feature not implemented yet."
                     }
-                    div class="tab-content bg-base-100 border-base-300 p-3" {
-                        form .space-y-4
-                                hx-post="/recipes/add/digitise/ocr"
-                                hx-indicator="#fullscreen-loader"
-                                hx-swap="none"
-                                hx-on:htmx:before-request="if(!this.checkValidity()) return false; document.querySelector('#digitise-recipes-dialog').close()" {
-                            div {
-                                p .text-sm {
-                                    "Feature not implemented yet."
-                                }
-                            }
-                            button type="submit" class="btn btn-block btn-sm btn-primary w-full" {
-                                (messages.action_submit())
-                            }
-                        }
-                    }
+                }
+                button type="submit" class="btn btn-block btn-sm btn-primary w-full" {
+                    (messages.action_submit())
                 }
             }
         }
@@ -646,6 +658,11 @@ pub fn render_digitise_dialog_content(messages: &Messages, data: &AiData) -> Mar
                                     }
                                 }
                                 hr;
+                            }
+                        }
+                        p class="link label" {
+                            a target="_blank" href="https://github.com/reaper47/recipya-rs/blob/main/docs/ai-model-comparison.md" {
+                                (messages.model_comparison_guide())
                             }
                         }
                     }

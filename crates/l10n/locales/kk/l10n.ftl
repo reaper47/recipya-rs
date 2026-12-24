@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = API кілтін жасау үшін <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI тақтасына</a> өтіңіз.
     .together-credentials = API кілтін жасау үшін <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together тақтасына</a> өтіңіз.
     .xai-credentials = API кілтін жасау үшін <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI тақтасына</a> өтіңіз.
+model-comparison-guide = модельдерді салыстыру нұсқаулығы

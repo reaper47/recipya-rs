@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Այցելեք <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI-ի վահանակ</a>՝ API բանալի ստեղծելու համար։
     .together-credentials = Այցելեք <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together-ի վահանակ</a>՝ API բանալի ստեղծելու համար։
     .xai-credentials = Այցելեք <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI-ի վահանակ</a>՝ API բանալի ստեղծելու համար։
+model-comparison-guide = մոդելների համեմատության ուղեցույց

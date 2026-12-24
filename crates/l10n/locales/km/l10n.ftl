@@ -670,3 +670,4 @@ where-to-fetch =
     .openai-credentials = ទៅកាន់ <a class="link" target="_blank" href="https://platform.openai.com/api-keys">ផ្ទាំងបញ្ជាការិយាល័យ OpenAI</a> ដើម្បីបង្កើតគន្លឹះ API។
     .together-credentials = ទៅកាន់ <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">ផ្ទាំងបញ្ជាការិយាល័យ Together</a> ដើម្បីបង្កើតគន្លឹះ API។
     .xai-credentials = ទៅកាន់ <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">ផ្ទាំងបញ្ជាការិយាល័យ xAI</a> ដើម្បីបង្កើតគន្លឹះ API។
+model-comparison-guide = មគ្គុទ្ទេសក៍ប្រៀបធៀបម៉ូដែល

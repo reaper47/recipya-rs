@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = የAPI ቁልፍ ለመፍጠር ወደ <a class="link" target="_blank" href="https://platform.openai.com/api-keys">የOpenAI ዳሽቦርድ</a> ይጎብኙ።
     .together-credentials = የAPI ቁልፍ ለመፍጠር ወደ <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">የTogether ዳሽቦርድ</a> ይጎብኙ።
     .xai-credentials = የAPI ቁልፍ ለመፍጠር ወደ <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">የxAI ዳሽቦርድ</a> ይጎብኙ።
+model-comparison-guide = የሞዴል ንጽጽር መመሪያ

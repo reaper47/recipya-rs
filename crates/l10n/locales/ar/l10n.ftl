@@ -677,3 +677,4 @@ where-to-fetch =
     .openai-credentials = زُر لوحة تحكم OpenAI على <a class="link" target="_blank" href="https://platform.openai.com/api-keys">هذه الصفحة</a> لإنشاء مفتاح API.
     .together-credentials = زُر لوحة تحكم Together على <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">هذه الصفحة</a> لإنشاء مفتاح API.
     .xai-credentials = زُر لوحة تحكم xAI على <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">هذه الصفحة</a> لإنشاء مفتاح API.
+model-comparison-guide = دليل مقارنة النماذج

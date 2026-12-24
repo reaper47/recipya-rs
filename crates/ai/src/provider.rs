@@ -174,8 +174,9 @@ impl ConfiguredProviders {
         let models = try_join_all(self.0.keys().cloned().map(|provider| {
             let client = client.clone();
             let provider_name = provider.name().as_str_lowercase();
+
             async move {
-                let Some(kind) = AdapterKind::from_lower_str(provider_name) else {
+                let Ok(kind) = provider.adapter_kind() else {
                     return Err(Error::FailResolveAdapterKind(provider_name.into()));
                 };
 
@@ -422,6 +423,19 @@ impl Provider {
     pub const fn credential_components(&self) -> CredentialComponents {
         self.name.credential_components()
     }
+
+    /// Returns the [`AdapterKind`] of the provider.
+    pub fn adapter_kind(&self) -> Result<AdapterKind> {
+        let supported_provider = self.name();
+        let name = supported_provider.as_str_lowercase();
+        let kind = if supported_provider == &SupportedProvider::LlamaCpp {
+            AdapterKind::from_lower_str("genai_1")
+        } else {
+            AdapterKind::from_lower_str(name)
+        }
+        .ok_or_else(|| Error::FailResolveAdapterKind(name.into()))?;
+        Ok(kind)
+    }
 }
 
 /// Marker type for the `ProviderCredentialsState` API when only an API key is defined.
@@ -615,6 +629,65 @@ mod tests {
 
     fn ollama_endpoint() -> NonEmptyString {
         NonEmptyString::try_from("http://localhost:11434").unwrap()
+    }
+
+    #[test]
+    fn test_provider_adapter_kind_ok() -> Result<()> {
+        for (provider, want) in [
+            (
+                Provider::new(1, SupportedProvider::Anthropic.as_str_lowercase()),
+                AdapterKind::Anthropic,
+            ),
+            (
+                Provider::new(2, SupportedProvider::DeepSeek.as_str_lowercase()),
+                AdapterKind::DeepSeek,
+            ),
+            (
+                Provider::new(3, SupportedProvider::Fireworks.as_str_lowercase()),
+                AdapterKind::Fireworks,
+            ),
+            (
+                Provider::new(4, SupportedProvider::Gemini.as_str_lowercase()),
+                AdapterKind::Gemini,
+            ),
+            (
+                Provider::new(5, SupportedProvider::GitHubCopilot.as_str_lowercase()),
+                AdapterKind::GithubCopilot,
+            ),
+            (
+                Provider::new(6, SupportedProvider::LlamaCpp.as_str_lowercase()),
+                AdapterKind::Custom(1),
+            ),
+            (
+                Provider::new(7, SupportedProvider::Ollama.as_str_lowercase()),
+                AdapterKind::Ollama,
+            ),
+            (
+                Provider::new(8, SupportedProvider::OllamaCloud.as_str_lowercase()),
+                AdapterKind::OllamaCloud,
+            ),
+            (
+                Provider::new(9, SupportedProvider::Omlx.as_str_lowercase()),
+                AdapterKind::Omlx,
+            ),
+            (
+                Provider::new(10, SupportedProvider::OpenAI.as_str_lowercase()),
+                AdapterKind::OpenAI,
+            ),
+            (
+                Provider::new(11, SupportedProvider::Together.as_str_lowercase()),
+                AdapterKind::Together,
+            ),
+            (
+                Provider::new(12, SupportedProvider::Xai.as_str_lowercase()),
+                AdapterKind::Xai,
+            ),
+        ] {
+            let got = provider.adapter_kind()?;
+
+            assert_eq!(got, want);
+        }
+        Ok(())
     }
 
     mod provider_category {

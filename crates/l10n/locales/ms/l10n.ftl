@@ -670,3 +670,4 @@ where-to-fetch =
     .openai-credentials = Lawati <a class="link" target="_blank" href="https://platform.openai.com/api-keys">papan pemuka OpenAI</a> untuk menjana kunci API.
     .together-credentials = Lawati <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">papan pemuka Together</a> untuk menjana kunci API.
     .xai-credentials = Lawati <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">papan pemuka xAI</a> untuk menjana kunci API.
+model-comparison-guide = panduan perbandingan model

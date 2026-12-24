@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Żur id-<a class="link" target="_blank" href="https://platform.openai.com/api-keys">dashboard ta’ OpenAI</a> biex tiġġenera key tal-API.
     .together-credentials = Żur id-<a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">dashboard ta’ Together</a> biex tiġġenera key tal-API.
     .xai-credentials = Żur id-<a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">dashboard ta’ xAI</a> biex tiġġenera key tal-API.
+model-comparison-guide = gwida tal-paragun tal-mudelli

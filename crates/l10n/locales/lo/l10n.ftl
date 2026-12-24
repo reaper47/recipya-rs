@@ -670,3 +670,4 @@ where-to-fetch =
     .openai-credentials = ໄປທີ່ <a class="link" target="_blank" href="https://platform.openai.com/api-keys">ແດຊບອດ OpenAI</a> ເພື່ອສ້າງແກະ API.
     .together-credentials = ໄປທີ່ <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">ແດຊບອດ Together</a> ເພື່ອສ້າງແກະ API.
     .xai-credentials = ໄປທີ່ <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">ແດຊບອດ xAI</a> ເພື່ອສ້າງແກະ API.
+model-comparison-guide = ຄູ່ມືປຽບທຽບໂມເດລ

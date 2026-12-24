@@ -675,3 +675,4 @@ where-to-fetch =
     .openai-credentials = Siirry <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI-kojelautaan</a> luodaksesi API-avaimen.
     .together-credentials = Siirry <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together-kojelautaan</a> luodaksesi API-avaimen.
     .xai-credentials = Siirry <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI-kojelautaan</a> luodaksesi API-avaimen.
+model-comparison-guide = mallien vertailuopas

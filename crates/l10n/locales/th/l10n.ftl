@@ -670,3 +670,4 @@ where-to-fetch =
     .openai-credentials = ไปที่ <a class="link" target="_blank" href="https://platform.openai.com/api-keys">แดชบอร์ด OpenAI</a> เพื่อสร้างคีย์ API
     .together-credentials = ไปที่ <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">แดชบอร์ด Together</a> เพื่อสร้างคีย์ API
     .xai-credentials = ไปที่ <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">แดชบอร์ด xAI</a> เพื่อสร้างคีย์ API
+model-comparison-guide = คู่มือเปรียบเทียบโมเดล
