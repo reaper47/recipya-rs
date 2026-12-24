@@ -614,3 +614,59 @@ keyboard-shortcuts-select-all-recipes = 모든 레시피 선택 (선택 모드)
 keyboard-shortcuts-select-range-recipes = 레시피 범위 선택 (선택 모드)
 translations = 번역
 help-improve-translations = 번역 개선에 도움을 주세요.
+ai = AI
+api-key = API 키
+endpoint-url = 엔드포인트 URL
+model = 모델
+admin-only = 관리자만 수행할 수 있는 작업입니다.
+auth-api-connect-failed = 인증할 수 없습니다. URL, 사용자 이름 및 비밀번호를 확인하세요.
+toast-bold-ingredients-failed = 굵은 식재료 상태를 설정하는 데 실패했습니다.
+toast-user-get-owner-failed = 사용자의 소유자를 가져오지 못했습니다.
+toast-add-provider-success = 제공업체가 성공적으로 추가되었습니다.
+toast-delete-provider-success = 제공업체가 삭제되었습니다.
+toast-settings-failed-delete-provider = 제공자를 삭제하지 못했습니다.
+toast-settings-fetch-ai-providers-configured-failed = 구성된 AI 제공업체를 가져오는 중 오류가 발생했습니다.
+toast-settings-fetch-ai-providers-unconfigured-failed = 구성되지 않은 AI 제공업체를 가져오는 중 오류가 발생했습니다.
+toast-settings-insert-provider-credentials-failed = 제공업체 자격 증명을 삽입하지 못했습니다.
+toast-settings-edit-provider-credentials-failed = 제공업체 자격 증명을 편집할 수 없습니다.
+toast-failed-get-database-connection = 데이터베이스 연결을 획득하지 못했습니다.
+toast-connection-successful = 연결에 성공했습니다.
+recipe-create-failed = 레시피를 생성할 수 없습니다. 로그를 확인해 주세요.
+recipe-missing =
+    .name = 이름이 없습니다
+    .ingredients = 식재료가 없습니다
+    .instructions = 조리법이 없습니다
+add-digitise-dialog-title = 레시피 디지털화하기
+add-digitise-dialog-ai-tab-placeholder = 대규모 언어 모델(AI)을 사용하여 레시피를 디지털화하세요.
+add-digitise-dialog-ai-tab-setup = AI 제공업체 설정
+    .description = 레시피 디지털화 기능은 대규모 언어 모델(LLM)을 사용하여 레시피를 구조화된 형식으로 변환합니다. 시작하려면 AI 제공업체를 연결하세요.
+add-digitise-dialog-ocr-tab-description = 광학 문자 인식(OCR)을 사용하여 레시피를 디지털화하세요.
+ai-failed-client-init = AI 클라이언트를 초기화할 수 없습니다. 구성된 AI 제공업체의 자격 증명을 확인해 주세요.
+llm-model-select = 모델 선택
+action-configure-ai-provider = AI 제공자 구성
+action-digitise = 디지털화
+settings-connections-ai-providers = AI 구성
+    .description = 사용하려는 각 AI 제공업체의 API 키와 엔드포인트를 입력하세요.
+settings-connections-ai-providers-select-unconfigured = 구성되지 않은 제공업체
+settings-connections-ai-providers-select-configured = 구성된 제공업체
+settings-connections-delete-provider-confirm = '{ $name }' 제공자를 삭제하시겠습니까?
+apply-for-all-users = 모든 사용자에게 적용
+    .description-ai-providers = 모든 사용자에게 구성된 모든 제공자의 동일한 자격 증명을 사용합니다.
+failed-extract-recipe-using-llm = { $llm } LLM을 사용하여 레시피를 추출하지 못했습니다. 로그를 확인해 주세요.
+failed-fetch-user-provider = 사용자의 제공업체를 가져오는 데 실패했습니다.
+preparing-extraction = 추출 준비 중…
+extracting-with-llm = LLM { $model }…로 추출 중
+inserting-recipe-in-db = 레시피를 저장하는 중…
+models-loading = 모델을 불러오는 중입니다. 잠시만 기다려 주세요…
+provider-reconfigured = 제공업체 자격 증명이 업데이트되었습니다.
+use-admin-credentials-for-providers = 관리자가 제공자에 대한 자격 증명을 설정했습니다.
+where-to-fetch =
+    .anthropic-credentials = API 키를 생성하려면 <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic 대시보드</a>를 방문하세요.
+    .deepseek-credentials = API 키를 생성하려면 <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek 대시보드</a>를 방문하세요.
+    .fireworks-credentials = API 키를 생성하려면 <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks 대시보드</a>를 방문하세요.
+    .gemini-credentials = API 키를 생성하려면 <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI 대시보드</a>를 방문하세요.
+    .githubcopilot-credentials = 개인 액세스 토큰을 생성하려면 <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub 설정</a>을 방문하세요.
+    .ollamacloud-credentials = API 키를 생성하려면 <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama 대시보드</a>를 방문하세요.
+    .openai-credentials = API 키를 생성하려면 <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI 대시보드</a>를 방문하세요.
+    .together-credentials = API 키를 생성하려면 <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together 대시보드</a>를 방문하세요.
+    .xai-credentials = API 키를 생성하려면 <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI 대시보드</a>를 방문하세요.

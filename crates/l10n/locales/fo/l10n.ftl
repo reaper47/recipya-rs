@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Vel øll uppskriftir (veljingarstøða)
 keyboard-shortcuts-select-range-recipes = Vel eitt øki av uppskriftum (veljingarstøða)
 translations = Ýðingar
 help-improve-translations = Hjálp til at betra um týðingarnar.
+ai = AI
+api-key = API-lykil
+endpoint-url = Endipunkt-URL
+model = Modell
+admin-only = Henda atferðin kann bert fremjast av umsitingarstjóranum.
+auth-api-connect-failed = Tað eydnaðist ikki at vátta. Kanna netadressuna, nýtnaranavnið og loyniorðið.
+toast-bold-ingredients-failed = Tað eydnaðist ikki at seta støðuna hjá bold-ingrediensunum.
+toast-user-get-owner-failed = Tað eydnaðist ikki at fáa eigaran hjá brúkaranum.
+toast-add-provider-success = Veitari er lagdur afturat við góðum úrsliti.
+toast-delete-provider-success = Veitari er strikaður.
+toast-settings-failed-delete-provider = Tað eydnaðist ikki at strika veitaran.
+toast-settings-fetch-ai-providers-configured-failed = Villa við innheimting av stillaðum AI-veitarum.
+toast-settings-fetch-ai-providers-unconfigured-failed = Villa við innheimting av óuppstilluðum AI-veitarum.
+toast-settings-insert-provider-credentials-failed = Tað eydnaðist ikki at seta veitaraloyndarorð inn.
+toast-settings-edit-provider-credentials-failed = Tað eydnaðist ikki at rætta veitarainnritanarupplýsingarnar.
+toast-failed-get-database-connection = Tað eydnaðist ikki at fáa samband við databasuna.
+toast-connection-successful = Sambandið eydnaðist.
+recipe-create-failed = Tað eydnaðist ikki at skapa uppskriftina. Kanna loggfílurnar.
+recipe-missing =
+    .name = Manglandi navn
+    .ingredients = Manglandi rávørur
+    .instructions = Manglandi vegleiðingar
+add-digitise-dialog-title = Digitalisera uppskriftir
+add-digitise-dialog-ai-tab-placeholder = Digitisera uppskriftir við einum stórum mállíkani (AI).
+add-digitise-dialog-ai-tab-setup = Stilla inn ein AI-veitar
+    .description = Uppskriftardigitalisering brúkar ein stóran mállíkam (LLM) til at umskapa uppskriftina hjá tær til eina skipaða sniðgeving. Fyri at byrja kanst tú knýta ein AI-veitar at.
+add-digitise-dialog-ocr-tab-description = Digitisera uppskriftir við optiskari tekstagreining (OCR).
+ai-failed-client-init = Tað eydnaðist ikki at seta AI-kundan í gongd. Vinarliga kanna innskrivingarupplýsingarnar hjá teimum AI-veitarum, ið eru settir upp.
+llm-model-select = Vel eitt modell
+action-configure-ai-provider = Stilla AI-veitar
+action-digitise = Digitalisera
+settings-connections-ai-providers = AI-stillingar
+    .description = Slá API-lykilin og endapunktið inn fyri hvønn AI-veitaran, tú vilt nýta.
+settings-connections-ai-providers-select-unconfigured = Óuppsettar veitarar
+settings-connections-ai-providers-select-configured = Konfigueraðir veitarar
+settings-connections-delete-provider-confirm = Ert tú vísur/ur í, at tú vilt strika veitaran «{ $name }»?
+apply-for-all-users = Nýt hjá øllum brúkarum
+    .description-ai-providers = Nýt somu innritanarupplýsingar hjá øllum konfigueraðum veitarum hjá øllum brúkarum.
+failed-extract-recipe-using-llm = Tað eydnaðist ikki at útvinna uppskriftina við { $llm } LLM. Kanna loggarnar.
+failed-fetch-user-provider = Tað eydnaðist ikki at heinta veitaran hjá brúkaranum.
+preparing-extraction = Undirbýr útdrátt…
+extracting-with-llm = Úttøka við LLM { $model }…
+inserting-recipe-in-db = Goymir uppskrift…
+models-loading = Modellini eru í ferð við at verða lødd. Bíða eitt sindur…
+provider-reconfigured = Veitarainnritanirnar eru dagførdar.
+use-admin-credentials-for-providers = Stjórnarin hevur sett inn innritanarupplýsingarnar fyri veitararnar hjá tær.
+where-to-fetch =
+    .anthropic-credentials = Far til <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic-stýriborðið</a> fyri at gera eitt API-lykil.
+    .deepseek-credentials = Far til <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek-stýriborðið</a> fyri at gera eitt API-lykil.
+    .fireworks-credentials = Far til <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks-stýriborðið</a> fyri at gera eitt API-lykil.
+    .gemini-credentials = Far til <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI-stýriborðið</a> fyri at gera eitt API-lykil.
+    .githubcopilot-credentials = Far til tínar <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub-stillingar</a> fyri at gera ein persónligan atgongdarmarkør.
+    .ollamacloud-credentials = Far til <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama-stýriborðið</a> fyri at gera eitt API-lykil.
+    .openai-credentials = Far til <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI-stýriborðið</a> fyri at gera eitt API-lykil.
+    .together-credentials = Far til <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together-stýriborðið</a> fyri at gera eitt API-lykil.
+    .xai-credentials = Far til <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI-stýriborðið</a> fyri at gera eitt API-lykil.

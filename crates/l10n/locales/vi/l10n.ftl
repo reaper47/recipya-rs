@@ -614,3 +614,59 @@ keyboard-shortcuts-select-all-recipes = Chọn tất cả công thức (chế đ
 keyboard-shortcuts-select-range-recipes = Chọn một khoảng công thức (chế độ chọn)
 translations = Bản dịch
 help-improve-translations = Giúp cải thiện các bản dịch.
+ai = Trí tuệ nhân tạo
+api-key = Khóa API
+endpoint-url = URL của điểm cuối
+model = Mô hình
+admin-only = Thao tác này chỉ được phép thực hiện bởi quản trị viên.
+auth-api-connect-failed = Không thể xác thực. Hãy kiểm tra URL, tên người dùng và mật khẩu.
+toast-bold-ingredients-failed = Không thể đặt trạng thái nguyên liệu đậm.
+toast-user-get-owner-failed = Không thể lấy chủ sở hữu của người dùng.
+toast-add-provider-success = Nhà cung cấp đã được thêm thành công.
+toast-delete-provider-success = Nhà cung cấp đã được xóa.
+toast-settings-failed-delete-provider = Không thể xóa nhà cung cấp.
+toast-settings-fetch-ai-providers-configured-failed = Lỗi khi lấy các nhà cung cấp AI đã được cấu hình.
+toast-settings-fetch-ai-providers-unconfigured-failed = Lỗi khi lấy các nhà cung cấp AI chưa được cấu hình.
+toast-settings-insert-provider-credentials-failed = Không thể chèn thông tin xác thực của nhà cung cấp.
+toast-settings-edit-provider-credentials-failed = Không thể chỉnh sửa thông tin xác thực của nhà cung cấp.
+toast-failed-get-database-connection = Không thể kết nối tới cơ sở dữ liệu.
+toast-connection-successful = Kết nối thành công.
+recipe-create-failed = Không thể tạo công thức. Vui lòng kiểm tra nhật ký.
+recipe-missing =
+    .name = Thiếu tên
+    .ingredients = Thiếu nguyên liệu
+    .instructions = Thiếu hướng dẫn
+add-digitise-dialog-title = Số hóa công thức
+add-digitise-dialog-ai-tab-placeholder = Số hóa công thức bằng mô hình ngôn ngữ lớn (AI).
+add-digitise-dialog-ai-tab-setup = Thiết lập nhà cung cấp AI
+    .description = Quy trình số hóa công thức sử dụng mô hình ngôn ngữ lớn (LLM) để chuyển đổi công thức của bạn sang định dạng có cấu trúc. Để bắt đầu, hãy kết nối với một nhà cung cấp AI.
+add-digitise-dialog-ocr-tab-description = Số hóa công thức bằng phương pháp nhận dạng ký tự quang học (OCR).
+ai-failed-client-init = Không thể khởi tạo client AI. Vui lòng xác minh thông tin xác thực cho các nhà cung cấp AI đã được cấu hình.
+llm-model-select = Chọn một mô hình
+action-configure-ai-provider = Cấu hình nhà cung cấp AI
+action-digitise = Số hóa
+settings-connections-ai-providers = Cấu hình AI
+    .description = Nhập khóa API và điểm cuối cho mỗi nhà cung cấp AI mà bạn muốn sử dụng.
+settings-connections-ai-providers-select-unconfigured = Các nhà cung cấp chưa được cấu hình
+settings-connections-ai-providers-select-configured = Các nhà cung cấp đã cấu hình
+settings-connections-delete-provider-confirm = Bạn có chắc chắn muốn xóa nhà cung cấp '{ $name }' không?
+apply-for-all-users = Áp dụng cho tất cả người dùng
+    .description-ai-providers = Sử dụng cùng một thông tin xác thực của tất cả các nhà cung cấp đã được cấu hình cho tất cả người dùng.
+failed-extract-recipe-using-llm = Không thể trích xuất công thức bằng mô hình ngôn ngữ lớn { $llm }. Vui lòng kiểm tra nhật ký.
+failed-fetch-user-provider = Không thể lấy nhà cung cấp của người dùng.
+preparing-extraction = Đang chuẩn bị trích xuất…
+extracting-with-llm = Đang trích xuất bằng LLM { $model }…
+inserting-recipe-in-db = Đang lưu công thức…
+models-loading = Các mô hình đang được tải. Vui lòng chờ…
+provider-reconfigured = Thông tin xác thực của nhà cung cấp đã được cập nhật.
+use-admin-credentials-for-providers = Người quản trị đã thiết lập thông tin xác thực cho các nhà cung cấp của bạn.
+where-to-fetch =
+    .anthropic-credentials = Truy cập <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">bảng điều khiển Anthropic</a> để tạo khóa API.
+    .deepseek-credentials = Truy cập <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">bảng điều khiển DeepSeek</a> để tạo khóa API.
+    .fireworks-credentials = Truy cập <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">bảng điều khiển Fireworks</a> để tạo khóa API.
+    .gemini-credentials = Truy cập <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">bảng điều khiển Google AI</a> để tạo khóa API.
+    .githubcopilot-credentials = Truy cập <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">cài đặt GitHub</a> của bạn để tạo mã thông báo truy cập cá nhân.
+    .ollamacloud-credentials = Truy cập <a class="link" target="_blank" href="https://ollama.com/settings/keys">bảng điều khiển Ollama</a> để tạo khóa API.
+    .openai-credentials = Truy cập <a class="link" target="_blank" href="https://platform.openai.com/api-keys">bảng điều khiển OpenAI</a> để tạo khóa API.
+    .together-credentials = Truy cập <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">bảng điều khiển Together</a> để tạo khóa API.
+    .xai-credentials = Truy cập <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">bảng điều khiển xAI</a> để tạo khóa API.

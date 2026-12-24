@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Dewiswch yr holl rysáit (modd dewis)
 keyboard-shortcuts-select-range-recipes = Dewiswch ystod o ryseitiau (modd dewis)
 translations = Cyfieithiadau
 help-improve-translations = Help improve translations.
+ai = AI
+api-key = Allwedd API
+endpoint-url = URL y Pwynt Derbyn
+model = Model
+admin-only = Dim ond yr weinyddwr y caniateir y gweithred hon.
+auth-api-connect-failed = Methu dilysu. Gwiriwch yr URL, enw defnyddiwr a phassword.
+toast-bold-ingredients-failed = Methu gosod cyflwr y cynhwysion bold.
+toast-user-get-owner-failed = Methu cael perchennog y defnyddiwr.
+toast-add-provider-success = Mae'r darparwr wedi'i ychwanegu'n llwyddiannus.
+toast-delete-provider-success = Mae'r darparwr wedi'i ddileu.
+toast-settings-failed-delete-provider = Methu dileu'r darparwr.
+toast-settings-fetch-ai-providers-configured-failed = Gwall wrth ddod o hyd i ddarparwyr AI a gynigwyd.
+toast-settings-fetch-ai-providers-unconfigured-failed = Gwall wrth ddod o hyd i ddarparwyr AI heb eu ffurfweddu.
+toast-settings-insert-provider-credentials-failed = Methu mewnosod credydiau'r darparwr.
+toast-settings-edit-provider-credentials-failed = Methu addasu credydiau'r darparwr.
+toast-failed-get-database-connection = Methu cael cysylltiad â'r cronfa ddata.
+toast-connection-successful = Cysylltiad yn llwyddiannus.
+recipe-create-failed = Methu creu'r rysáit. Gwiriwch y logiau.
+recipe-missing =
+    .name = Enw ar goll
+    .ingredients = Sefyllfaoedd ar goll
+    .instructions = Gorchmynion ar goll
+add-digitise-dialog-title = Digideiddio ryseitiau
+add-digitise-dialog-ai-tab-placeholder = Digitise ryseitiau gan ddefnyddio model iaith mawr (AI).
+add-digitise-dialog-ai-tab-setup = Gosod darparwr AI
+    .description = Mae digideiddio rysáit yn defnyddio model iaith mawr (LLM) i droi eich rysáit yn fformat strwythuriedig. I ddechrau, cysylltwch ddarparwr AI.
+add-digitise-dialog-ocr-tab-description = Digidiseiwch ryseitiau gan ddefnyddio adnabod cymeriadau optegol (OCR).
+ai-failed-client-init = Methu cychwyn y cleient AI. Gwiriwch y manylion cydnawdd ar gyfer darparwyr AI a gyflwynwyd.
+llm-model-select = Dewiswch fodel
+action-configure-ai-provider = Gosod prif ddarparwr AI
+action-digitise = Digideiddio
+settings-connections-ai-providers = Gosodiadau AI
+    .description = Rhowch allwedd API a phwynt derbyn ar gyfer pob darparwr AI rydych chi am ei ddefnyddio.
+settings-connections-ai-providers-select-unconfigured = Darparwyr heb eu ffurfweddu
+settings-connections-ai-providers-select-configured = Darparwyr a gynlluniwyd
+settings-connections-delete-provider-confirm = Ydych chi'n siŵr eich bod am ddileu'r darparwr '{ $name }'?
+apply-for-all-users = Cymhwyso i bob defnyddiwr
+    .description-ai-providers = Defnyddiwch yr un credydiau â phob darparwr a gyflwynwyd ar gyfer pob defnyddiwr.
+failed-extract-recipe-using-llm = Methu echdynnu'r rysáit gan ddefnyddio'r LLM { $llm }. Gwiriwch y logiau.
+failed-fetch-user-provider = Methu â chael darparwr y defnyddiwr.
+preparing-extraction = Paratoi'r echdynnu…
+extracting-with-llm = Yn echdynnu â LLM { $model }…
+inserting-recipe-in-db = Yn cadw'r rysáit…
+models-loading = Mae modelau yn llwytho. Arhoswch…
+provider-reconfigured = Mae manylion cydnawdd y darparwr wedi'u diweddaru.
+use-admin-credentials-for-providers = Mae'r gweinyddwr wedi gosod y manylion mynediad ar gyfer eich darparwyr.
+where-to-fetch =
+    .anthropic-credentials = Ewch i <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">dangosfwrdd Anthropic</a> i gynhyrchu allwed API.
+    .deepseek-credentials = Ewch i <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">dangosfwrdd DeepSeek</a> i gynhyrchu allwed API.
+    .fireworks-credentials = Ewch i <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">dangosfwrdd Fireworks</a> i gynhyrchu allwed API.
+    .gemini-credentials = Ewch i <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">dangosfwrdd Google AI</a> i gynhyrchu allwed API.
+    .githubcopilot-credentials = Ewch i'ch <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">gosodiadau GitHub</a> i gynhyrchu tocyn mynediad personol.
+    .ollamacloud-credentials = Ewch i <a class="link" target="_blank" href="https://ollama.com/settings/keys">dangosfwrdd Ollama</a> i gynhyrchu allwed API.
+    .openai-credentials = Ewch i <a class="link" target="_blank" href="https://platform.openai.com/api-keys">dangosfwrdd OpenAI</a> i gynhyrchu allwed API.
+    .together-credentials = Ewch i <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">dangosfwrdd Together</a> i gynhyrchu allwed API.
+    .xai-credentials = Ewch i <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">dangosfwrdd xAI</a> i gynhyrchu allwed API.

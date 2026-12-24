@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Përzgjidh të gjitha recetat (modalitet
 keyboard-shortcuts-select-range-recipes = Zgjidhni një interval receta (modaliteti i përzgjedhjes)
 translations = Përkthime
 help-improve-translations = Ndihmoni në përmirësimin e përkthimeve.
+ai = Inteligjenca Artificiale
+api-key = Çelësi API
+endpoint-url = URL-i i pikës së fundit
+model = Model
+admin-only = Veprimi lejohet vetëm nga administratori.
+auth-api-connect-failed = Nuk mundi të kryhet autentifikimi. Kontrolloni adresën URL, emrin e përdoruesit dhe fjalëkalimin.
+toast-bold-ingredients-failed = Nuk arriti të vendoset gjendja e përbërësve të trashë.
+toast-user-get-owner-failed = Nuk arrit të merrej pronari i përdoruesit.
+toast-add-provider-success = Prodhuesi është shtuar me sukses.
+toast-delete-provider-success = Prodhuesi është fshirë.
+toast-settings-failed-delete-provider = Nuk mundi të fshihet ofruesi.
+toast-settings-fetch-ai-providers-configured-failed = Gabim gjatë marrjes së furnizuesve të AI-së të konfiguruar.
+toast-settings-fetch-ai-providers-unconfigured-failed = Gabim gjatë marrjes së ofruesve të AI-së të paconfiguruar.
+toast-settings-insert-provider-credentials-failed = Nuk arritën të shtoheshin kredencialet e ofruesit.
+toast-settings-edit-provider-credentials-failed = Nuk arritën të redaktohen kredencialet e ofruesit.
+toast-failed-get-database-connection = Nuk arrit të krijohet lidhja me bazën e të dhënave.
+toast-connection-successful = Lidhja u realizua me sukses.
+recipe-create-failed = Nuk mundi të krijohet receta. Ju lutemi kontrolloni regjistrat.
+recipe-missing =
+    .name = Emër i munguar
+    .ingredients = Përbërës të munguar
+    .instructions = Udhëzime të munguara
+add-digitise-dialog-title = Digitalizo recetat
+add-digitise-dialog-ai-tab-placeholder = Digitalizoni receta duke përdorur një model gjuhësor të madh (AI).
+add-digitise-dialog-ai-tab-setup = Konfiguro një ofrues AI
+    .description = Digitalizimi i recetave përdor një model të madh gjuhësor (LLM) për ta shndërruar recetën tuaj në një format të strukturuar. Për të filluar, lidhni një ofrues AI.
+add-digitise-dialog-ocr-tab-description = Digitalizoni receta duke përdorur njohjen optike të karaktereve (OCR).
+ai-failed-client-init = Nuk arrit të inicializohet klienti i AI-së. Ju lutemi verifikoni kredencialet për ofruesit e konfiguruar të AI-së.
+llm-model-select = Zgjidhni një model
+action-configure-ai-provider = Konfiguro ofruesin e AI-së
+action-digitise = Digitalizoje
+settings-connections-ai-providers = Konfigurimi i AI-së
+    .description = Futni çelësinë e API-së dhe skajin e shërbimit për secilin ofrues AI që dëshironi të përdorni.
+settings-connections-ai-providers-select-unconfigured = Prodhues të pacaktuar
+settings-connections-ai-providers-select-configured = Ofruesit e konfiguruar
+settings-connections-delete-provider-confirm = A jeni të sigurt që dëshironi të fshini furnizuesin '{ $name }'?
+apply-for-all-users = Zbato për të gjithë përdoruesit
+    .description-ai-providers = Përdorni të njëjtat kredenciale të të gjithë ofruesve të konfiguruar për të gjithë përdoruesit.
+failed-extract-recipe-using-llm = Nuk arriti të nxirrej receta duke përdorur LLM-në { $llm }. Ju lutemi kontrolloni regjistrat.
+failed-fetch-user-provider = Nuk arrit të merrte furnizuesin e përdoruesit.
+preparing-extraction = Duke përgatitur nxjerrjen…
+extracting-with-llm = Po nxjerr me LLM { $model }…
+inserting-recipe-in-db = Duke ruajtur recetën…
+models-loading = Modelet po ngarkohen. Ju lutemi prisni…
+provider-reconfigured = Kredencialet e ofruesit janë përditësuar.
+use-admin-credentials-for-providers = Administratori ka vendosur kredencialet për ofruesit tuaj.
+where-to-fetch =
+    .anthropic-credentials = Vizitoni <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">panelin e Anthropic-it</a> për të gjeneruar një çelës API.
+    .deepseek-credentials = Vizitoni <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">panelin e DeepSeek-ut</a> për të gjeneruar një çelës API.
+    .fireworks-credentials = Vizitoni <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">panelin e Fireworks-it</a> për të gjeneruar një çelës API.
+    .gemini-credentials = Vizitoni <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">panelin e Google AI-së</a> për të gjeneruar një çelës API.
+    .githubcopilot-credentials = Vizitoni <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">cilësimet tuaja të GitHub-it</a> për të gjeneruar një token personal qasjeje.
+    .ollamacloud-credentials = Vizitoni <a class="link" target="_blank" href="https://ollama.com/settings/keys">panelin e Ollama-s</a> për të gjeneruar një çelës API.
+    .openai-credentials = Vizitoni <a class="link" target="_blank" href="https://platform.openai.com/api-keys">panelin e OpenAI-së</a> për të gjeneruar një çelës API.
+    .together-credentials = Vizitoni <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">panelin e Together-it</a> për të gjeneruar një çelës API.
+    .xai-credentials = Vizitoni <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">panelin e xAI-së</a> për të gjeneruar një çelës API.

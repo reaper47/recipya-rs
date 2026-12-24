@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Piliin ang lahat ng recipe (piliing mode
 keyboard-shortcuts-select-range-recipes = Pumili ng saklaw ng mga recipe (piliing mode)
 translations = Mga Salin
 help-improve-translations = Tumulong na pagbutihin ang mga salin.
+ai = AI
+api-key = API key
+endpoint-url = URL ng endpoint
+model = Modelo
+admin-only = Ang operasyon ay pinahihintulutan lamang ng administrator.
+auth-api-connect-failed = Hindi makapag-authenticate. Suriin ang URL, username, at password.
+toast-bold-ingredients-failed = Nabigo ang pagtatakda ng estado ng mga sangkap na bold.
+toast-user-get-owner-failed = Nabigo makuha ang may-ari ng user.
+toast-add-provider-success = Matagumpay na naidagdag ang provider.
+toast-delete-provider-success = Nabura na ang provider.
+toast-settings-failed-delete-provider = Nabigo ang pagtanggal sa provider.
+toast-settings-fetch-ai-providers-configured-failed = Error sa pagkuha ng mga naka-configure na AI provider.
+toast-settings-fetch-ai-providers-unconfigured-failed = Error sa pagkuha ng mga hindi pa nakakonpigurang AI provider.
+toast-settings-insert-provider-credentials-failed = Nabigo ang pagpasok ng mga kredensyal ng provider.
+toast-settings-edit-provider-credentials-failed = Nabigo ang pag-edit ng mga kredensyal ng provider.
+toast-failed-get-database-connection = Nabigo ang pagkuha ng koneksyon sa database.
+toast-connection-successful = Matagumpay ang koneksyon.
+recipe-create-failed = Nabigo ang paggawa ng resipe. Pakitingnan ang mga log.
+recipe-missing =
+    .name = Nawawalang pangalan
+    .ingredients = Nawawalang mga sangkap
+    .instructions = Nawawalang mga tagubilin
+add-digitise-dialog-title = I-digitise ang mga resipe
+add-digitise-dialog-ai-tab-placeholder = I-digitize ang mga recipe gamit ang isang large language model (AI).
+add-digitise-dialog-ai-tab-setup = Mag-set up ng isang AI provider
+    .description = Ginagamit ng recipe digitising ang isang large language model (LLM) para gawing structured format ang iyong recipe. Para magsimula, kumonekta sa isang AI provider.
+add-digitise-dialog-ocr-tab-description = I-digitize ang mga recipe gamit ang optical character recognition (OCR).
+ai-failed-client-init = Nabigo ang pag-initialize ng AI client. Paki-verify ang mga kredensyal para sa mga naka-configure na AI provider.
+llm-model-select = Pumili ng modelo
+action-configure-ai-provider = I-configure ang AI provider
+action-digitise = I-digitize
+settings-connections-ai-providers = Konpigurasyon ng AI
+    .description = Ilagay ang API key at endpoint para sa bawat AI provider na nais mong gamitin.
+settings-connections-ai-providers-select-unconfigured = Mga hindi pa nakakonpigurang provider
+settings-connections-ai-providers-select-configured = Mga nakakumpigurang provider
+settings-connections-delete-provider-confirm = Sigurado ka bang gusto mong burahin ang provider na '{ $name }'?
+apply-for-all-users = I-apply para sa lahat ng user
+    .description-ai-providers = Gamitin ang parehong mga kredensyal ng lahat ng naka-configure na provider para sa lahat ng user.
+failed-extract-recipe-using-llm = Nabigo ang pagkuha ng resipe gamit ang { $llm } LLM. Pakitingnan ang mga log.
+failed-fetch-user-provider = Nabigo ang pagkuha sa provider ng user.
+preparing-extraction = Inihahanda ang pagkuha…
+extracting-with-llm = Pagkuha gamit ang LLM { $model }…
+inserting-recipe-in-db = Iniimbak ang resipe…
+models-loading = Naglo-load ang mga modelo. Mangyaring maghintay…
+provider-reconfigured = Na-update na ang mga kredensyal ng provider.
+use-admin-credentials-for-providers = Itinakda na ng administrator ang mga kredensyal para sa iyong mga provider.
+where-to-fetch =
+    .anthropic-credentials = Pumunta sa <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic dashboard</a> para makabuo ng API key.
+    .deepseek-credentials = Pumunta sa <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek dashboard</a> para makabuo ng API key.
+    .fireworks-credentials = Pumunta sa <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks dashboard</a> para makabuo ng API key.
+    .gemini-credentials = Pumunta sa <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI dashboard</a> para makabuo ng API key.
+    .githubcopilot-credentials = Pumunta sa iyong <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub settings</a> para makabuo ng personal access token.
+    .ollamacloud-credentials = Pumunta sa <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama dashboard</a> para makabuo ng API key.
+    .openai-credentials = Pumunta sa <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI dashboard</a> para makabuo ng API key.
+    .together-credentials = Pumunta sa <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together dashboard</a> para makabuo ng API key.
+    .xai-credentials = Pumunta sa <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI dashboard</a> para makabuo ng API key.

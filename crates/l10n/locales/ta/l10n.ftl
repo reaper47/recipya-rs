@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = அனைத்து சமையல்
 keyboard-shortcuts-select-range-recipes = சமையல்களின் வரம்பைத் தேர்ந்தெடுக்கவும் (தேர்வு நிலை)
 translations = மொழிபெயர்ப்புகள்
 help-improve-translations = மொழிபெயர்ப்புகளை மேம்படுத்த உதவுங்கள்.
+ai = செயற்கை நுண்ணறிவு
+api-key = API சாவி
+endpoint-url = முனைய URL
+model = மாதிரி
+admin-only = இந்தச் செயல்பாட்டை நிர்வாகி மட்டுமே மேற்கொள்ள அனுமதிக்கப்படுகிறார்.
+auth-api-connect-failed = அங்கீகரிக்க முடியவில்லை. URL, பயனர்பெயர் மற்றும் கடவுச்சொல்லைச் சரிபார்க்கவும்.
+toast-bold-ingredients-failed = தடித்த பொருட்களின் நிலையை அமைக்க தவறியது.
+toast-user-get-owner-failed = பயனரின் உரிமையாளரைப் பெற முடியவில்லை.
+toast-add-provider-success = வழங்குநர் வெற்றிகரமாகச் சேர்க்கப்பட்டுள்ளது.
+toast-delete-provider-success = வழங்குநர் நீக்கப்பட்டுவிட்டது.
+toast-settings-failed-delete-provider = வழங்குநரை நீக்க முடியவில்லை.
+toast-settings-fetch-ai-providers-configured-failed = அமைக்கப்பட்ட AI வழங்குநர்களைப் பெறும்போது பிழை ஏற்பட்டது.
+toast-settings-fetch-ai-providers-unconfigured-failed = அமைக்கப்படாத AI வழங்குநர்களைப் பெறும்போது பிழை ஏற்பட்டது.
+toast-settings-insert-provider-credentials-failed = வழங்குநர் சான்றிதழ்களைச் செலுத்தத் தவறியது.
+toast-settings-edit-provider-credentials-failed = வழங்குநர் சான்றிதழ்களைத் திருத்த முடியவில்லை.
+toast-failed-get-database-connection = தரவுத்தள இணைப்பைப் பெற முடியவில்லை.
+toast-connection-successful = இணைப்பு வெற்றிகரமாக நிறைவேறியது.
+recipe-create-failed = சமையல்குறிப்பை உருவாக்க முடியவில்லை. தயவுசெய்து சுட்டிகளைச் சரிபார்க்கவும்.
+recipe-missing =
+    .name = பெயர் இல்லை
+    .ingredients = பொருட்கள் இல்லை
+    .instructions = வழிமுறைகள் இல்லை
+add-digitise-dialog-title = சமையல் குறிப்புகளை டிஜிட்டலாக்குங்கள்
+add-digitise-dialog-ai-tab-placeholder = பெரிய மொழி மாதிரியை (AI) பயன்படுத்தி சமையல் குறிப்புகளை டிஜிட்டலாக்குங்கள்.
+add-digitise-dialog-ai-tab-setup = ஒரு AI வழங்குநரை அமைக்கவும்
+    .description = சமையல்குறிப்பு டிஜிட்டலாக்கம் உங்கள் சமையல்குறிப்பை ஒரு கட்டமைக்கப்பட்ட வடிவத்திற்கு மாற்றுவதற்காக ஒரு பெரிய மொழி மாதிரியை (LLM) பயன்படுத்துகிறது. தொடங்குவதற்கு, ஒரு AI வழங்குநரை இணைக்கவும்.
+add-digitise-dialog-ocr-tab-description = ஒளியியல் எழுத்து அடையாளம் காணும் முறையை (OCR) பயன்படுத்தி சமையல்குறிப்புகளை டிஜிட்டலாக்குங்கள்.
+ai-failed-client-init = AI கிளையன்ட்டைத் தொடங்க முடியவில்லை. அமைக்கப்பட்ட AI வழங்குநர்களுக்கான அங்கீகாரத் தகவல்களைச் சரிபார்க்கவும்.
+llm-model-select = ஒரு மாதிரியைத் தேர்ந்தெடுக்கவும்
+action-configure-ai-provider = AI வழங்குநரை அமைப்பது
+action-digitise = டிஜிட்டலாக்கம்
+settings-connections-ai-providers = AI அமைப்புகள்
+    .description = நீங்கள் பயன்படுத்த விரும்பும் ஒவ்வொரு AI வழங்குநருக்கும் API சாவியையும் முனையும் உள்ளிடவும்.
+settings-connections-ai-providers-select-unconfigured = அமைக்கப்படாத வழங்குநர்கள்
+settings-connections-ai-providers-select-configured = அமைக்கப்பட்ட வழங்குநர்கள்
+settings-connections-delete-provider-confirm = '{ $name }' வழங்குநரை நீக்க நீங்கள் உறுதியாக விரும்புகிறீர்களா?
+apply-for-all-users = அனைத்து பயனர்களுக்கும் விண்ணப்பிக்கவும்
+    .description-ai-providers = அமைக்கப்பட்டுள்ள அனைத்து வழங்குநர்களின் அதே அங்கீகாரத் தகவல்களை அனைத்து பயனர்களுக்கும் பயன்படுத்தவும்.
+failed-extract-recipe-using-llm = { $llm } LLM-ஐப் பயன்படுத்தி செய்முறையைப் பிரித்தெடுக்க முடியவில்லை. தயவுசெய்து சுட்டிகளைச் சரிபார்க்கவும்.
+failed-fetch-user-provider = பயனரின் வழங்குநரைப் பெற முடியவில்லை.
+preparing-extraction = பிரித்தெடுப்பு தயாராகிறது…
+extracting-with-llm = LLM { $model } மூலம் பிரித்தெடுத்தல்…
+inserting-recipe-in-db = சமையல்குறிப்பு சேமிக்கப்படுகிறது…
+models-loading = மாதிரிகள் ஏற்றப்பட்டு வருகின்றன. தயவுசெய்து காத்திருங்கள்…
+provider-reconfigured = வழங்குநர் சான்றிதழ்கள் புதுப்பிக்கப்பட்டுள்ளன.
+use-admin-credentials-for-providers = நிர்வாகி உங்கள் வழங்குநர்களுக்கான அங்கீகாரத் தகவல்களை அமைத்துள்ளார்.
+where-to-fetch =
+    .anthropic-credentials = API சாவியை உருவாக்க, <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic டாஷ்போர்டை</a> பார்வையிடவும்.
+    .deepseek-credentials = API சாவியை உருவாக்க, <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek டாஷ்போர்டை</a> பார்வையிடவும்.
+    .fireworks-credentials = API சாவியை உருவாக்க, <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks டாஷ்போர்டை</a> பார்வையிடவும்.
+    .gemini-credentials = API சாவியை உருவாக்க, <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI டாஷ்போர்டை</a> பார்வையிடவும்.
+    .githubcopilot-credentials = தனிப்பட்ட அணுகல் சாவியை உருவாக்க, உங்கள் <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub அமைப்புகளை</a> பார்வையிடவும்.
+    .ollamacloud-credentials = API சாவியை உருவாக்க, <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama டாஷ்போர்டை</a> பார்வையிடவும்.
+    .openai-credentials = API சாவியை உருவாக்க, <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI டாஷ்போர்டை</a> பார்வையிடவும்.
+    .together-credentials = API சாவியை உருவாக்க, <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together டாஷ்போர்டை</a> பார்வையிடவும்.
+    .xai-credentials = API சாவியை உருவாக்க, <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI டாஷ்போர்டை</a> பார்வையிடவும்.

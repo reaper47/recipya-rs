@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Chagua mapishi yote (hali ya kuchagua)
 keyboard-shortcuts-select-range-recipes = Chagua masafa ya mapishi (hali ya kuchagua)
 translations = Tafsiri
 help-improve-translations = Kusaidia kuboresha tafsiri.
+ai = AI
+api-key = Ufunguo wa API
+endpoint-url = URL ya kiungio
+model = Model
+admin-only = Operesheni inaruhusiwa na msimamizi pekee.
+auth-api-connect-failed = Haiwezekani kuthibitisha utambulisho. Angalia URL, jina la mtumiaji na nenosiri.
+toast-bold-ingredients-failed = Imeshindwa kuweka hali ya viambato vikali.
+toast-user-get-owner-failed = Imeshindwa kupata mwenye wa mtumiaji.
+toast-add-provider-success = Mtoaji ameongezwa kwa mafanikio.
+toast-delete-provider-success = Mtangazaji ameondolewa.
+toast-settings-failed-delete-provider = Imeshindwa kufuta mtangazaji.
+toast-settings-fetch-ai-providers-configured-failed = Hitilafu wakati wa kupata watoa huduma wa AI waliowekwa.
+toast-settings-fetch-ai-providers-unconfigured-failed = Hitilafu wakati wa kupata watoa huduma wa AI wasiowekwa.
+toast-settings-insert-provider-credentials-failed = Imeshindwa kuingiza taarifa za utambulisho za mpokeaji.
+toast-settings-edit-provider-credentials-failed = Imeshindwa kuhariri taarifa za utambulisho za mtoaji.
+toast-failed-get-database-connection = Imeshindwa kupata muunganisho wa hifadhidata.
+toast-connection-successful = Muunganiko umefaulu.
+recipe-create-failed = Imeshindwa kutengeneza mapishi. Tafadhali angalia rekodi.
+recipe-missing =
+    .name = Jina halipo
+    .ingredients = Viungo havipo
+    .instructions = Maagizo hayapo
+add-digitise-dialog-title = Digitisha mapishi
+add-digitise-dialog-ai-tab-placeholder = Digitisha mapishi kwa kutumia modeli kubwa ya lugha (AI).
+add-digitise-dialog-ai-tab-setup = Weka upya mtoaji wa AI
+    .description = Ubadilishaji wa mapishi kwa njia ya kidijitali hutumia modeli kubwa ya lugha (LLM) kubadilisha mapishi yako kuwa muundo uliopangwa. Ili kuanza,unganisha mtoaji wa AI.
+add-digitise-dialog-ocr-tab-description = Digitisha mapishi kwa kutumia utambuzi wa herufi kwa njia ya macho (OCR).
+ai-failed-client-init = Imeshindwa kuanzisha mteja wa AI. Tafadhali hakikisha sifa za utambulisho za watoa huduma wa AI waliowekwa.
+llm-model-select = Chagua modeli
+action-configure-ai-provider = Undaa mtoaji wa AI
+action-digitise = Digitalisha
+settings-connections-ai-providers = Mipangilio ya AI
+    .description = Ingiza ufunguo wa API na kituo cha mwisho kwa kila mtoaji wa AI ambaye unataka kuitumia.
+settings-connections-ai-providers-select-unconfigured = Watoa huduma wasiowekwa mipangilio
+settings-connections-ai-providers-select-configured = Watoa huduma waliowekwa upya
+settings-connections-delete-provider-confirm = Je, una uhakika kwamba unataka kufuta mtangazaji wa '{ $name }'?
+apply-for-all-users = Tumia kwa watumiaji wote
+    .description-ai-providers = Tumia sifa zilezile za utambulisho za wasambazaji wote waliowekwa kwa watumiaji wote.
+failed-extract-recipe-using-llm = Ilishindwa kuchimba mapishi kwa kutumia LLM ya { $llm }. Tafadhali angalia rekodi.
+failed-fetch-user-provider = Imeshindwa kupata mtoaji wa mtumiaji.
+preparing-extraction = Inaandaa uchimbaji…
+extracting-with-llm = Kuchimba kwa kutumia LLM { $model }…
+inserting-recipe-in-db = Inahifadhi kitafunzo…
+models-loading = Miundo inapakia. Tafadhali subiri…
+provider-reconfigured = Taarifa za utambulisho za mtoaji zimesasishwa.
+use-admin-credentials-for-providers = Msimamizi ameweka taarifa za utambulisho za wasambazaji wako.
+where-to-fetch =
+    .anthropic-credentials = Tembelea <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">dashibodi ya Anthropic</a> ili kuzalisha ufunguo wa API.
+    .deepseek-credentials = Tembelea <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">dashibodi ya DeepSeek</a> ili kuzalisha ufunguo wa API.
+    .fireworks-credentials = Tembelea <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">dashibodi ya Fireworks</a> ili kuzalisha ufunguo wa API.
+    .gemini-credentials = Tembelea <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">dashibodi ya Google AI</a> ili kuzalisha ufunguo wa API.
+    .githubcopilot-credentials = Tembelea <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">mipangilio yako ya GitHub</a> ili kuzalisha tokeni binafsi ya ufikiaji.
+    .ollamacloud-credentials = Tembelea <a class="link" target="_blank" href="https://ollama.com/settings/keys">dashibodi ya Ollama</a> ili kuzalisha ufunguo wa API.
+    .openai-credentials = Tembelea <a class="link" target="_blank" href="https://platform.openai.com/api-keys">dashibodi ya OpenAI</a> ili kuzalisha ufunguo wa API.
+    .together-credentials = Tembelea <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">dashibodi ya Together</a> ili kuzalisha ufunguo wa API.
+    .xai-credentials = Tembelea <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">dashibodi ya xAI</a> ili kuzalisha ufunguo wa API.

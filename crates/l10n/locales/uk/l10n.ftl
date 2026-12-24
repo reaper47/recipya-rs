@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Вибрати всі рецепти (р
 keyboard-shortcuts-select-range-recipes = Вибрати діапазон рецептів (режим вибору)
 translations = Переклади
 help-improve-translations = Допоможіть покращити переклади.
+ai = ШІ
+api-key = ключ API
+endpoint-url = URL-адреса кінцевої точки
+model = Модель
+admin-only = Цю операцію може виконувати лише адміністратор.
+auth-api-connect-failed = Не вдалося виконати автентифікацію. Перевірте URL-адресу, ім’я користувача та пароль.
+toast-bold-ingredients-failed = Не вдалося встановити стан жирних інгредієнтів.
+toast-user-get-owner-failed = Не вдалося отримати власника користувача.
+toast-add-provider-success = Постачальника успішно додано.
+toast-delete-provider-success = Постачальника видалено.
+toast-settings-failed-delete-provider = Не вдалося видалити постачальника.
+toast-settings-fetch-ai-providers-configured-failed = Помилка під час отримання налаштованих провайдерів ШІ.
+toast-settings-fetch-ai-providers-unconfigured-failed = Помилка під час отримання неконфігурованих провайдерів ШІ.
+toast-settings-insert-provider-credentials-failed = Не вдалося додати облікові дані постачальника.
+toast-settings-edit-provider-credentials-failed = Не вдалося відредагувати облікові дані постачальника.
+toast-failed-get-database-connection = Не вдалося встановити з’єднання з базою даних.
+toast-connection-successful = Підключення успішне.
+recipe-create-failed = Не вдалося створити рецепт. Будь ласка, перевірте журнали.
+recipe-missing =
+    .name = Відсутня назва
+    .ingredients = Відсутні інгредієнти
+    .instructions = Відсутні інструкції
+add-digitise-dialog-title = Оцифрувати рецепти
+add-digitise-dialog-ai-tab-placeholder = Оцифруйте рецепти за допомогою великої мовної моделі (ШІ).
+add-digitise-dialog-ai-tab-setup = Налаштувати постачальника ШІ
+    .description = Цифровізація рецептів використовує велику мовну модель (LLM) для перетворення вашого рецепту на структурований формат. Щоб розпочати, підключіть постачальника ШІ.
+add-digitise-dialog-ocr-tab-description = Оцифруйте рецепти за допомогою оптичного розпізнавання символів (OCR).
+ai-failed-client-init = Не вдалося ініціалізувати клієнт ШІ. Перевірте облікові дані для налаштованих постачальників ШІ.
+llm-model-select = Виберіть модель
+action-configure-ai-provider = Налаштувати постачальника ШІ
+action-digitise = Оцифрувати
+settings-connections-ai-providers = Налаштування ШІ
+    .description = Введіть ключ API та кінцеву точку для кожного провайдера ШІ, яким ви хочете користуватися.
+settings-connections-ai-providers-select-unconfigured = Невстановлені постачальники
+settings-connections-ai-providers-select-configured = Налаштовані постачальники
+settings-connections-delete-provider-confirm = Ви впевнені, що хочете видалити постачальника «{ $name }»?
+apply-for-all-users = Застосувати для всіх користувачів
+    .description-ai-providers = Використовувати ті самі облікові дані всіх налаштованих постачальників для всіх користувачів.
+failed-extract-recipe-using-llm = Не вдалося витягти рецепт за допомогою LLM { $llm }. Будь ласка, перевірте журнали.
+failed-fetch-user-provider = Не вдалося отримати постачальника користувача.
+preparing-extraction = Підготовка екстракції…
+extracting-with-llm = Витягування за допомогою LLM { $model }…
+inserting-recipe-in-db = Збереження рецепта…
+models-loading = Моделі завантажуються. Будь ласка, зачекайте…
+provider-reconfigured = Облікові дані постачальника оновлено.
+use-admin-credentials-for-providers = Адміністратор задав облікові дані для ваших постачальників.
+where-to-fetch =
+    .anthropic-credentials = Відвідайте <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">панель керування Anthropic</a>, щоб створити ключ API.
+    .deepseek-credentials = Відвідайте <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">панель керування DeepSeek</a>, щоб створити ключ API.
+    .fireworks-credentials = Відвідайте <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">панель керування Fireworks</a>, щоб створити ключ API.
+    .gemini-credentials = Відвідайте <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">панель керування Google AI</a>, щоб створити ключ API.
+    .githubcopilot-credentials = Відвідайте <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">налаштування GitHub</a>, щоб створити персональний токен доступу.
+    .ollamacloud-credentials = Відвідайте <a class="link" target="_blank" href="https://ollama.com/settings/keys">панель керування Ollama</a>, щоб створити ключ API.
+    .openai-credentials = Відвідайте <a class="link" target="_blank" href="https://platform.openai.com/api-keys">панель керування OpenAI</a>, щоб створити ключ API.
+    .together-credentials = Відвідайте <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">панель керування Together</a>, щоб створити ключ API.
+    .xai-credentials = Відвідайте <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">панель керування xAI</a>, щоб створити ключ API.

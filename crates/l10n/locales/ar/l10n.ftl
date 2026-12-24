@@ -621,3 +621,59 @@ keyboard-shortcuts-select-all-recipes = تحديد جميع الوصفات (وض
 keyboard-shortcuts-select-range-recipes = حدد نطاقًا من الوصفات (وضع التحديد)
 translations = الترجمات
 help-improve-translations = ساعد في تحسين الترجمات.
+ai = الذكاء الاصطناعي
+api-key = مفتاح API
+endpoint-url = عنوان URL الخاص بالنقطة النهائية
+model = النموذج
+admin-only = لا يُسمح بتنفيذ هذا الإجراء إلا من قِبل المسؤول.
+auth-api-connect-failed = تعذّر التحقق من الهوية. تحقق من عنوان URL واسم المستخدم وكلمة المرور.
+toast-bold-ingredients-failed = تعذّر تعيين حالة المكونات العريضة.
+toast-user-get-owner-failed = تعذّر الحصول على مالك المستخدم.
+toast-add-provider-success = تمت إضافة المزوّد بنجاح.
+toast-delete-provider-success = تم حذف المزوِّد.
+toast-settings-failed-delete-provider = تعذّر حذف المزوّد.
+toast-settings-fetch-ai-providers-configured-failed = تعذّر جلب مزودي الذكاء الاصطناعي المُهيّئين.
+toast-settings-fetch-ai-providers-unconfigured-failed = تعذّر جلب مزودي الذكاء الاصطناعي غير المهيّئين.
+toast-settings-insert-provider-credentials-failed = تعذّر إدخال بيانات اعتماد المزوّد.
+toast-settings-edit-provider-credentials-failed = تعذّر تعديل بيانات اعتماد المزوّد.
+toast-failed-get-database-connection = تعذّر الحصول على اتصال بقاعدة البيانات.
+toast-connection-successful = تم الاتصال بنجاح.
+recipe-create-failed = تعذّر إنشاء الوصفة. يُرجى التحقق من السجلات.
+recipe-missing =
+    .name = الاسم مفقود
+    .ingredients = المكونات مفقودة
+    .instructions = التعليمات مفقودة
+add-digitise-dialog-title = رقمنة الوصفات
+add-digitise-dialog-ai-tab-placeholder = رقِّم الوصفات باستخدام نموذج لغوي كبير (AI).
+add-digitise-dialog-ai-tab-setup = إعداد مزود للذكاء الاصطناعي
+    .description = تستخدم عملية رقمنة الوصفات نموذجًا لغويًا كبيرًا (LLM) لتحويل وصفتك إلى تنسيق منظم. للبدء، قم بربط مزود للذكاء الاصطناعي.
+add-digitise-dialog-ocr-tab-description = رقِّم الوصفات باستخدام تقنية التعرف الضوئي على الحروف (OCR).
+ai-failed-client-init = تعذّر تهيئة عميل الذكاء الاصطناعي. يُرجى التحقق من بيانات الاعتماد الخاصة بمزودي الذكاء الاصطناعي المُهيّئين.
+llm-model-select = اختر نموذجًا
+action-configure-ai-provider = تكوين مزود الذكاء الاصطناعي
+action-digitise = رقمنة
+settings-connections-ai-providers = إعدادات الذكاء الاصطناعي
+    .description = أدخل مفتاح واجهة برمجة التطبيقات ونقطة النهاية لكل مزود ذكاء اصطناعي ترغب في استخدامه.
+settings-connections-ai-providers-select-unconfigured = مزوّدون غير مُهيّئين
+settings-connections-ai-providers-select-configured = المزودون المُعدّون
+settings-connections-delete-provider-confirm = هل أنت متأكد من أنك تريد حذف مزود «{ $name }»؟
+apply-for-all-users = تطبيق على جميع المستخدمين
+    .description-ai-providers = استخدم نفس بيانات اعتماد جميع المزودين المُهيّئين لجميع المستخدمين.
+failed-extract-recipe-using-llm = تعذّر استخلاص الوصفة باستخدام نموذج { $llm } للذكاء الاصطناعي. يُرجى التحقق من السجلات.
+failed-fetch-user-provider = تعذّر جلب مزوّد المستخدم.
+preparing-extraction = جارٍ التحضير للاستخراج…
+extracting-with-llm = الاستخراج باستخدام نموذج اللغة الكبير { $model }…
+inserting-recipe-in-db = جاري حفظ الوصفة…
+models-loading = جاري تحميل النماذج. يُرجى الانتظار…
+provider-reconfigured = تم تحديث بيانات اعتماد المزود.
+use-admin-credentials-for-providers = قام المسؤول بتعيين بيانات الاعتماد الخاصة بمزودي الخدمة لديك.
+where-to-fetch =
+    .anthropic-credentials = زُر لوحة تحكم Anthropic على <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">هذه الصفحة</a> لإنشاء مفتاح API.
+    .deepseek-credentials = زُر لوحة تحكم DeepSeek على <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">هذه الصفحة</a> لإنشاء مفتاح API.
+    .fireworks-credentials = زُر لوحة تحكم Fireworks على <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">هذه الصفحة</a> لإنشاء مفتاح API.
+    .gemini-credentials = زُر لوحة تحكم Google AI على <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">هذه الصفحة</a> لإنشاء مفتاح API.
+    .githubcopilot-credentials = زُر <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">إعدادات GitHub</a> الخاصة بك لإنشاء رمز وصول شخصي.
+    .ollamacloud-credentials = زُر لوحة تحكم Ollama على <a class="link" target="_blank" href="https://ollama.com/settings/keys">هذه الصفحة</a> لإنشاء مفتاح API.
+    .openai-credentials = زُر لوحة تحكم OpenAI على <a class="link" target="_blank" href="https://platform.openai.com/api-keys">هذه الصفحة</a> لإنشاء مفتاح API.
+    .together-credentials = زُر لوحة تحكم Together على <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">هذه الصفحة</a> لإنشاء مفتاح API.
+    .xai-credentials = زُر لوحة تحكم xAI على <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">هذه الصفحة</a> لإنشاء مفتاح API.

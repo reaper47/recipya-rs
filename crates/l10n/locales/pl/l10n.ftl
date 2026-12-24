@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Zaznacz wszystkie przepisy (tryb zaznacz
 keyboard-shortcuts-select-range-recipes = Zaznacz zakres przepisów (tryb zaznaczania)
 translations = Tłumaczenia
 help-improve-translations = Pomóż ulepszyć tłumaczenia.
+ai = Sztuczna inteligencja
+api-key = Klucz API
+endpoint-url = Adres URL punktu końcowego
+model = Model
+admin-only = Ta operacja jest dozwolona wyłącznie dla administratora.
+auth-api-connect-failed = Nie udało się uwierzytelnić. Sprawdź adres URL, nazwę użytkownika i hasło.
+toast-bold-ingredients-failed = Nie udało się ustawić stanu składników bold.
+toast-user-get-owner-failed = Nie udało się pobrać właściciela użytkownika.
+toast-add-provider-success = Dostawca został pomyślnie dodany.
+toast-delete-provider-success = Dostawca został usunięty.
+toast-settings-failed-delete-provider = Nie udało się usunąć dostawcy.
+toast-settings-fetch-ai-providers-configured-failed = Błąd podczas pobierania skonfigurowanych dostawców AI.
+toast-settings-fetch-ai-providers-unconfigured-failed = Błąd podczas pobierania niekonfigurowanych dostawców AI.
+toast-settings-insert-provider-credentials-failed = Nie udało się dodać poświadczeń dostawcy.
+toast-settings-edit-provider-credentials-failed = Nie udało się edytować poświadczeń dostawcy.
+toast-failed-get-database-connection = Nie udało się nawiązać połączenia z bazą danych.
+toast-connection-successful = Połączenie nawiązane pomyślnie.
+recipe-create-failed = Nie udało się utworzyć przepisu. Sprawdź logi.
+recipe-missing =
+    .name = Brak nazwy
+    .ingredients = Brak składników
+    .instructions = Brak instrukcji
+add-digitise-dialog-title = Przetwórz przepisy na wersję cyfrową
+add-digitise-dialog-ai-tab-placeholder = Przetwórz przepisy za pomocą dużego modelu językowego (AI).
+add-digitise-dialog-ai-tab-setup = Skonfiguruj dostawcę AI
+    .description = Digitalizacja przepisów wykorzystuje duży model językowy (LLM) do przekształcenia przepisu w ustrukturyzowany format. Aby rozpocząć, połącz się z dostawcą AI.
+add-digitise-dialog-ocr-tab-description = Przetwórz przepisy za pomocą rozpoznawania znaków optycznych (OCR).
+ai-failed-client-init = Nie udało się zainicjować klienta AI. Proszę sprawdzić dane uwierzytelniające skonfigurowanych dostawców AI.
+llm-model-select = Wybierz model
+action-configure-ai-provider = Konfiguruj dostawcę AI
+action-digitise = Scyfryzuj
+settings-connections-ai-providers = Konfiguracja AI
+    .description = Wprowadź klucz API i punkt końcowy dla każdego dostawcy AI, z którego chcesz korzystać.
+settings-connections-ai-providers-select-unconfigured = Niekonfigurowani dostawcy
+settings-connections-ai-providers-select-configured = Skonfigurowani dostawcy
+settings-connections-delete-provider-confirm = Czy na pewno chcesz usunąć dostawcę „{ $name }”?
+apply-for-all-users = Zastosuj dla wszystkich użytkowników
+    .description-ai-providers = Użyj tych samych poświadczeń wszystkich skonfigurowanych dostawców dla wszystkich użytkowników.
+failed-extract-recipe-using-llm = Nie udało się wyodrębnić przepisu przy użyciu modelu LLM { $llm }. Sprawdź logi.
+failed-fetch-user-provider = Nie udało się pobrać dostawcy użytkownika.
+preparing-extraction = Przygotowywanie ekstrakcji…
+extracting-with-llm = Wyodrębnianie za pomocą modelu LLM { $model }…
+inserting-recipe-in-db = Zapisywanie przepisu…
+models-loading = Ładowanie modeli. Proszę czekać…
+provider-reconfigured = Dane uwierzytelniające dostawcy zostały zaktualizowane.
+use-admin-credentials-for-providers = Administrator ustawił dane uwierzytelniające dla Twoich dostawców.
+where-to-fetch =
+    .anthropic-credentials = Odwiedź <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">panel Anthropic</a>, aby wygenerować klucz API.
+    .deepseek-credentials = Odwiedź <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">panel DeepSeek</a>, aby wygenerować klucz API.
+    .fireworks-credentials = Odwiedź <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">panel Fireworks</a>, aby wygenerować klucz API.
+    .gemini-credentials = Odwiedź <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">panel Google AI</a>, aby wygenerować klucz API.
+    .githubcopilot-credentials = Odwiedź swoje <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">ustawienia GitHub</a>, aby wygenerować osobisty token dostępu.
+    .ollamacloud-credentials = Odwiedź <a class="link" target="_blank" href="https://ollama.com/settings/keys">panel Ollama</a>, aby wygenerować klucz API.
+    .openai-credentials = Odwiedź <a class="link" target="_blank" href="https://platform.openai.com/api-keys">panel OpenAI</a>, aby wygenerować klucz API.
+    .together-credentials = Odwiedź <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">panel Together</a>, aby wygenerować klucz API.
+    .xai-credentials = Odwiedź <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">panel xAI</a>, aby wygenerować klucz API.

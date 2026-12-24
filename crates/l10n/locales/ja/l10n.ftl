@@ -614,3 +614,59 @@ keyboard-shortcuts-select-all-recipes = すべてのレシピを選択 (選択�
 keyboard-shortcuts-select-range-recipes = レシピの範囲を選択 (選択モード)
 translations = 翻訳
 help-improve-translations = 翻訳の改善にご協力ください。
+ai = AI
+api-key = APIキー
+endpoint-url = エンドポイントURL
+model = モデル
+admin-only = 管理者のみが実行できる操作です。
+auth-api-connect-failed = 認証できませんでした。URL、ユーザー名、パスワードを確認してください。
+toast-bold-ingredients-failed = 太字の材料の状態を設定できませんでした。
+toast-user-get-owner-failed = ユーザーの所有者を取得できませんでした。
+toast-add-provider-success = プロバイダーが正常に追加されました。
+toast-delete-provider-success = プロバイダーが削除されました。
+toast-settings-failed-delete-provider = プロバイダーの削除に失敗しました。
+toast-settings-fetch-ai-providers-configured-failed = 設定済みのAIプロバイダーの取得に失敗しました。
+toast-settings-fetch-ai-providers-unconfigured-failed = 未設定のAIプロバイダーの取得に失敗しました。
+toast-settings-insert-provider-credentials-failed = プロバイダーの認証情報の挿入に失敗しました。
+toast-settings-edit-provider-credentials-failed = プロバイダーの認証情報の編集に失敗しました。
+toast-failed-get-database-connection = データベース接続の取得に失敗しました。
+toast-connection-successful = 接続に成功しました。
+recipe-create-failed = レシピの作成に失敗しました。ログを確認してください。
+recipe-missing =
+    .name = 名前が指定されていません
+    .ingredients = 材料が指定されていません
+    .instructions = 手順が指定されていません
+add-digitise-dialog-title = レシピをデジタル化
+add-digitise-dialog-ai-tab-placeholder = 大規模言語モデル（AI）を使用してレシピをデジタル化します。
+add-digitise-dialog-ai-tab-setup = AIプロバイダーを設定する
+    .description = レシピのデジタル化では、大規模言語モデル（LLM）を使用してレシピを構造化された形式に変換します。開始するには、AIプロバイダーを接続してください。
+add-digitise-dialog-ocr-tab-description = 光学文字認識（OCR）を使用してレシピをデジタル化します。
+ai-failed-client-init = AIクライアントの初期化に失敗しました。設定されているAIプロバイダーの認証情報を確認してください。
+llm-model-select = モデルを選択
+action-configure-ai-provider = AIプロバイダーを構成する
+action-digitise = デジタル化
+settings-connections-ai-providers = AI設定
+    .description = 使用する各AIプロバイダーのAPIキーとエンドポイントを入力してください。
+settings-connections-ai-providers-select-unconfigured = 未設定のプロバイダー
+settings-connections-ai-providers-select-configured = 設定済みのプロバイダー
+settings-connections-delete-provider-confirm = '{ $name }' プロバイダーを削除してもよろしいですか？
+apply-for-all-users = すべてのユーザーに適用
+    .description-ai-providers = すべてのユーザーに対して、設定済みのすべてのプロバイダーと同じ認証情報を使用します。
+failed-extract-recipe-using-llm = { $llm } LLM を使用してレシピの抽出に失敗しました。ログを確認してください。
+failed-fetch-user-provider = ユーザーのプロバイダーの取得に失敗しました。
+preparing-extraction = 抽出を準備しています…
+extracting-with-llm = LLM { $model } で抽出中…
+inserting-recipe-in-db = レシピを保存中…
+models-loading = モデルを読み込んでいます。しばらくお待ちください…
+provider-reconfigured = プロバイダーの認証情報が更新されました。
+use-admin-credentials-for-providers = 管理者がプロバイダーの認証情報を設定しました。
+where-to-fetch =
+    .anthropic-credentials = APIキーを生成するには、<a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropicダッシュボード</a>にアクセスしてください。
+    .deepseek-credentials = APIキーを生成するには、<a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeekダッシュボード</a>にアクセスしてください。
+    .fireworks-credentials = APIキーを生成するには、<a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworksダッシュボード</a>にアクセスしてください。
+    .gemini-credentials = APIキーを生成するには、<a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AIダッシュボード</a>にアクセスしてください。
+    .githubcopilot-credentials = パーソナルアクセストークンを生成するには、<a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHubの設定</a>にアクセスしてください。
+    .ollamacloud-credentials = APIキーを生成するには、<a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollamaダッシュボード</a>にアクセスしてください。
+    .openai-credentials = APIキーを生成するには、<a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAIダッシュボード</a>にアクセスしてください。
+    .together-credentials = APIキーを生成するには、<a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Togetherダッシュボード</a>にアクセスしてください。
+    .xai-credentials = APIキーを生成するには、<a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAIダッシュボード</a>にアクセスしてください。

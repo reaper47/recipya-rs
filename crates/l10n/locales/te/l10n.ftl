@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = అన్ని వంటకాలను
 keyboard-shortcuts-select-range-recipes = రెసిపీల పరిధిని ఎంచుకోండి (ఎంచుకునే మోడ్)
 translations = అనువాదాలు
 help-improve-translations = అనువాదాలను మెరుగుపరచడంలో సహాయపడండి.
+ai = AI
+api-key = API కీ
+endpoint-url = ఎండ్‌పాయింట్ URL
+model = నమూనా
+admin-only = ఈ కార్యాచరణను పరిపాలకుడు మాత్రమే చేయవచ్చు.
+auth-api-connect-failed = నిర్ధారణ చేయలేకపోయింది. URL, వినియోగదారు పేరు మరియు పాస్వర్డ్‌ను తనిఖీ చేయండి.
+toast-bold-ingredients-failed = బోల్డ్ పదార్థాల స్థితిని సెట్ చేయలేకపోయింది.
+toast-user-get-owner-failed = వినియోగదారు యజమానిని పొందడం విఫలమైంది.
+toast-add-provider-success = ప్రొవైడర్‌ను విజయవంతంగా జోడించారు.
+toast-delete-provider-success = ప్రొవైడర్ తొలగించబడింది.
+toast-settings-failed-delete-provider = ప్రొవైడర్‌ను తొలగించడం విఫలమైంది.
+toast-settings-fetch-ai-providers-configured-failed = కాన్ఫిగర్ చేసిన AI ప్రొవైడర్లను పొందేటప్పుడు తప్పు సంభవించింది.
+toast-settings-fetch-ai-providers-unconfigured-failed = అక్రమీకృత AI ప్రొవైడర్లను పొందేటప్పుడు తప్పు జరిగింది.
+toast-settings-insert-provider-credentials-failed = ప్రొవైడర్ క్రెడెన్షియల్‌లను చొప్పించడం విఫలమైంది.
+toast-settings-edit-provider-credentials-failed = ప్రొవైడర్ క్రెడెన్షియల్‌లను సవరించడం విఫలమైంది.
+toast-failed-get-database-connection = డేటాబేస్ కనెక్షన్‌ను సమకూర్చుకోలేకపోయింది.
+toast-connection-successful = కనెక్షన్ విజయవంతమైంది.
+recipe-create-failed = వంటకాన్ని సృష్టించడం విఫలమైంది. దయచేసి లాగ్‌లను తనిఖీ చేయండి.
+recipe-missing =
+    .name = పేరు లేదు
+    .ingredients = పదార్థాలు లేవు
+    .instructions = సూచనలు లేవు
+add-digitise-dialog-title = వంటకాలను డిజిటల్ రూపంలోకి మార్చండి
+add-digitise-dialog-ai-tab-placeholder = పెద్ద భాషా నమూనా (AI)ను ఉపయోగించి వంటకాలను డిజిటల్ రూపంలోకి మార్చండి.
+add-digitise-dialog-ai-tab-setup = AI సరఫరాదారును సెటప్ చేయండి
+    .description = రెసిపీ డిజిటైజేషన్, మీ రెసిపీని నిర్మిత రూపంలోకి మార్చడానికి ఒక పెద్ద భాషా నమూనాను (LLM) ఉపయోగిస్తుంది. ప్రారంభించడానికి, ఒక AI సరఫరాదారును కనెక్ట్ చేయండి.
+add-digitise-dialog-ocr-tab-description = ఆప్టికల్ క్యారెక్టర్ రికగ్నిషన్ (OCR)ను ఉపయోగించి వంటకాలను డిజిటైజ్ చేయండి.
+ai-failed-client-init = AI క్లయింట్‌ను ప్రారంభించలేకపోయింది. కాన్ఫిగర్ చేసిన AI సేవాదాతల క్రెడెన్షియల్స్‌ను ధృవీకరించండి.
+llm-model-select = ఒక మోడల్‌ను ఎంచుకోండి
+action-configure-ai-provider = AI ప్రొవైడర్‌ను కాన్ఫిగర్ చేయండి
+action-digitise = డిజిటైజ్ చేయండి
+settings-connections-ai-providers = AI కాన్ఫిగరేషన్
+    .description = మీరు ఉపయోగించాలనుకునే ప్రతి AI ప్రొవైడర్ కోసం API కీ మరియు ఎండ్‌పాయింట్‌ను నమోదు చేయండి.
+settings-connections-ai-providers-select-unconfigured = కాన్ఫిగర్ చేయని ప్రొవైడర్లు
+settings-connections-ai-providers-select-configured = కాన్ఫిగర్ చేసిన ప్రొవైడర్లు
+settings-connections-delete-provider-confirm = మీరు '{ $name }' ప్రొవైడర్‌ను తొలగించాలని నిశ్చయంగా కోరుకుంటున్నారా?
+apply-for-all-users = అన్ని వినియోగదారులకు దరఖాస్తు చేయండి
+    .description-ai-providers = అన్ని వినియోగదారులకు కాన్ఫిగర్ చేసిన అన్ని ప్రొవైడర్‌ల అదే క్రెడెన్షియల్స్‌ను ఉపయోగించండి.
+failed-extract-recipe-using-llm = { $llm } LLMను ఉపయోగించి రెసిపీని ఎక్స్‌ట్రాక్ట్ చేయలేకపోయింది. దయచేసి లాగ్‌లను తనిఖీ చేయండి.
+failed-fetch-user-provider = వినియోగదారు ప్రొవైడర్‌ను తీసుకోవడం విఫలమైంది.
+preparing-extraction = ఎక్స్‌ట్రాక్షన్‌ను సిద్ధం చేస్తున్నాం…
+extracting-with-llm = LLM { $model }తో సంగ్రహిస్తున్నాం…
+inserting-recipe-in-db = వంటకాన్ని సేవ్ చేస్తున్నాం…
+models-loading = మోడళ్లు లోడ్ అవుతున్నాయి. దయచేసి వేచి ఉండండి…
+provider-reconfigured = ప్రొవైడర్ క్రెడెన్షియల్స్ అప్‌డేట్ చేయబడ్డాయి.
+use-admin-credentials-for-providers = నిర్వాహకుడు మీ సేవా ప్రదాతల క్రెడెన్షియల్‌లను సెట్ చేశాడు.
+where-to-fetch =
+    .anthropic-credentials = API కీని రూపొందించడానికి <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic డ్యాష్‌బోర్డ్‌కు</a> వెళ్లండి.
+    .deepseek-credentials = API కీని రూపొందించడానికి <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek డ్యాష్‌బోర్డ్‌కు</a> వెళ్లండి.
+    .fireworks-credentials = API కీని రూపొందించడానికి <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks డ్యాష్‌బోర్డ్‌కు</a> వెళ్లండి.
+    .gemini-credentials = API కీని రూపొందించడానికి <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI డ్యాష్‌బోర్డ్‌కు</a> వెళ్లండి.
+    .githubcopilot-credentials = వ్యక్తిగత యాక్సెస్ టోకెన్‌ను రూపొందించడానికి మీ <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub సెట్టింగ్‌లకు</a> వెళ్లండి.
+    .ollamacloud-credentials = API కీని రూపొందించడానికి <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama డ్యాష్‌బోర్డ్‌కు</a> వెళ్లండి.
+    .openai-credentials = API కీని రూపొందించడానికి <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI డ్యాష్‌బోర్డ్‌కు</a> వెళ్లండి.
+    .together-credentials = API కీని రూపొందించడానికి <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together డ్యాష్‌బోర్డ్‌కు</a> వెళ్లండి.
+    .xai-credentials = API కీని రూపొందించడానికి <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI డ్యాష్‌బోర్డ్‌కు</a> వెళ్లండి.

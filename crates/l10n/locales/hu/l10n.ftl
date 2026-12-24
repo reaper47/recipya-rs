@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Minden recept kijelölése (kijelölési
 keyboard-shortcuts-select-range-recipes = Receptek egy tartományának kijelölése (kijelölési mód)
 translations = Fordítások
 help-improve-translations = Segítsen javítani a fordításokat.
+ai = MI
+api-key = API-kulcs
+endpoint-url = Végpont-URL
+model = Modell
+admin-only = Ez a műveletet csak a rendszergazda hajthatja végre.
+auth-api-connect-failed = Nem sikerült a hitelesítés. Ellenőrizze az URL-címet, a felhasználónevet és a jelszót.
+toast-bold-ingredients-failed = Nem sikerült beállítani a vastag hozzávalók állapotát.
+toast-user-get-owner-failed = Nem sikerült lekérdezni a felhasználó tulajdonosát.
+toast-add-provider-success = A szolgáltató sikeresen hozzáadva.
+toast-delete-provider-success = A szolgáltató törlésre került.
+toast-settings-failed-delete-provider = Nem sikerült törölni a szolgáltatót.
+toast-settings-fetch-ai-providers-configured-failed = Hiba történt a konfigurált AI-szolgáltatók lekérésekor.
+toast-settings-fetch-ai-providers-unconfigured-failed = Hiba történt az nem konfigurált MI-szolgáltatók lekérésekor.
+toast-settings-insert-provider-credentials-failed = Nem sikerült beszúrni a szolgáltató hitelesítő adatait.
+toast-settings-edit-provider-credentials-failed = Nem sikerült szerkeszteni a szolgáltató hitelesítő adatait.
+toast-failed-get-database-connection = Nem sikerült létrehozni az adatbázis-kapcsolatot.
+toast-connection-successful = A kapcsolat sikeresen létrejött.
+recipe-create-failed = Nem sikerült létrehozni a receptet. Kérjük, ellenőrizze a naplókat.
+recipe-missing =
+    .name = Hiányzó név
+    .ingredients = Hiányzó összetevők
+    .instructions = Hiányzó utasítások
+add-digitise-dialog-title = Receptek digitalizálása
+add-digitise-dialog-ai-tab-placeholder = Receptek digitalizálása egy nagy nyelvi modell (AI) segítségével.
+add-digitise-dialog-ai-tab-setup = AI-szolgáltató beállítása
+    .description = A receptek digitalizálása nagy nyelvi modellt (LLM) használ arra, hogy receptjét strukturált formátumba alakítsa. Az induláshoz kapcsoljon be egy AI-szolgáltatót.
+add-digitise-dialog-ocr-tab-description = Receptek digitalizálása optikai karakterfelismeréssel (OCR).
+ai-failed-client-init = Nem sikerült inicializálni az AI-klienset. Kérjük, ellenőrizze a konfigurált AI-szolgáltatók hitelesítő adatait.
+llm-model-select = Válasszon ki egy modellt
+action-configure-ai-provider = MI-szolgáltató konfigurálása
+action-digitise = Digitalizálás
+settings-connections-ai-providers = MI-beállítások
+    .description = Adja meg az API-kulcsot és a végpontot az Ön által használni kívánt minden MI-szolgáltatóhoz.
+settings-connections-ai-providers-select-unconfigured = Nem konfigurált szolgáltatók
+settings-connections-ai-providers-select-configured = Konfigurált szolgáltatók
+settings-connections-delete-provider-confirm = Biztosan törölni szeretné a(z) „{ $name }” szolgáltatót?
+apply-for-all-users = Alkalmazás minden felhasználóra
+    .description-ai-providers = Az összes konfigurált szolgáltató azonos hitelesítő adatainak használata minden felhasználó számára.
+failed-extract-recipe-using-llm = Nem sikerült kinyerni a receptet a(z) { $llm } LLM segítségével. Kérjük, ellenőrizze a naplókat.
+failed-fetch-user-provider = Nem sikerült lekérni a felhasználó szolgáltatóját.
+preparing-extraction = Kitermelés előkészítése…
+extracting-with-llm = Kinyerés az LLM segítségével: { $model }…
+inserting-recipe-in-db = Recept mentése…
+models-loading = Modellbetöltés folyamatban. Kérjük, várjon…
+provider-reconfigured = A szolgáltató hitelesítő adatait frissítették.
+use-admin-credentials-for-providers = A rendszergazda megadta az Ön szolgáltatóinak hitelesítő adatait.
+where-to-fetch =
+    .anthropic-credentials = Látogasson el az <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic-kezelőfelületre</a>, hogy API-kulcsot generáljon.
+    .deepseek-credentials = Látogasson el az <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek-kezelőfelületre</a>, hogy API-kulcsot generáljon.
+    .fireworks-credentials = Látogasson el az <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks-kezelőfelületre</a>, hogy API-kulcsot generáljon.
+    .gemini-credentials = Látogasson el az <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI-kezelőfelületre</a>, hogy API-kulcsot generáljon.
+    .githubcopilot-credentials = Látogasson el a <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub-beállításaihoz</a>, hogy személyes hozzáférési tokent generáljon.
+    .ollamacloud-credentials = Látogasson el az <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama-kezelőfelületre</a>, hogy API-kulcsot generáljon.
+    .openai-credentials = Látogasson el az <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI-kezelőfelületre</a>, hogy API-kulcsot generáljon.
+    .together-credentials = Látogasson el az <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together-kezelőfelületre</a>, hogy API-kulcsot generáljon.
+    .xai-credentials = Látogasson el az <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI-kezelőfelületre</a>, hogy API-kulcsot generáljon.

@@ -614,3 +614,59 @@ keyboard-shortcuts-select-all-recipes = सर्व रेसिपी नि�
 keyboard-shortcuts-select-range-recipes = रेसिपींची एक मर्यादा निवडा (निवड मोड)
 translations = अनुवाद
 help-improve-translations = अनुवाद सुधारण्यास मदत करा.
+ai = AI
+api-key = API की
+endpoint-url = एंडपॉइंट URL
+model = मॉडेल
+admin-only = ही क्रिया केवळ प्रशासकांनाच करण्याची परवानगी आहे.
+auth-api-connect-failed = प्रमाणीकरण करता आले नाही. URL, वापरकर्तानाव आणि संकेतशब्द तपासा.
+toast-bold-ingredients-failed = बोल्ड घटकांची स्थिती सेट करण्यात अपयश आले.
+toast-user-get-owner-failed = वापरकर्त्याचा मालक मिळवण्यात अपयश आले.
+toast-add-provider-success = प्रदाता यशस्वीपणे जोडला गेला आहे.
+toast-delete-provider-success = प्रदाता हटवण्यात आला आहे.
+toast-settings-failed-delete-provider = प्रदाता हटवण्यात अपयश झाले.
+toast-settings-fetch-ai-providers-configured-failed = संरचित AI प्रदाते मिळवताना त्रुटी झाली.
+toast-settings-fetch-ai-providers-unconfigured-failed = अनकॉन्फिगर केलेले AI प्रदाते मिळवताना त्रुटी झाली.
+toast-settings-insert-provider-credentials-failed = प्रदाता क्रेडेंशियल्स समाविष्ट करण्यात अपयश झाले.
+toast-settings-edit-provider-credentials-failed = प्रदाता क्रेडेंशियल संपादित करने में विफलता।
+toast-failed-get-database-connection = डेटाबेस कनेक्शन प्राप्त करण्यात अपयश झाले.
+toast-connection-successful = कनेक्शन यशस्वी झाले.
+recipe-create-failed = रेसिपी तयार करण्यात अपयश आले. कृपया लॉग तपासा.
+recipe-missing =
+    .name = नाव गहली आहे
+    .ingredients = साहित्य गहली आहेत
+    .instructions = सूचना गहली आहेत
+add-digitise-dialog-title = रेसिपी डिजिटाइझ करा
+add-digitise-dialog-ai-tab-placeholder = मोठ्या भाषिक मॉडेल (AI) वापरून रेसिपी डिजिटाइझ करा.
+add-digitise-dialog-ai-tab-setup = AI प्रदाता सेट अप करा
+    .description = रेसिपी डिजिटायझेशनमध्ये तुमच्या रेसिपीला संरचित स्वरूपात रूपांतरित करण्यासाठी एक मोठे भाषा मॉडेल (LLM) वापरले जाते. सुरुवात करण्यासाठी, एक AI प्रदाता कनेक्ट करा.
+add-digitise-dialog-ocr-tab-description = ऑप्टिकल कॅरेक्टर रिकग्निशन (OCR) वापरून रेसिपी डिजिटाइझ करा.
+ai-failed-client-init = AI क्लायंट इनिशियलाइझ करण्यात अपयश आले. कृपया कॉन्फिगर केलेल्या AI प्रदात्यांसाठीची क्रेडेंशियल्स तपासा.
+llm-model-select = एक मॉडेल निवडा
+action-configure-ai-provider = AI प्रदाता कॉन्फिगर करा
+action-digitise = डिजिटाइझ करा
+settings-connections-ai-providers = AI कॉन्फिगरेशन
+    .description = आप ज्या AI प्रदात्यांचा वापर करू इच्छिता त्यांच्यासाठी API की आणि एंडपॉइंट प्रविष्ट करा.
+settings-connections-ai-providers-select-unconfigured = कॉन्फिगर न केलेले प्रदाते
+settings-connections-ai-providers-select-configured = कॉन्फिगर केलेले प्रदाते
+settings-connections-delete-provider-confirm = का तुम्हाला खात्री आहे की तुम्ही '{ $name }' प्रोव्हायडर हटवायचा आहे?
+apply-for-all-users = सर्व वापरकर्त्यांसाठी अर्ज करा
+    .description-ai-providers = सर्व वापरकर्त्यांसाठी सर्व कॉन्फिगर केलेल्या प्रदात्यांची तीच क्रेडेंशियल्स वापरा.
+failed-extract-recipe-using-llm = { $llm } LLM वापरून रेसिपी एक्सट्रॅक्ट करण्यात अपयश आले. कृपया लॉग तपासा.
+failed-fetch-user-provider = वापरकर्त्याचा प्रदाता मिळवताना अपयश आले.
+preparing-extraction = निष्कर्षण तयार करत आहे…
+extracting-with-llm = LLM { $model } वापरून निष्कर्षण करत आहे…
+inserting-recipe-in-db = रेसिपी सेव होत आहे…
+models-loading = मॉडेल्स लोड होत आहेत. कृपया थोडी वाट पाहा…
+provider-reconfigured = प्रदाताची क्रेडेंशियल्स अद्ययावत करण्यात आली आहेत.
+use-admin-credentials-for-providers = प्रशासकाने तुमच्या प्रदात्यांसाठी प्रमाणपत्रे सेट केली आहेत.
+where-to-fetch =
+    .anthropic-credentials = API की तयार करण्यासाठी <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic डॅशबोर्ड</a> भेट द्या.
+    .deepseek-credentials = API की तयार करण्यासाठी <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek डॅशबोर्ड</a> भेट द्या.
+    .fireworks-credentials = API की तयार करण्यासाठी <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks डॅशबोर्ड</a> भेट द्या.
+    .gemini-credentials = API की तयार करण्यासाठी <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI डॅशबोर्ड</a> भेट द्या.
+    .githubcopilot-credentials = वैयक्तिक अॅक्सेस टोकन तयार करण्यासाठी आपल्या <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub सेटिंग्ज</a> भेट द्या.
+    .ollamacloud-credentials = API की तयार करण्यासाठी <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama डॅशबोर्ड</a> भेट द्या.
+    .openai-credentials = API की तयार करण्यासाठी <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI डॅशबोर्ड</a> भेट द्या.
+    .together-credentials = API की तयार करण्यासाठी <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together डॅशबोर्ड</a> भेट द्या.
+    .xai-credentials = API की तयार करण्यासाठी <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI डॅशबोर्ड</a> भेट द्या.

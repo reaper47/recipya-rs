@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Ընտրել բոլոր բաղադրատ
 keyboard-shortcuts-select-range-recipes = Ընտրեք բաղադրատոմսերի մի հատված (ընտրության ռեժիմ)
 translations = Թարգմանություններ
 help-improve-translations = Օգնեք բարելավել թարգմանությունները։
+ai = Արհեստական բանականություն
+api-key = API բանալի
+endpoint-url = Էնդպոյնթի URL-ը
+model = Մոդել
+admin-only = Գործողությունը թույլատրված է միայն վարչական կողմի կողմից։
+auth-api-connect-failed = Չհաջողվեց հաստատել նույնականացումը։ Ստուգեք URL-ը, օգտանունը և գաղտնաբառը։
+toast-bold-ingredients-failed = Չհաջողվեց սահմանել հաստ բաղադրիչների վիճակը։
+toast-user-get-owner-failed = Չհաջողվեց ստանալ օգտատիրոջ սեփականատիրոջ տեղեկությունը։
+toast-add-provider-success = Պրովայդերը հաջողությամբ ավելացվել է։
+toast-delete-provider-success = Պրովայդերը հեռացվել է։
+toast-settings-failed-delete-provider = Չհաջողվեց ջնջել մատակարարին։
+toast-settings-fetch-ai-providers-configured-failed = Սխալ՝ կարգավորված AI մատակարարները բերելիս։
+toast-settings-fetch-ai-providers-unconfigured-failed = Սխալ՝ անկարգավորված AI մատակարարները բերելիս։
+toast-settings-insert-provider-credentials-failed = Չհաջողվեց տեղադրել մատակարարի հավատարմագրերը։
+toast-settings-edit-provider-credentials-failed = Չհաջողվեց խմբագրել մատակարարի հավատարմագրերը։
+toast-failed-get-database-connection = Չհաջողվեց ստանալ տվյալների բազայի կապը։
+toast-connection-successful = Կապը հաջողությամբ հաստատվեց։
+recipe-create-failed = Չհաջողվեց ստեղծել բաղադրատոմսը։ Խնդրում ենք ստուգել լոգերը։
+recipe-missing =
+    .name = Անունը բացակայում է
+    .ingredients = Բաղադրիչները բացակայում են
+    .instructions = Հրահանգները բացակայում են
+add-digitise-dialog-title = Ռեցեպտները թվայնացնել
+add-digitise-dialog-ai-tab-placeholder = Ռեցեպտները թվայնացրեք մեծ լեզվական մոդելի (AI) միջոցով։
+add-digitise-dialog-ai-tab-setup = Կարգավորել AI մատակարար
+    .description = Բաղադրատոմսերի թվայնացումը օգտագործում է լեզվական մեծ մոդել (LLM)՝ ձեր բաղադրատոմսը կառուցակարգված ձևաչափի վերածելու համար։ Սկսելու համար կապեք AI մատակարար։
+add-digitise-dialog-ocr-tab-description = Ռեցեպտները թվայնացրեք տեսողական տառատեսության ճանաչման (OCR) միջոցով։
+ai-failed-client-init = Չհաջողվեց նախաձեռնել AI հաճախորդը։ Խնդրում ենք ստուգել կարգավորված AI մատակարարների հավատարմագրերը։
+llm-model-select = Ընտրեք մոդել
+action-configure-ai-provider = Կարգավորել արհեստական բանականության մատակարարին
+action-digitise = Թվայնացնել
+settings-connections-ai-providers = ԿՏ համակարգում
+    .description = Մուտքագրեք API բանալին և կետային կետը յուրաքանչյուր այն ԿՏ մատակարարի համար, որը ցանկանում եք օգտագործել։
+settings-connections-ai-providers-select-unconfigured = Չկարգավորված մատակարարներ
+settings-connections-ai-providers-select-configured = Կարգավորված մատակարարները
+settings-connections-delete-provider-confirm = Դուք վստահ ե՞ք, որ ցանկանում եք ջնջել «{ $name }» մատակարարը։
+apply-for-all-users = Կիրառել բոլոր օգտատերերի համար
+    .description-ai-providers = Բոլոր օգտատերերի համար օգտագործել բոլոր կարգավորված մատակարարների նույն հավատարմագրերը։
+failed-extract-recipe-using-llm = Չհաջողվեց դուրս բերել բաղադրատոմսը՝ օգտագործելով { $llm } LLM-ը։ Խնդրում ենք ստուգել լոգերը։
+failed-fetch-user-provider = Չհաջողվեց ստանալ օգտատիրոջ մատակարարին։
+preparing-extraction = Պատրաստվում ենք արտահանմանը…
+extracting-with-llm = Դուրսբերում LLM-ով՝ { $model }…
+inserting-recipe-in-db = Բաղադրատոմսը պահպանվում է…
+models-loading = Մոդելները բեռնվում են։ Խնդրում ենք սպասել…
+provider-reconfigured = Պրովայդերի հավատարմագրերը թարմացվել են։
+use-admin-credentials-for-providers = Կառավարիչը սահմանել է ձեր մատակարարների հավատարմագրերը։
+where-to-fetch =
+    .anthropic-credentials = Այցելեք <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic-ի վահանակ</a>՝ API բանալի ստեղծելու համար։
+    .deepseek-credentials = Այցելեք <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek-ի վահանակ</a>՝ API բանալի ստեղծելու համար։
+    .fireworks-credentials = Այցելեք <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks-ի վահանակ</a>՝ API բանալի ստեղծելու համար։
+    .gemini-credentials = Այցելեք <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI-ի վահանակ</a>՝ API բանալի ստեղծելու համար։
+    .githubcopilot-credentials = Այցելեք ձեր <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub-ի կարգավորումները</a>՝ անձնական մուտքի թոքեն ստեղծելու համար։
+    .ollamacloud-credentials = Այցելեք <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama-ի վահանակ</a>՝ API բանալի ստեղծելու համար։
+    .openai-credentials = Այցելեք <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI-ի վահանակ</a>՝ API բանալի ստեղծելու համար։
+    .together-credentials = Այցելեք <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together-ի վահանակ</a>՝ API բանալի ստեղծելու համար։
+    .xai-credentials = Այցելեք <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI-ի վահանակ</a>՝ API բանալի ստեղծելու համար։

@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Khetha liresepe tsohle (mokhoa o khethil
 keyboard-shortcuts-select-range-recipes = Khetha karolo ea liresepe (mokhoa oa ho khetha)
 translations = Liphetolelo
 help-improve-translations = Thusa ho ntlafatsa liphetolelo.
+ai = AI
+api-key = Lebitso la API
+endpoint-url = URL ea endpoint
+model = Mmotla
+admin-only = Tšebetso e lumelloa feela ke motsamaisi.
+auth-api-connect-failed = Ha ho khonehe ho netefatsa boitsebiso. Hlahloba URL, lebitso la mosebelisi le phasewete.
+toast-bold-ingredients-failed = Ho hlolehile ho beha boemo ba metsoako e tiileng.
+toast-user-get-owner-failed = Ha ho ka kgoneha ho fumana mong’a mosebedisi.
+toast-add-provider-success = Moetsi o kentsoe ka katleho.
+toast-delete-provider-success = Moetsi o felisitsoe.
+toast-settings-failed-delete-provider = Ho hloleha ho hlakola mofani.
+toast-settings-fetch-ai-providers-configured-failed = Ho hloleha ho fumana dibopi tsa AI tse hlophisitsweng.
+toast-settings-fetch-ai-providers-unconfigured-failed = Ho hlobolohile ha ho fumanoa dibokedi tsa AI tse sa hlophiswang.
+toast-settings-insert-provider-credentials-failed = Ho hloleha ho kenya boitsebiso ba phihlello ba mofani.
+toast-settings-edit-provider-credentials-failed = Ho hloleha ho hlophisa ditshwantsho tsa mofani.
+toast-failed-get-database-connection = Ho hloleha ho fumana khokahano ya polokelo ya dintlha.
+toast-connection-successful = Khokahano e atlehile.
+recipe-create-failed = Ho hlolehile ho theha resepe. Ka kopo hlahloba lilo.
+recipe-missing =
+    .name = Lebitso ha lea teng
+    .ingredients = Metsoako ha ea teng
+    .instructions = Litaelo ha lia teng
+add-digitise-dialog-title = Fetola liresepe hore e be tsa dijithale
+add-digitise-dialog-ai-tab-placeholder = Fetola liresepe hore e be dijithale ka ho sebelisa mohlala o moholo oa puo (AI).
+add-digitise-dialog-ai-tab-setup = Etsa tlhophiso ea mofani oa AI
+    .description = Ho fetola resepe hore e be dijithale ho sebelisa mohlala o moholo oa puo (LLM) ho fetola resepe ea hao hore e be sebopeho se hlophisitsoeng. Ho qala, hokahanya mofani oa AI.
+add-digitise-dialog-ocr-tab-description = Fetola liresepe hore e be digital ka ho sebelisa ho bala litlhaku ka botsona (OCR).
+ai-failed-client-init = Ho hloleha ho qala moreki oa AI. Ka kopo netefatsa boitsebiso ba ho kena ba bafani ba AI ba hlophisitsoeng.
+llm-model-select = Khetha mohlala
+action-configure-ai-provider = Hlophisa mofani oa AI
+action-digitise = Fetola hore e be dijithale
+settings-connections-ai-providers = Taolo ea AI
+    .description = Kenya letlole la API le endpoint ea mofani ka mong oa AI eo u batlang ho o sebelisa.
+settings-connections-ai-providers-select-unconfigured = Bafani ba sa hlophiswang
+settings-connections-ai-providers-select-configured = Ba fana ba hlophisitsoeng
+settings-connections-delete-provider-confirm = Na u tiile hore u batla ho hlakola mofani oa '{ $name }'?
+apply-for-all-users = Kenya bakeng sa basebelisi bohle
+    .description-ai-providers = Sebelisa boitsebiso bo tšoanang ba basebetsi bohle ba hlophisitsoeng bakeng sa basebelisi bohle.
+failed-extract-recipe-using-llm = Ho hlolehile ho ntša resepe ka ho sebelisa LLM ea { $llm }. Ka kopo hlahloba liloje.
+failed-fetch-user-provider = Ho hloleha ho fumana mofani oa mosebelisi.
+preparing-extraction = Ho lokisetsa ho ntša…
+extracting-with-llm = Ho ntša ka LLM { $model }…
+inserting-recipe-in-db = Ho boloka resepe…
+models-loading = Mehlodi e ntse e jarisoa. Ka kopo ema…
+provider-reconfigured = Boitsebiso ba mofani bo nchafalitsoe.
+use-admin-credentials-for-providers = Motsamaisi o behile boitsebiso ba ho kena bakeng sa bafani ba hao.
+where-to-fetch =
+    .anthropic-credentials = Etela <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">lekhabinamo la Anthropic</a> ho hlahisa thakholo ea API.
+    .deepseek-credentials = Etela <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">lekhabinamo la DeepSeek</a> ho hlahisa thakholo ea API.
+    .fireworks-credentials = Etela <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">lekhabinamo la Fireworks</a> ho hlahisa thakholo ea API.
+    .gemini-credentials = Etela <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">lekhabinamo la Google AI</a> ho hlahisa thakholo ea API.
+    .githubcopilot-credentials = Etela <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">litlhophiso tsa GitHub</a> ho hlahisa letokene la phihlello ea botho.
+    .ollamacloud-credentials = Etela <a class="link" target="_blank" href="https://ollama.com/settings/keys">lekhabinamo la Ollama</a> ho hlahisa thakholo ea API.
+    .openai-credentials = Etela <a class="link" target="_blank" href="https://platform.openai.com/api-keys">lekhabinamo la OpenAI</a> ho hlahisa thakholo ea API.
+    .together-credentials = Etela <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">lekhabinamo la Together</a> ho hlahisa thakholo ea API.
+    .xai-credentials = Etela <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">lekhabinamo la xAI</a> ho hlahisa thakholo ea API.

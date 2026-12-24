@@ -614,3 +614,59 @@ keyboard-shortcuts-select-all-recipes = ជ្រើសរើសរូបមន�
 keyboard-shortcuts-select-range-recipes = ជ្រើសរើសជួរនៃរូបមន្ត (របៀបជ្រើសរើស)
 translations = ការបកប្រែ
 help-improve-translations = ជួយកែលម្អការបកប្រែ។
+ai = បញ្ញាសិប្បនិម្មិត
+api-key = គន្លឹះ API
+endpoint-url = URL ចុងបញ្ចប់
+model = ម៉ូដែល
+admin-only = ប្រតិបត្តិការនេះត្រូវបានអនុញ្ញាតឱ្យអ្នកគ្រប់គ្រងប៉ុណ្ណោះ។
+auth-api-connect-failed = មិនអាចផ្ទៀងផ្ទាត់អត្តសញ្ញាណបានទេ។ សូមពិនិត្យមើល URL ឈ្មោះប្រើប្រាស់ និងពាក្យសម្ងាត់។
+toast-bold-ingredients-failed = មិនអាចកំណត់ស្ថានភាពគ្រឿងផ្សំបានប៉ុន្តានោះទេ។
+toast-user-get-owner-failed = មិនអាចទាញយកម្ចាស់របស់អ្នកប្រើបានទេ។
+toast-add-provider-success = ប្រទានករត្រូវបានបន្ថែមដោយជោគជ័យ។
+toast-delete-provider-success = អ្នកផ្តល់សេវាត្រូវបានលុបចេញហើយ។
+toast-settings-failed-delete-provider = មិនអាចលុបប្រទានករបានទេ។
+toast-settings-fetch-ai-providers-configured-failed = មានកំហុសក្នុងការទាញយកអ្នកផ្តល់សេវា AI ដែលបានកំណត់។
+toast-settings-fetch-ai-providers-unconfigured-failed = មានកំហុសពេលទាញយកប្រទានករ AI ដែលមិនទាន់កំណត់។
+toast-settings-insert-provider-credentials-failed = មិនអាចបញ្ចូលព័ត៌មានសម្ងាត់របស់អ្នកផ្តល់សេវាបានទេ។
+toast-settings-edit-provider-credentials-failed = មិនអាចកែសម្រួលព័ត៌មានសម្ងាត់របស់អ្នកផ្តល់សេវាបានទេ។
+toast-failed-get-database-connection = មិនអាចទទួលបានការតភ្ជាប់មូលដ្ឋានទិន្នន័យបានទេ។
+toast-connection-successful = តភ្ជាប់ដោយជោគជ័យ។
+recipe-create-failed = មិនអាចបង្កើតរូបមន្តបានទេ។ សូមពិនិត្យមើលកំណត់ហេតុ។
+recipe-missing =
+    .name = ឈ្មោះខ្វះ
+    .ingredients = គ្រឿងផ្សំខ្វះ
+    .instructions = ការណែនាំខ្វះ
+add-digitise-dialog-title = ធ្វើរូបមន្តឱ្យទៅជាទម្រង់ឌីជីថល
+add-digitise-dialog-ai-tab-placeholder = ធ្វើឱ្យមានទម្រង់ឌីជីថលនូវកូសម្រាប់ដោយប្រើម៉ូដែលភាសាធំ (AI)។
+add-digitise-dialog-ai-tab-setup = កំណត់ប្រតិបត្តិករ AI
+    .description = ការធ្វើឱ្យប្រឡូកទៅជាទិន្នន័យឌីជីថលប្រើម៉ូដែលភាសាធំ (LLM) ដើម្បីបំលែងប្រឡូករបស់អ្នកទៅជារូបភាពរចនាសម្ព័ន្ធ។ ដើម្បីចាប់ផ្តើម សូមភ្ជាប់ប្រតិបត្តិករ AI។
+add-digitise-dialog-ocr-tab-description = ធ្វើឱ្យរូបភាពនៃកូនកាត់ប្រែក្លាយជាអត្ថបទដោយប្រើបច្ចេកវិទ្យាសម្គាល់អក្សរតាមរូបភាព (OCR)។
+ai-failed-client-init = មិនអាចចាប់ផ្តើមកម្មវិធីផ្តល់សេវា AI បានទេ។ សូមផ្ទៀងផ្ទាត់ព័ត៌មានសម្ងាត់សម្រាប់ប្រទានករ AI ដែលបានកំណត់។
+llm-model-select = ជ្រើសរើសម៉ូដែល
+action-configure-ai-provider = កំណត់រចនាសម្ព័ន្ធប្រទានករ AI
+action-digitise = ធ្វើឱ្យទៅជាទម្រង់ឌីជីថល
+settings-connections-ai-providers = ការកំណត់ AI
+    .description = បញ្ចូលគន្លឹះ API និងចុងបញ្ចប់សម្រាប់ប្រទេសផ្តល់សេវា AI មួយៗដែលអ្នកចង់ប្រើ។
+settings-connections-ai-providers-select-unconfigured = អ្នកផ្តល់សេវាដែលមិនទាន់កំណត់
+settings-connections-ai-providers-select-configured = ប្រទានករដែលបានកំណត់
+settings-connections-delete-provider-confirm = តើអ្នកប្រាកដថាចង់លុបប្រទានករ «{ $name }» ឬ?
+apply-for-all-users = អនុវត្តចំពោះអ្នកប្រើប្រាស់ទាំងអស់
+    .description-ai-providers = ប្រើស្គ្រីបត្ថកម្មដូចគ្នារបស់អ្នកផ្តល់សេវា AI ដែលបានកំណត់ទាំងអស់សម្រាប់អ្នកប្រើប្រាស់ទាំងអស់។
+failed-extract-recipe-using-llm = មិនអាចដកស្រង់រូបមន្តដោយប្រើ LLM { $llm } បានទេ។ សូមពិនិត្យមើលកំណត់ហេតុ។
+failed-fetch-user-provider = មិនអាចទាញយកប្រទានកររបស់អ្នកប្រើបានទេ។
+preparing-extraction = កំពុងត្រៀមការដកចេញ…
+extracting-with-llm = កំពុងដកស្រង់ដោយ LLM { $model }…
+inserting-recipe-in-db = កំពុងរក្សាទុករូបធ្មើ…
+models-loading = ម៉ូដែលកំពុងផ្ទុក។ សូមរង់ចាំ…
+provider-reconfigured = ព័ត៌មានសម្ងាត់របស់អ្នកផ្តល់សេវាត្រូវបានធ្វើបច្ចុប្បន្នភាពហើយ។
+use-admin-credentials-for-providers = អ្នកគ្រប់គ្រងបានកំណត់ព័ត៌មានសម្ងាត់សម្រាប់អ្នកផ្តល់សេវារបស់អ្នក។
+where-to-fetch =
+    .anthropic-credentials = ទៅកាន់ <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">ផ្ទាំងបញ្ជាការិយាល័យ Anthropic</a> ដើម្បីបង្កើតគន្លឹះ API។
+    .deepseek-credentials = ទៅកាន់ <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">ផ្ទាំងបញ្ជាការិយាល័យ DeepSeek</a> ដើម្បីបង្កើតគន្លឹះ API។
+    .fireworks-credentials = ទៅកាន់ <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">ផ្ទាំងបញ្ជាការិយាល័យ Fireworks</a> ដើម្បីបង្កើតគន្លឹះ API។
+    .gemini-credentials = ទៅកាន់ <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">ផ្ទាំងបញ្ជាការិយាល័យ Google AI</a> ដើម្បីបង្កើតគន្លឹះ API។
+    .githubcopilot-credentials = ទៅកាន់ <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">ការកំណត់ GitHub របស់អ្នក</a> ដើម្បីបង្កើតតوکنចូលប្រើបុគ្គលិក។
+    .ollamacloud-credentials = ទៅកាន់ <a class="link" target="_blank" href="https://ollama.com/settings/keys">ផ្ទាំងបញ្ជាការិយាល័យ Ollama</a> ដើម្បីបង្កើតគន្លឹះ API។
+    .openai-credentials = ទៅកាន់ <a class="link" target="_blank" href="https://platform.openai.com/api-keys">ផ្ទាំងបញ្ជាការិយាល័យ OpenAI</a> ដើម្បីបង្កើតគន្លឹះ API។
+    .together-credentials = ទៅកាន់ <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">ផ្ទាំងបញ្ជាការិយាល័យ Together</a> ដើម្បីបង្កើតគន្លឹះ API។
+    .xai-credentials = ទៅកាន់ <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">ផ្ទាំងបញ្ជាការិយាល័យ xAI</a> ដើម្បីបង្កើតគន្លឹះ API។

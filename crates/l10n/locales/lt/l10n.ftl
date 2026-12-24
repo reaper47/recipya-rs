@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Pasirinkti visus receptus (parinkimo re�
 keyboard-shortcuts-select-range-recipes = Pasirinkite receptų intervalą (parinkties režimas)
 translations = Vertimai
 help-improve-translations = Padėkite tobulinti vertimus.
+ai = Dirbtinis intelektas
+api-key = API raktas
+endpoint-url = Galinio taško URL
+model = Modelis
+admin-only = Šią operaciją gali atlikti tik administratorius.
+auth-api-connect-failed = Nepavyko atlikti autentifikavimo. Patikrinkite URL, naudotojo vardą ir slaptažodį.
+toast-bold-ingredients-failed = Nepavyko nustatyti pagrindinių ingredientų būsenos.
+toast-user-get-owner-failed = Nepavyko gauti naudotojo savininko.
+toast-add-provider-success = Teikėjas sėkmingai pridėtas.
+toast-delete-provider-success = Teikėjas buvo pašalintas.
+toast-settings-failed-delete-provider = Nepavyko ištrinti paslaugos teikėjo.
+toast-settings-fetch-ai-providers-configured-failed = Nepavyko gauti sukonfigūruotų DI paslaugų teikėjų.
+toast-settings-fetch-ai-providers-unconfigured-failed = Nepavyko gauti nekonfigūruotų DI paslaugų teikėjų.
+toast-settings-insert-provider-credentials-failed = Nepavyko įterpti paslaugos teikėjo prisijungimo duomenų.
+toast-settings-edit-provider-credentials-failed = Nepavyko redaguoti paslaugos teikėjo prisijungimo duomenų.
+toast-failed-get-database-connection = Nepavyko nustatyti ryšio su duomenų baze.
+toast-connection-successful = Jungtis sėkmingai nustatyta.
+recipe-create-failed = Nepavyko sukurti recepto. Patikrinkite žurnalus.
+recipe-missing =
+    .name = Pavadinimas nepridėtas
+    .ingredients = Ingredientai nepridėti
+    .instructions = Instrukcijos nepridėtos
+add-digitise-dialog-title = Skenuoti receptus
+add-digitise-dialog-ai-tab-placeholder = Skenuokite receptus naudodami didelį kalbos modelį (AI).
+add-digitise-dialog-ai-tab-setup = Nustatyti DI paslaugų teikėją
+    .description = Receptų skaitmeninimas naudoja didelį kalbos modelį (LLM), kad jūsų receptą paverstų struktūruota forma. Norėdami pradėti, prijunkite DI paslaugų teikėją.
+add-digitise-dialog-ocr-tab-description = Skaitmeninkite receptus taikydami optinį simbolių atpažinimą (OCR).
+ai-failed-client-init = Nepavyko inicijuoti AI kliento. Patikrinkite konfigūruotų AI paslaugų teikėjų prisijungimo duomenis.
+llm-model-select = Pasirinkite modelį
+action-configure-ai-provider = Konfigūruoti DI paslaugų teikėją
+action-digitise = Skaitmeninti
+settings-connections-ai-providers = AI konfigūracija
+    .description = Įveskite API raktą ir galinės sąsajos adresą kiekvienam naudojamam AI paslaugų teikėjui.
+settings-connections-ai-providers-select-unconfigured = Nekonfigūruoti teikėjai
+settings-connections-ai-providers-select-configured = Konfigūruoti teikėjai
+settings-connections-delete-provider-confirm = Ar tikrai norite ištrinti paslaugą „{ $name }“?
+apply-for-all-users = Taikyti visiems naudotojams
+    .description-ai-providers = Visiems naudotojams naudoti tas pačias visų sukonfigūruotų paslaugų teikėjų prisijungimo duomenis.
+failed-extract-recipe-using-llm = Nepavyko išgauti recepto naudojant { $llm } LLM. Patikrinkite žurnalo failus.
+failed-fetch-user-provider = Nepavyko gauti naudotojo paslaugų teikėjo.
+preparing-extraction = Ruošiama ištraukimas…
+extracting-with-llm = Išgavimas naudojant LLM { $model }…
+inserting-recipe-in-db = Įrašoma receptas…
+models-loading = Modeliai kraunami. Palaukite…
+provider-reconfigured = Teikėjo prisijungimo duomenys atnaujinti.
+use-admin-credentials-for-providers = Administratorius nustatė jūsų paslaugų teikėjų prisijungimo duomenis.
+where-to-fetch =
+    .anthropic-credentials = Apsilankite <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">„Anthropic“ valdymo skydelyje</a>, kad sugeneruotumėte API raktą.
+    .deepseek-credentials = Apsilankite <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">„DeepSeek“ valdymo skydelyje</a>, kad sugeneruotumėte API raktą.
+    .fireworks-credentials = Apsilankite <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">„Fireworks“ valdymo skydelyje</a>, kad sugeneruotumėte API raktą.
+    .gemini-credentials = Apsilankite <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">„Google AI“ valdymo skydelyje</a>, kad sugeneruotumėte API raktą.
+    .githubcopilot-credentials = Apsilankite savo <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">„GitHub“ nustatymuose</a>, kad sugeneruotumėte asmeninį prieigos žetoną.
+    .ollamacloud-credentials = Apsilankite <a class="link" target="_blank" href="https://ollama.com/settings/keys">„Ollama“ valdymo skydelyje</a>, kad sugeneruotumėte API raktą.
+    .openai-credentials = Apsilankite <a class="link" target="_blank" href="https://platform.openai.com/api-keys">„OpenAI“ valdymo skydelyje</a>, kad sugeneruotumėte API raktą.
+    .together-credentials = Apsilankite <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">„Together“ valdymo skydelyje</a>, kad sugeneruotumėte API raktą.
+    .xai-credentials = Apsilankite <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">„xAI“ valdymo skydelyje</a>, kad sugeneruotumėte API raktą.

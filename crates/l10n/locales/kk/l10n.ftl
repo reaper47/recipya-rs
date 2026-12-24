@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Барлық рецепттерді та
 keyboard-shortcuts-select-range-recipes = Рецепттер ауқымын таңдау (таңдау режимі)
 translations = Аудармалар
 help-improve-translations = Аудармаларды жақсартуға көмектесіңіз.
+ai = ЖИ
+api-key = API кілтi
+endpoint-url = Эндпоинт URL-мекенжайы
+model = Модель
+admin-only = Операцияны тек әкімші ғана орындай алады.
+auth-api-connect-failed = Авторизация сәтсіз аяқталды. URL мекенжайын, пайдаланушы атын және құпиясөзді тексеріңіз.
+toast-bold-ingredients-failed = Қалың ингредиенттер күйін баптау сәтсіз аяқталды.
+toast-user-get-owner-failed = Пайдаланушының иесін алу сәтсіз аяқталды.
+toast-add-provider-success = Провайдер сәтті қосылды.
+toast-delete-provider-success = Провайдер өшірілді.
+toast-settings-failed-delete-provider = Провайдерді жою сәтсіз аяқталды.
+toast-settings-fetch-ai-providers-configured-failed = Баптаулы ЖИ провайдерлерін алу кезінде қате орын алды.
+toast-settings-fetch-ai-providers-unconfigured-failed = Баптамаған ЖИ провайдерлерін алу кезінде қате орын алды.
+toast-settings-insert-provider-credentials-failed = Провайдердің дерекқорына кіру ақпаратын енгізу сәтсіз аяқталды.
+toast-settings-edit-provider-credentials-failed = Провайдердің дерекқорына қатысты мәліметтерді өңдеу сәтсіз аяқталды.
+toast-failed-get-database-connection = Дерекқор байланысын орнату сәтсіз аяқталды.
+toast-connection-successful = Байланыс сәтті орнатылды.
+recipe-create-failed = Рецепт жасау сәтсіз аяқталды. Журналдарды тексеріңіз.
+recipe-missing =
+    .name = Аты жоқ
+    .ingredients = Құрамы жоқ
+    .instructions = Нұсқаулығы жоқ
+add-digitise-dialog-title = Рецепттерді цифрландыру
+add-digitise-dialog-ai-tab-placeholder = Рецепттерді үлкен тіл моделін (AI) пайдаланып цифрлық форматқа ауыстырыңыз.
+add-digitise-dialog-ai-tab-setup = Жасанды интеллект провайдерін баптау
+    .description = Рецепттерді цифрландыру рецептіңізді құрылымдық форматқа айналдыру үшін үлкен тіл моделін (LLM) пайдаланады. Бастау үшін жасанды интеллект провайдерін байланыстырыңыз.
+add-digitise-dialog-ocr-tab-description = Оптикалық таңба тану (OCR) технологиясын пайдаланып, рецепттерді цифрлық форматқа ауыстырыңыз.
+ai-failed-client-init = AI клиентін бастапқы күйге келтіру сәтсіз аяқталды. Баптаулы AI провайдерлері үшін анықтамалық деректерді тексеріңіз.
+llm-model-select = Модельді таңдаңыз
+action-configure-ai-provider = ЖИ провайдерін баптау
+action-digitise = Цифралау
+settings-connections-ai-providers = ЖИ баптаулары
+    .description = Қолданғыңыз келетін әрбір ЖИ провайдері үшін API кілтін және соңғы нүктені енгізіңіз.
+settings-connections-ai-providers-select-unconfigured = Конфигурацияланбаған провайдерлер
+settings-connections-ai-providers-select-configured = Баптаулы провайдерлер
+settings-connections-delete-provider-confirm = « { $name } » провайдерін өшіргіңіз келе ме?
+apply-for-all-users = Барлық пайдаланушылар үшін қолдану
+    .description-ai-providers = Барлық пайдаланушылар үшін баптаулы провайдерлердің барлық анықтамалық деректерін пайдаланыңыз.
+failed-extract-recipe-using-llm = { $llm } LLM көмегімен рецептті шығару сәтсіз аяқталды. Журналдарды тексеріңіз.
+failed-fetch-user-provider = Пайдаланушының провайдерін алу сәтсіз аяқталды.
+preparing-extraction = Экстракция дайындалып жатыр…
+extracting-with-llm = LLM арқылы шығарып алу { $model }…
+inserting-recipe-in-db = Рецепт сақталуда…
+models-loading = Модельлер жүктеліп жатыр. Күтіңіз…
+provider-reconfigured = Провайдердің дерекқоры жаңартылды.
+use-admin-credentials-for-providers = Әкімші сіздің провайдерлеріңіз үшін кіру деректерін баптады.
+where-to-fetch =
+    .anthropic-credentials = API кілтін жасау үшін <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic тақтасына</a> өтіңіз.
+    .deepseek-credentials = API кілтін жасау үшін <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek тақтасына</a> өтіңіз.
+    .fireworks-credentials = API кілтін жасау үшін <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks тақтасына</a> өтіңіз.
+    .gemini-credentials = API кілтін жасау үшін <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI тақтасына</a> өтіңіз.
+    .githubcopilot-credentials = Жеке қол жеткізу токенін жасау үшін <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub параметрлеріңізге</a> өтіңіз.
+    .ollamacloud-credentials = API кілтін жасау үшін <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama тақтасына</a> өтіңіз.
+    .openai-credentials = API кілтін жасау үшін <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI тақтасына</a> өтіңіз.
+    .together-credentials = API кілтін жасау үшін <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together тақтасына</a> өтіңіз.
+    .xai-credentials = API кілтін жасау үшін <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI тақтасына</a> өтіңіз.

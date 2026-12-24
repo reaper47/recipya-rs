@@ -299,7 +299,7 @@ manual-recipe-card-title = Manuel
 manual-recipe-card-image-alt = Skrift på et stykke papir med en traditionel pen.
 manual-recipe-card-description = Tilføj en ny opskrift ved manuelt at udfylde dens indhold.
 manual-recipe-card-fill-in = Udfyld
-scan-card-title = Scan
+scan-card-title = Digitaliser
 scan-card-image-alt = En mobiltelefon, der bruges som kamera.
 scan-card-description = Upload billedfilerne eller PDF-filen med den opskrift, du vil tilføje, eller tag et billede med din enheds kamera.
 scan-card-dialog-title = Scan opskrift
@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Vælg alle opskrifter (vælgemåde)
 keyboard-shortcuts-select-range-recipes = Vælg et interval af opskrifter (vælgemåde)
 translations = Oversættelser
 help-improve-translations = Hjælp med at forbedre oversættelser.
+ai = AI
+api-key = API-nøgle
+endpoint-url = Endpoint-URL
+model = Model
+admin-only = Operationen må kun udføres af administratoren.
+auth-api-connect-failed = Det lykkedes ikke at autentificere. Kontroller URL-adressen, brugernavnet og adgangskoden.
+toast-bold-ingredients-failed = Det lykkedes ikke at indstille tilstanden for fede ingredienser.
+toast-user-get-owner-failed = Det lykkedes ikke at hente brugerens ejer.
+toast-add-provider-success = Leverandøren er blevet tilføjet med succes.
+toast-delete-provider-success = Udbyderen er blevet slettet.
+toast-settings-failed-delete-provider = Det lykkedes ikke at slette udbyderen.
+toast-settings-fetch-ai-providers-configured-failed = Der opstod en fejl ved hentning af konfigurerede AI-udbydere.
+toast-settings-fetch-ai-providers-unconfigured-failed = Fejl ved hentning af ukonfigurerede AI-udbydere.
+toast-settings-insert-provider-credentials-failed = Det lykkedes ikke at indsætte udbyderoplysninger.
+toast-settings-edit-provider-credentials-failed = Det lykkedes ikke at redigere udbyderoplysninger.
+toast-failed-get-database-connection = Det lykkedes ikke at etablere en databaseforbindelse.
+toast-connection-successful = Forbindelsen blev oprettet.
+recipe-create-failed = Det lykkedes ikke at oprette opskriften. Kontroller logfilerne.
+recipe-missing =
+    .name = Manglende navn
+    .ingredients = Manglende ingredienser
+    .instructions = Manglende anvisninger
+add-digitise-dialog-title = Digitaliser opskrifter
+add-digitise-dialog-ai-tab-placeholder = Digitaliser opskrifter ved hjælp af en stor sprogmodel (AI).
+add-digitise-dialog-ai-tab-setup = Opret en AI-udbyder
+    .description = Opskriftsdigitalisering bruger en stor sprogmodel (LLM) til at omdanne din opskrift til et struktureret format. For at komme i gang skal du tilslutte en AI-udbyder.
+add-digitise-dialog-ocr-tab-description = Digitaliser opskrifter ved hjælp af optisk tegngenkendelse (OCR).
+ai-failed-client-init = Det lykkedes ikke at initialisere AI-klienten. Kontrollér legitimationsoplysningerne for de konfigurerede AI-udbydere.
+llm-model-select = Vælg en model
+action-configure-ai-provider = Konfigurer AI-udbyder
+action-digitise = Digitaliser
+settings-connections-ai-providers = AI-konfiguration
+    .description = Indtast API-nøglen og slutpunktet for hver AI-udbyder, du vil bruge.
+settings-connections-ai-providers-select-unconfigured = Ikke konfigurerede udbydere
+settings-connections-ai-providers-select-configured = Konfigurerede udbydere
+settings-connections-delete-provider-confirm = Er du sikker på, at du vil slette udbyderen '{ $name }'?
+apply-for-all-users = Anvend for alle brugere
+    .description-ai-providers = Brug de samme legitimationsoplysninger som alle konfigurerede udbydere for alle brugere.
+failed-extract-recipe-using-llm = Det lykkedes ikke at udtrække opskriften ved hjælp af { $llm }-LLM'en. Kontrollér logfilerne.
+failed-fetch-user-provider = Det lykkedes ikke at hente brugerens udbyder.
+preparing-extraction = Forbereder udtrækning…
+extracting-with-llm = Ekstraherer med LLM { $model }…
+inserting-recipe-in-db = Gemmer opskrift…
+models-loading = Modeller indlæses. Vent venligst…
+provider-reconfigured = Leverandøroplysninger er blevet opdateret.
+use-admin-credentials-for-providers = Administratoren har angivet legitimationsoplysningerne for dine udbydere.
+where-to-fetch =
+    .anthropic-credentials = Besøg <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic-dashboardet</a> for at generere et API-nøgle.
+    .deepseek-credentials = Besøg <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek-dashboardet</a> for at generere et API-nøgle.
+    .fireworks-credentials = Besøg <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks-dashboardet</a> for at generere et API-nøgle.
+    .gemini-credentials = Besøg <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI-dashboardet</a> for at generere et API-nøgle.
+    .githubcopilot-credentials = Besøg dine <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub-indstillinger</a> for at generere et personligt adgangstoken.
+    .ollamacloud-credentials = Besøg <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama-dashboardet</a> for at generere et API-nøgle.
+    .openai-credentials = Besøg <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI-dashboardet</a> for at generere et API-nøgle.
+    .together-credentials = Besøg <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together-dashboardet</a> for at generere et API-nøgle.
+    .xai-credentials = Besøg <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI-dashboardet</a> for at generere et API-nøgle.

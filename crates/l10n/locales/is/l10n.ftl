@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Veldu allar uppskriftir (valstilling)
 keyboard-shortcuts-select-range-recipes = Veldu svið uppskrifta (valstilling)
 translations = Þýðingar
 help-improve-translations = Hjálpaðu til við að bæta þýðingar.
+ai = Gervigreind
+api-key = API-lykill
+endpoint-url = Slóð að endapunkti
+model = Líkan
+admin-only = Aðgerðin má aðeins framkvæmd af stjórnanda.
+auth-api-connect-failed = Ekki tókst að sannreyna innskráningu. Athugaðu vefslóðina, notendanafnið og lykilorðið.
+toast-bold-ingredients-failed = Ekki tókst að stilla ástand hrísgrjóna.
+toast-user-get-owner-failed = Ekki tókst að ná eiganda notandans.
+toast-add-provider-success = Veita hefur verið bætt við með góðum árangri.
+toast-delete-provider-success = Veitandinn hefur verið eytt.
+toast-settings-failed-delete-provider = Ekki tókst að eyða veitandanum.
+toast-settings-fetch-ai-providers-configured-failed = Villa við sókn stilltra gervigreindarveita.
+toast-settings-fetch-ai-providers-unconfigured-failed = Villa við sókn óstilltra gervigreindarveita.
+toast-settings-insert-provider-credentials-failed = Ekki tókst að setja inn aðgangsupplýsingar veitanda.
+toast-settings-edit-provider-credentials-failed = Ekki tókst að breyta aðgangsupplýsingum veitanda.
+toast-failed-get-database-connection = Ekki tókst að stofna tengsl við gagnagrunn.
+toast-connection-successful = Tengingin tókst.
+recipe-create-failed = Ekki tókst að búa til uppskrift. Athugaðu skráningar.
+recipe-missing =
+    .name = Vantar nafn
+    .ingredients = Vantar hráefni
+    .instructions = Vantar leiðbeiningar
+add-digitise-dialog-title = Digitise uppskriftir
+add-digitise-dialog-ai-tab-placeholder = Stiknaðu uppskriftir með stóru mállíkani (AI).
+add-digitise-dialog-ai-tab-setup = Stilla upp gervigreindarveitanda
+    .description = Uppskriftadigitalisering notar stórt tungumálalíkan (LLM) til að umbreyta uppskriftinni þinni í skipulagt form. Til að hefja ferlið skaltu tengja gervigreindarveitanda.
+add-digitise-dialog-ocr-tab-description = Taktu upp uppskriftir með birtuskannaþekkingu (OCR).
+ai-failed-client-init = Ekki tókst að upphafa AI-þjónustuaðila. Vinsamlegast sannfestið innskráningarupplýsingar fyrir stillta AI-þjónustuaðila.
+llm-model-select = Veldu líkan
+action-configure-ai-provider = Stilla gervigreindarveitanda
+action-digitise = Stafræna
+settings-connections-ai-providers = Stillingar gervigreindarveitenda
+    .description = Sláðu inn API-lykilinn og endaþráðinn fyrir hvern gervigreindarveitanda sem þú vilt nota.
+settings-connections-ai-providers-select-unconfigured = Óstillingaðir veitendur
+settings-connections-ai-providers-select-configured = Stillaðir veitendur
+settings-connections-delete-provider-confirm = Ertu viss um að þú viljir eyða veitandanum „{ $name }“?
+apply-for-all-users = Sækja fyrir alla notendur
+    .description-ai-providers = Notaðu sömu aðgangsupplýsingar og allir stilltir veitendur fyrir alla notendur.
+failed-extract-recipe-using-llm = Ekki tókst að sækja uppskriftina með { $llm } LLM. Athugaðu skrárnar.
+failed-fetch-user-provider = Ekki tókst að sækja veitanda notandans.
+preparing-extraction = Undirbý útdrátt…
+extracting-with-llm = Útdráttur með LLM { $model }…
+inserting-recipe-in-db = Vistar uppskrift…
+models-loading = Líkön eru að hlaðast. Bíddu aðeins…
+provider-reconfigured = Auðkenningar aðgangsaðila hafa verið uppfærðar.
+use-admin-credentials-for-providers = Stjórnandinn hefur stillt innskráningargögnin fyrir veitendur þína.
+where-to-fetch =
+    .anthropic-credentials = Farðu á <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic-stýriborðið</a> til að búa til API-lykil.
+    .deepseek-credentials = Farðu á <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek-stýriborðið</a> til að búa til API-lykil.
+    .fireworks-credentials = Farðu á <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks-stýriborðið</a> til að búa til API-lykil.
+    .gemini-credentials = Farðu á <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI-stýriborðið</a> til að búa til API-lykil.
+    .githubcopilot-credentials = Farðu á <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub-stillingarnar þínar</a> til að búa til persónulegan aðgangstákn.
+    .ollamacloud-credentials = Farðu á <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama-stýriborðið</a> til að búa til API-lykil.
+    .openai-credentials = Farðu á <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI-stýriborðið</a> til að búa til API-lykil.
+    .together-credentials = Farðu á <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together-stýriborðið</a> til að búa til API-lykil.
+    .xai-credentials = Farðu á <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI-stýriborðið</a> til að búa til API-lykil.

@@ -614,3 +614,59 @@ keyboard-shortcuts-select-all-recipes = Kōwhiria ngā pīnake katoa (aratau kō
 keyboard-shortcuts-select-range-recipes = Kōwhiria tētahi awhe o ngā reipea (aratau kōwhiri)
 translations = Ngā whakamāoritanga
 help-improve-translations = Awhina ki te whakapai ake i ngā whakamāoritanga.
+ai = AI
+api-key = Matua API
+endpoint-url = Wāhitau URL pito
+model = Tauira
+admin-only = Kāore e whakaaetia te mahi tēnei, hāunga te kaiwhakahaere.
+auth-api-connect-failed = Kāore i taea te whakaū. Tirohia te URL, te ingoa kaiwhakamahi me te kupuhipa.
+toast-bold-ingredients-failed = I hinga te whakarite i te āhua o ngā kai matua.
+toast-user-get-owner-failed = I hinga te whiwhi i te rangatira o te kaiwhakamahi.
+toast-add-provider-success = Kua tāpirihia te kaiwhakarato me te angitu.
+toast-delete-provider-success = Kua mukua te kaiwhakarato.
+toast-settings-failed-delete-provider = I kore i taea te whakakore i te kaiwhakarato.
+toast-settings-fetch-ai-providers-configured-failed = Hapa i te whiwhi i ngā kaiwhakarato AI kua whirihorahia.
+toast-settings-fetch-ai-providers-unconfigured-failed = Hapa i te tiki i ngā kaiwhakarato AI kāore anō kia whirihorahia.
+toast-settings-insert-provider-credentials-failed = Kāore i taea te tāpiri i ngā taunakitanga o te kaiwhakarato.
+toast-settings-edit-provider-credentials-failed = Kāore i taea te whakatika i ngā tikanga whakauru a te kaiwhakarato.
+toast-failed-get-database-connection = Kāore i taea te whiwhi hononga pātengi raraunga.
+toast-connection-successful = Kua angitu te hononga.
+recipe-create-failed = Kāore i taea te waihanga i te reipea. Tirohia ngā rōhaina.
+recipe-missing =
+    .name = Kua ngaro te ingoa
+    .ingredients = Kua ngaro ngā kai
+    .instructions = Kua ngaro ngā tohutohu
+add-digitise-dialog-title = Whakaputa pūkenga hei tuhinga matihiko
+add-digitise-dialog-ai-tab-placeholder = Whakaputa pūāhua kai mā te whakamahi i tētahi tauira reo nui (AI).
+add-digitise-dialog-ai-tab-setup = Whakaritea tētahi kaiwhakarato AI
+    .description = Ka whakamahi te whakamāori pākete i tētahi tauira kupu nui (LLM) hei huri i tō pākete ki tētahi hanganga whakaritea. Kia tīmata ai, honoia tētahi kaiwhakarato AI.
+add-digitise-dialog-ocr-tab-description = Whakaputa pākore mā te whakamahi i te tautohu pūāhua ā-whatu (OCR).
+ai-failed-client-init = Kāore i taea te tīmata i te kiritaki AI. Tēnā, whakaūngia ngā tūmau mō ngā kaiwhakarato AI kua whirihorahia.
+llm-model-select = Kōwhiria tētahi tauira
+action-configure-ai-provider = Tautuhia te kaiwhakarato AI
+action-digitise = Whakaputa matihiko
+settings-connections-ai-providers = Tautuhinga AI
+    .description = Tāpirihia te kī API me te pūtata mō ia kaiwhakarato AI ka hiahia koe ki te whakamahi.
+settings-connections-ai-providers-select-unconfigured = Ngā kaiwhakarato kāore anō kia whirihoratia
+settings-connections-ai-providers-select-configured = Ngā kaiwhakarato kua whirihorahia
+settings-connections-delete-provider-confirm = Kei te tino hiahia koe ki te mukua te kaiwhakarato '{ $name }'?
+apply-for-all-users = Whakamātauria mō ngā kaiwhakamahi katoa
+    .description-ai-providers = Whakamahia ngā taunakitanga ōrite o ngā kaiwhakarato katoa kua whirihoratia mō ngā kaiwhakamahi katoa.
+failed-extract-recipe-using-llm = Kāore i taea te tango i te reipea mā te LLM { $llm }. Tirohia ngā rīhi.
+failed-fetch-user-provider = Kāore i taea te tiki i te kaiwhakarato o te kaiwhakamahi.
+preparing-extraction = Kei te whakarite i te tango…
+extracting-with-llm = Kei te tango mā te LLM { $model }…
+inserting-recipe-in-db = Kei te penapena i te reipea…
+models-loading = Kei te utaina ngā tauira. Tēnā, tatari…
+provider-reconfigured = Kua whakahoutia ngā taunakitanga kaituku.
+use-admin-credentials-for-providers = Kua tautuhia e te kaiwhakahaere ngā tūmahi mō āu kaiwhakarato.
+where-to-fetch =
+    .anthropic-credentials = Haere ki te <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">papa mahi Anthropic</a> hei hanga i tētahi kī API.
+    .deepseek-credentials = Haere ki te <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">papa mahi DeepSeek</a> hei hanga i tētahi kī API.
+    .fireworks-credentials = Haere ki te <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">papa mahi Fireworks</a> hei hanga i tētahi kī API.
+    .gemini-credentials = Haere ki te <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">papa mahi Google AI</a> hei hanga i tētahi kī API.
+    .githubcopilot-credentials = Haere ki ō <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">tātai GitHub</a> hei hanga i tētahi tohu urunga whaiaro.
+    .ollamacloud-credentials = Haere ki te <a class="link" target="_blank" href="https://ollama.com/settings/keys">papa mahi Ollama</a> hei hanga i tētahi kī API.
+    .openai-credentials = Haere ki te <a class="link" target="_blank" href="https://platform.openai.com/api-keys">papa mahi OpenAI</a> hei hanga i tētahi kī API.
+    .together-credentials = Haere ki te <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">papa mahi Together</a> hei hanga i tētahi kī API.
+    .xai-credentials = Haere ki te <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">papa mahi xAI</a> hei hanga i tētahi kī API.

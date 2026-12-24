@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Vybrat všechny recepty (režim výběru
 keyboard-shortcuts-select-range-recipes = Vyberte rozsah receptů (režim výběru)
 translations = Překlady
 help-improve-translations = Pomozte nám zlepšit překlady.
+ai = Umělá inteligence
+api-key = Klíč API
+endpoint-url = Adresa koncového bodu
+model = Model
+admin-only = Operaci smí provádět pouze správce.
+auth-api-connect-failed = Nepodařilo se ověřit. Zkontrolujte adresu URL, uživatelské jméno a heslo.
+toast-bold-ingredients-failed = Nepodařilo se nastavit stav tučných přísad.
+toast-user-get-owner-failed = Nepodařilo se získat vlastníka uživatele.
+toast-add-provider-success = Poskytovatel byl úspěšně přidán.
+toast-delete-provider-success = Poskytovatel byl odstraněn.
+toast-settings-failed-delete-provider = Nepodařilo se odebrat poskytovatele.
+toast-settings-fetch-ai-providers-configured-failed = Chyba při načítávání nakonfigurovaných poskytovatelů AI.
+toast-settings-fetch-ai-providers-unconfigured-failed = Chyba při načítávání nekonfigurovaných poskytovatelů AI.
+toast-settings-insert-provider-credentials-failed = Vložení přihlašovacích údajů poskytovatele se nezdařilo.
+toast-settings-edit-provider-credentials-failed = Nepodařilo se upravit přihlašovací údaje poskytovatele.
+toast-failed-get-database-connection = Nepodařilo se navázat spojení s databází.
+toast-connection-successful = Připojení bylo úspěšné.
+recipe-create-failed = Nepodařilo se vytvořit recept. Zkontrolujte prosím protokoly.
+recipe-missing =
+    .name = Chybí název
+    .ingredients = Chybí přísady
+    .instructions = Chybí pokyny
+add-digitise-dialog-title = Digitalizovat recepty
+add-digitise-dialog-ai-tab-placeholder = Digitalizujte recepty pomocí velkého jazykového modelu (AI).
+add-digitise-dialog-ai-tab-setup = Nastavit poskytovatele AI
+    .description = Digitalizace receptů využívá velký jazykový model (LLM) k převodu vašeho receptu do strukturovaného formátu. Chcete-li začít, propojte poskytovatele AI.
+add-digitise-dialog-ocr-tab-description = Digitalizujte recepty pomocí rozpoznávání znaků pomocí optického skenování (OCR).
+ai-failed-client-init = Nepodařilo se inicializovat klienta AI. Zkontrolujte přihlašovací údaje nakonfigurovaných poskytovatelů AI.
+llm-model-select = Vybrat model
+action-configure-ai-provider = Konfigurovat poskytovatele AI
+action-digitise = Digitalizovat
+settings-connections-ai-providers = Konfigurace AI
+    .description = Zadejte klíč API a koncový bod pro každého poskytovatele AI, kterého chcete používat.
+settings-connections-ai-providers-select-unconfigured = Nekonfigurovaní poskytovatelé
+settings-connections-ai-providers-select-configured = Konfigurovaní poskytovatelé
+settings-connections-delete-provider-confirm = Jste si jisti, že chcete odstranit poskytovatele „{ $name }“?
+apply-for-all-users = Použít pro všechny uživatele
+    .description-ai-providers = Pro všechny uživatele použijte stejné přihlašovací údaje všech nakonfigurovaných poskytovatelů.
+failed-extract-recipe-using-llm = Nepodařilo se extrahovat recept pomocí LLM { $llm }. Zkontrolujte prosím protokoly.
+failed-fetch-user-provider = Nepodařilo se načíst poskytovatele uživatele.
+preparing-extraction = Připravuje se extrakce…
+extracting-with-llm = Extrahování pomocí LLM { $model }…
+inserting-recipe-in-db = Ukládání receptu…
+models-loading = Modely se načítávají. Čekněte prosím…
+provider-reconfigured = Pověření poskytovatele byla aktualizována.
+use-admin-credentials-for-providers = Správce nastavil přihlašovací údaje pro vaše poskytovatele.
+where-to-fetch =
+    .anthropic-credentials = Navštivte <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">panel Anthropic</a> a vygenerujte si klíč API.
+    .deepseek-credentials = Navštivte <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">panel DeepSeek</a> a vygenerujte si klíč API.
+    .fireworks-credentials = Navštivte <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">panel Fireworks</a> a vygenerujte si klíč API.
+    .gemini-credentials = Navštivte <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">panel Google AI</a> a vygenerujte si klíč API.
+    .githubcopilot-credentials = Navštivte své <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">nastavení GitHubu</a> a vygenerujte si osobní přístupový token.
+    .ollamacloud-credentials = Navštivte <a class="link" target="_blank" href="https://ollama.com/settings/keys">panel Ollama</a> a vygenerujte si klíč API.
+    .openai-credentials = Navštivte <a class="link" target="_blank" href="https://platform.openai.com/api-keys">panel OpenAI</a> a vygenerujte si klíč API.
+    .together-credentials = Navštivte <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">panel Together</a> a vygenerujte si klíč API.
+    .xai-credentials = Navštivte <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">panel xAI</a> a vygenerujte si klíč API.

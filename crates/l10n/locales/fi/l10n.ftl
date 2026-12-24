@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Valitse kaikki reseptit (valintatila)
 keyboard-shortcuts-select-range-recipes = Valitse reseptien alue (valintatila)
 translations = Käännökset
 help-improve-translations = Auta parantamaan käännöksiä.
+ai = Tekoäly
+api-key = API-avain
+endpoint-url = Päätepisteen URL-osoite
+model = Malli
+admin-only = Toimintoja voivat suorittaa vain järjestelmänvalvojat.
+auth-api-connect-failed = Kirjautuminen epäonnistui. Tarkista URL-osoite, käyttäjänimi ja salasana.
+toast-bold-ingredients-failed = Ei onnistunut asettamaan ainesosien tilaa.
+toast-user-get-owner-failed = Käyttäjän omistajan noutaminen epäonnistui.
+toast-add-provider-success = Palveluntarjoaja on lisätty onnistuneesti.
+toast-delete-provider-success = Palveluntarjoaja on poistettu.
+toast-settings-failed-delete-provider = Palveluntarjoajaa ei voitu poistaa.
+toast-settings-fetch-ai-providers-configured-failed = Virhe määritettyjä tekoälypalveluntarjoajia haettaessa.
+toast-settings-fetch-ai-providers-unconfigured-failed = Virhe epäkonfiguroitujen tekoälypalveluntarjoajien noutamisessa.
+toast-settings-insert-provider-credentials-failed = Toimittajan tunnustietojen lisääminen epäonnistui.
+toast-settings-edit-provider-credentials-failed = Toimittajan tunnustietojen muokkaaminen epäonnistui.
+toast-failed-get-database-connection = Tietokantayhteyden muodostaminen epäonnistui.
+toast-connection-successful = Yhteys muodostettu onnistuneesti.
+recipe-create-failed = Reseptin luominen epäonnistui. Tarkista lokitiedostot.
+recipe-missing =
+    .name = Nimi puuttuu
+    .ingredients = Ainekset puuttuvat
+    .instructions = Ohjeet puuttuvat
+add-digitise-dialog-title = Digitalisoi reseptit
+add-digitise-dialog-ai-tab-placeholder = Digitoi reseptit suurella kielimallilla (AI).
+add-digitise-dialog-ai-tab-setup = Määritä tekoälypalveluntarjoaja
+    .description = Reseptien digitalisointi käyttää suurta kielimallia (LLM) muuntaakseen reseptisi jäsennellyksi muodoksi. Aloittaaksesi yhdistä tekoälypalveluntarjoaja.
+add-digitise-dialog-ocr-tab-description = Digitoi reseptit optisella merkkienlukulaitteella (OCR).
+ai-failed-client-init = AI-asiakasohjelman alustaminen epäonnistui. Tarkista määritettyjen AI-palveluntarjoajien tunnukset.
+llm-model-select = Valitse malli
+action-configure-ai-provider = Määritä tekoälypalveluntarjoaja
+action-digitise = Digitoi
+settings-connections-ai-providers = Tekoälyn asetukset
+    .description = Anna API-avain ja päätepiste jokaiselle käyttöösi otettavalle tekoälypalveluntarjoajalle.
+settings-connections-ai-providers-select-unconfigured = Määrittämättömät palveluntarjoajat
+settings-connections-ai-providers-select-configured = Määritetyt palveluntarjoajat
+settings-connections-delete-provider-confirm = Oletko varma, että haluat poistaa '{ $name }' -palveluntarjoajan?
+apply-for-all-users = Sovella kaikkia käyttäjiä
+    .description-ai-providers = Käytä kaikkien määritettyjen palveluntarjoajien tunnisteita kaikille käyttäjille.
+failed-extract-recipe-using-llm = Reseptiä ei voitu poimia käyttämällä { $llm } -suurta kielimallia. Tarkista lokitiedostot.
+failed-fetch-user-provider = Käyttäjän palveluntarjoajan noutaminen epäonnistui.
+preparing-extraction = Valmistellaan poimintaa…
+extracting-with-llm = Poimitaan LLM:llä { $model }…
+inserting-recipe-in-db = Tallennetaan reseptiä…
+models-loading = Malleja ladataan. Odota hetki…
+provider-reconfigured = Palveluntarjoajan tunnustiedot on päivitetty.
+use-admin-credentials-for-providers = Ylläpitäjä on määrittänyt palveluntarjoajiesi tunnukset.
+where-to-fetch =
+    .anthropic-credentials = Siirry <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic-kojelautaan</a> luodaksesi API-avaimen.
+    .deepseek-credentials = Siirry <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek-kojelautaan</a> luodaksesi API-avaimen.
+    .fireworks-credentials = Siirry <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks-kojelautaan</a> luodaksesi API-avaimen.
+    .gemini-credentials = Siirry <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI-kojelautaan</a> luodaksesi API-avaimen.
+    .githubcopilot-credentials = Siirry <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub-asetuksiisi</a> luodaksesi henkilökohtaisen käyttöoikeustokenin.
+    .ollamacloud-credentials = Siirry <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama-kojelautaan</a> luodaksesi API-avaimen.
+    .openai-credentials = Siirry <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI-kojelautaan</a> luodaksesi API-avaimen.
+    .together-credentials = Siirry <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together-kojelautaan</a> luodaksesi API-avaimen.
+    .xai-credentials = Siirry <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI-kojelautaan</a> luodaksesi API-avaimen.

@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Tüm tarifleri seç (seçim modu)
 keyboard-shortcuts-select-range-recipes = Bir tarif aralığı seçin (seçim modu)
 translations = Çeviriler
 help-improve-translations = Çevirileri geliştirmeye yardımcı olun.
+ai = Yapay Zeka
+api-key = API anahtarı
+endpoint-url = Uç Nokta URL'si
+model = Model
+admin-only = Bu işlem yalnızca yönetici tarafından gerçekleştirilebilir.
+auth-api-connect-failed = Kimlik doğrulaması yapılamadı. URL'yi, kullanıcı adını ve şifreyi kontrol edin.
+toast-bold-ingredients-failed = Kalın malzemeler durumu ayarlanamadı.
+toast-user-get-owner-failed = Kullanıcının sahibi alınamadı.
+toast-add-provider-success = Sağlayıcı başarıyla eklendi.
+toast-delete-provider-success = Sağlayıcı silindi.
+toast-settings-failed-delete-provider = Sağlayıcı silinemedi.
+toast-settings-fetch-ai-providers-configured-failed = Yapılandırılmış yapay zekâ sağlayıcıları getirilirken bir hata oluştu.
+toast-settings-fetch-ai-providers-unconfigured-failed = Yapılandırılmamış yapay zeka sağlayıcıları getirilirken bir hata oluştu.
+toast-settings-insert-provider-credentials-failed = Sağlayıcı kimlik bilgileri eklenemedi.
+toast-settings-edit-provider-credentials-failed = Sağlayıcı kimlik bilgileri düzenlenemedi.
+toast-failed-get-database-connection = Veritabanı bağlantısı kurulamadı.
+toast-connection-successful = Bağlantı başarılı.
+recipe-create-failed = Tarif oluşturulamadı. Lütfen günlükleri kontrol edin.
+recipe-missing =
+    .name = Eksik ad
+    .ingredients = Eksik malzemeler
+    .instructions = Eksik talimatlar
+add-digitise-dialog-title = Tarifleri dijitalleştir
+add-digitise-dialog-ai-tab-placeholder = Tarifleri büyük bir dil modeli (Yapay Zeka) kullanarak dijitalleştirin.
+add-digitise-dialog-ai-tab-setup = Bir yapay zekâ sağlayıcısı kurun
+    .description = Tarif dijitalleştirmesi, tarifinizi yapılandırılmış bir biçime dönüştürmek için büyük bir dil modeli (LLM) kullanır. Başlamak için bir yapay zekâ sağlayıcısı bağlayın.
+add-digitise-dialog-ocr-tab-description = Tarifleri optik karakter tanıma (OCR) kullanarak dijitalleştirin.
+ai-failed-client-init = Yapay zeka istemcisi başlatılamadı. Lütfen yapılandırılmış yapay zeka sağlayıcıları için kimlik bilgilerini doğrulayın.
+llm-model-select = Bir model seçin
+action-configure-ai-provider = Yapay zekâ sağlayıcısını yapılandır
+action-digitise = Dijitalleştir
+settings-connections-ai-providers = Yapay zeka yapılandırması
+    .description = Kullanmak istediğiniz her yapay zeka sağlayıcısı için API anahtarını ve uç noktasını girin.
+settings-connections-ai-providers-select-unconfigured = Yapılandırılmamış sağlayıcılar
+settings-connections-ai-providers-select-configured = Yapılandırılmış sağlayıcılar
+settings-connections-delete-provider-confirm = '{ $name }' sağlayıcısını silmek istediğinizden emin misiniz?
+apply-for-all-users = Tüm kullanıcılar için uygula
+    .description-ai-providers = Tüm kullanıcılar için yapılandırılmış tüm sağlayıcıların aynı kimlik bilgilerini kullanın.
+failed-extract-recipe-using-llm = { $llm } LLM kullanılarak tarif çıkarılamadı. Lütfen günlükleri kontrol edin.
+failed-fetch-user-provider = Kullanıcının sağlayıcısı alınamadı.
+preparing-extraction = Çıkarma işlemi hazırlanıyor…
+extracting-with-llm = LLM ile çıkarılıyor: { $model }…
+inserting-recipe-in-db = Tarif kaydediliyor…
+models-loading = Modeller yükleniyor. Lütfen bekleyin…
+provider-reconfigured = Sağlayıcı kimlik bilgileri güncellendi.
+use-admin-credentials-for-providers = Yönetici, sağlayıcılarınız için kimlik bilgilerini ayarladı.
+where-to-fetch =
+    .anthropic-credentials = Bir API anahtarı oluşturmak için <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic kontrol panelini</a> ziyaret edin.
+    .deepseek-credentials = Bir API anahtarı oluşturmak için <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek kontrol panelini</a> ziyaret edin.
+    .fireworks-credentials = Bir API anahtarı oluşturmak için <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks kontrol panelini</a> ziyaret edin.
+    .gemini-credentials = Bir API anahtarı oluşturmak için <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI kontrol panelini</a> ziyaret edin.
+    .githubcopilot-credentials = Bir kişisel erişim jetonu oluşturmak için <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub ayarlarınızı</a> ziyaret edin.
+    .ollamacloud-credentials = Bir API anahtarı oluşturmak için <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama kontrol panelini</a> ziyaret edin.
+    .openai-credentials = Bir API anahtarı oluşturmak için <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI kontrol panelini</a> ziyaret edin.
+    .together-credentials = Bir API anahtarı oluşturmak için <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together kontrol panelini</a> ziyaret edin.
+    .xai-credentials = Bir API anahtarı oluşturmak için <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI kontrol panelini</a> ziyaret edin.

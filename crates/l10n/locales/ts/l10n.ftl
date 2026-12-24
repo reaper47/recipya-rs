@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Khetha yonke imifino (modo yokhetha)
 keyboard-shortcuts-select-range-recipes = Khetha uluhlu lwezidlo (moodi yokukhetha)
 translations = Tlhaloso
 help-improve-translations = Hambela phambili ngokuphucula ukuhunyushwa.
+ai = AI
+api-key = Khawulo ya API
+endpoint-url = URL ya endepoyinti
+model = Model
+admin-only = Tshikelo e vundlile kuphela ngumlawuli.
+auth-api-connect-failed = Aseleleka ukuvavanya. Hlola URL, leli gama lomsebenzisi kanye negama lokugqitha.
+toast-bold-ingredients-failed = Ha ho khethekile ho seta state ya matshelo a bold.
+toast-user-get-owner-failed = A vileriwa ku thola umnikazi womsebenzisi.
+toast-add-provider-success = Mphakisi wongezwe ngempumelelo.
+toast-delete-provider-success = Mphathisi o se a hlakotile.
+toast-settings-failed-delete-provider = A vone ha ku hlakula muphayivayitha.
+toast-settings-fetch-ai-providers-configured-failed = Phoso ekuhlanguleni vathiyela va-AI vasetseleke.
+toast-settings-fetch-ai-providers-unconfigured-failed = Phoso ekuhlanguleni vathiyisi ba AI abangakaonsetiwa.
+toast-settings-insert-provider-credentials-failed = Ha ve lahlekelwa ke ho kenisa ditlaleho tsa mofani.
+toast-settings-edit-provider-credentials-failed = A vekiha e ku hlakanya datha ya mfuneko ya mfuneko.
+toast-failed-get-database-connection = A vangele swi nga thombi khonkhetano le databesi.
+toast-connection-successful = Khonkco yavulake.
+recipe-create-failed = Ha ho hlile ho aha resipi. Ndiyakutsela u hlahlobe ma-log.
+recipe-missing =
+    .name = Leha loyisiwe
+    .ingredients = Izingaletyi ezingaloyisiwe
+    .instructions = Mayelana nokwenza angaloyisiwe
+add-digitise-dialog-title = Digitisa resipe
+add-digitise-dialog-ai-tab-placeholder = Tsongela resipele u usebenzisa imodeli enkulu yolwimi (AI).
+add-digitise-dialog-ai-tab-setup = Settinga muphathi wa AI
+    .description = Ukudigitalisa resipi kusebenzisa imodeli enkulu yelimi (LLM) ukuze iguqule resipi yakho ibe yifomethi ehlelekile. Ukuze uqale, hlephelana nemuphathi wa AI.
+add-digitise-dialog-ocr-tab-description = Tsikiriza mareshi u sefela ka khuthalo ka makhala (OCR).
+ai-failed-client-init = Ho hlelele ho qalisa mubuki wa AI. Ndiya kumbulisa mananeo ayo ya maburi ya AI a setiwe.
+llm-model-select = Khetha mohlala
+action-configure-ai-provider = Settinga muphathi wa AI
+action-digitise = Digitsa
+settings-connections-ai-providers = Konfigurasi ya AI
+    .description = Faka khoyi ya API ne nendawo yokuqhubela kuye ya AI nganye oyifunayo ukuyisebenzisa.
+settings-connections-ai-providers-select-unconfigured = Bafumeli bingacacisiwanga
+settings-connections-ai-providers-select-configured = Bavikwa bakhethiwe
+settings-connections-delete-provider-confirm = U ni sure le u funa ho hlakola muphayivayitha wa '{ $name }'?
+apply-for-all-users = Sebenzela kubasebenzisi bonke
+    .description-ai-providers = Sebenzisa khredhenshale efanayo yababoneleli bonke ababekelweyo kubasebenzisi bonke.
+failed-extract-recipe-using-llm = Ha haletiwe ho hlakanya resipe hiyo LLM ya { $llm }. Ndiyakutsalela ukuba uhlole amakhonkco.
+failed-fetch-user-provider = A vekiha hi ndzandza ya muntu.
+preparing-extraction = Kuwulungela kuqala…
+extracting-with-llm = Kuqoqosha ka-LLM { $model }…
+inserting-recipe-in-db = Kuwela resipeyi…
+models-loading = Modeli a ri vulavula. Leka…
+provider-reconfigured = Dzitidzo zokhetha zomuperekedi zathithwa.
+use-admin-credentials-for-providers = Mphetho o setse ma-credentials a ma-provider akho.
+where-to-fetch =
+    .anthropic-credentials = Tlōka <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">dashboard ya Anthropic</a> ukuze ugenise khoyi ye-API.
+    .deepseek-credentials = Tlōka <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">dashboard ya DeepSeek</a> ukuze ugenise khoyi ye-API.
+    .fireworks-credentials = Tlōka <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">dashboard ya Fireworks</a> ukuze ugenise khoyi ye-API.
+    .gemini-credentials = Tlōka <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">dashboard ya Google AI</a> ukuze ugenise khoyi ye-API.
+    .githubcopilot-credentials = Tlōka <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">izilungiselelo zakho ze-GitHub</a> ukuze ugenise ithokheni lokufinyelela lomuntu siqu.
+    .ollamacloud-credentials = Tlōka <a class="link" target="_blank" href="https://ollama.com/settings/keys">dashboard ya Ollama</a> ukuze ugenise khoyi ye-API.
+    .openai-credentials = Tlōka <a class="link" target="_blank" href="https://platform.openai.com/api-keys">dashboard ya OpenAI</a> ukuze ugenise khoyi ye-API.
+    .together-credentials = Tlōka <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">dashboard ya Together</a> ukuze ugenise khoyi ye-API.
+    .xai-credentials = Tlōka <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">dashboard ya xAI</a> ukuze ugenise khoyi ye-API.

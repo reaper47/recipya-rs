@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Elektu ĉiujn receptojn (elektomodo)
 keyboard-shortcuts-select-range-recipes = Elektu gamon da receptoj (elektomodo)
 translations = Tradukoj
 help-improve-translations = Helpu plibonigi tradukojn.
+ai = AI
+api-key = API-ŝlosilo
+endpoint-url = Finpunkta URL
+model = Modelo
+admin-only = Operacio permesata nur de la administranto.
+auth-api-connect-failed = Ne eblis aŭtentikiĝi. Kontrolu la URL-on, uzantnomon kaj pasvorton.
+toast-bold-ingredients-failed = Malsukcesis agordi la staton de la grasaj ingrediencoj.
+toast-user-get-owner-failed = Malsukcesis akiri la posedanton de la uzanto.
+toast-add-provider-success = La provizanto estis sukcese aldonita.
+toast-delete-provider-success = La provizoro estis forigita.
+toast-settings-failed-delete-provider = Ne sukcesis forigi la provizanton.
+toast-settings-fetch-ai-providers-configured-failed = Eraro dum eltiro de agorditaj AI-provizantoj.
+toast-settings-fetch-ai-providers-unconfigured-failed = Eraro dum eltiro de nekonzigitaj AI-provizantoj.
+toast-settings-insert-provider-credentials-failed = Malsukcesis enmeti la provizorajn akkreditilojn.
+toast-settings-edit-provider-credentials-failed = Ne sukcesis redakti la identigilojn de la provizanto.
+toast-failed-get-database-connection = Malsukcesis akiri datumbazan konekton.
+toast-connection-successful = Konekto sukcesis.
+recipe-create-failed = Malsukcesis krei la recepton. Bonvolu kontroli la taglibrojn.
+recipe-missing =
+    .name = Mananta nomo
+    .ingredients = Manantaj ingrediencoj
+    .instructions = Manantaj instrukcioj
+add-digitise-dialog-title = Digitaligu receptojn
+add-digitise-dialog-ai-tab-placeholder = Digiĝigu receptojn per granda lingva modelo (AI).
+add-digitise-dialog-ai-tab-setup = Agordu provizanton de artefarita inteligenteco
+    .description = Digitaligo de receptoj uzas grandan lingvan modelon (LLM) por transformi vian reĉeton en strukturan formaton. Por komenci, konektu provizanton de artefarita inteligenteco.
+add-digitise-dialog-ocr-tab-description = Digiĝigu receptojn per optika signorekono (OCR).
+ai-failed-client-init = Ne sukcesis inicializi la AI-klienton. Bonvolu kontroli la identigilojn por la agorditaj AI-provizantoj.
+llm-model-select = Elektu modelon
+action-configure-ai-provider = Agordi provizanton de AI
+action-digitise = Digi
+settings-connections-ai-providers = Agordo de AI-oj
+    .description = Enigu la API-ŝlosilon kaj la finpunkton por ĉiu AI-provizanto, kiun vi volas uzi.
+settings-connections-ai-providers-select-unconfigured = Neagorditaj provizantoj
+settings-connections-ai-providers-select-configured = Konfiguritaj provizantoj
+settings-connections-delete-provider-confirm = Ĉu vi certas, ke vi volas forigi la provizanton '{ $name }'?
+apply-for-all-users = Apliku por ĉiuj uzantoj
+    .description-ai-providers = Uzadu la samajn identigilojn de ĉiuj agorditaj provizantoj por ĉiuj uzantoj.
+failed-extract-recipe-using-llm = Ne sukcesis ekstrakti la recepton per la { $llm } LLM. Bonvolu kontroli la taglibrojn.
+failed-fetch-user-provider = Ne sukcesis eltiri la provizanton de la uzanto.
+preparing-extraction = Preparante la eltiron…
+extracting-with-llm = Eltirado per LLM { $model }…
+inserting-recipe-in-db = Konservanta recepton…
+models-loading = Modeloj estas ŝargataj. Bonvolu atendi…
+provider-reconfigured = La identigiloj de la provizanto estis ĝisdatigitaj.
+use-admin-credentials-for-providers = La administranto difinis la identigilojn por viaj provizantoj.
+where-to-fetch =
+    .anthropic-credentials = Vizitu la <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic-instrumentpanelon</a> por generi API-ŝlosilon.
+    .deepseek-credentials = Vizitu la <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek-instrumentpanelon</a> por generi API-ŝlosilon.
+    .fireworks-credentials = Vizitu la <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks-instrumentpanelon</a> por generi API-ŝlosilon.
+    .gemini-credentials = Vizitu la <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI-instrumentpanelon</a> por generi API-ŝlosilon.
+    .githubcopilot-credentials = Vizitu viajn <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub-agordojn</a> por generi personan alirŝlosilon.
+    .ollamacloud-credentials = Vizitu la <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama-instrumentpanelon</a> por generi API-ŝlosilon.
+    .openai-credentials = Vizitu la <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI-instrumentpanelon</a> por generi API-ŝlosilon.
+    .together-credentials = Vizitu la <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together-instrumentpanelon</a> por generi API-ŝlosilon.
+    .xai-credentials = Vizitu la <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI-instrumentpanelon</a> por generi API-ŝlosilon.

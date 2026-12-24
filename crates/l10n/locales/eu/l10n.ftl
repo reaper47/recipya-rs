@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Hautatu errezeta guztiak (hautatzeko mod
 keyboard-shortcuts-select-range-recipes = Hautatu errezeten tartea (hautaketa-modua)
 translations = Itzulpenak
 help-improve-translations = Lagundu itzulpenak hobetzen.
+ai = IA
+api-key = API-klabea
+endpoint-url = Muturreko URLa
+model = Eredua
+admin-only = Eragiketa administratzaileak bakarrik egin dezake.
+auth-api-connect-failed = Ezin izan da autentifikatu. Egiaztatu URLa, erabiltzaile-izena eta pasahitza.
+toast-bold-ingredients-failed = Ezin izan dira osagai lodiak ezarri.
+toast-user-get-owner-failed = Ezin izan da erabiltzailearen jabea lortu.
+toast-add-provider-success = Hornitzailea arrakastaz gehitu da.
+toast-delete-provider-success = Hornitzailea ezabatu da.
+toast-settings-failed-delete-provider = Ezin izan da hornitzailea ezabatu.
+toast-settings-fetch-ai-providers-configured-failed = Akatsia konfiguratuak diren IA hornitzaileak eskuratzean.
+toast-settings-fetch-ai-providers-unconfigured-failed = Akatsia konfiguratu gabeko IA hornitzaileak eskuratzean.
+toast-settings-insert-provider-credentials-failed = Ezin izan dira hornitzailearen acreditazioak sartu.
+toast-settings-edit-provider-credentials-failed = Ezin izan dira hornitzailearen konfidentzialtasun-datuak aldatu.
+toast-failed-get-database-connection = Ezin izan da datu-baseko konexioa eskuratu.
+toast-connection-successful = Konexioa arrakastaz egina.
+recipe-create-failed = Ezin izan da errezeta sortu. Egiaztatu egunkariak.
+recipe-missing =
+    .name = Izena falta da
+    .ingredients = Osagaiak falta dira
+    .instructions = Jarraibideak falta dira
+add-digitise-dialog-title = Errezetak digitalizatu
+add-digitise-dialog-ai-tab-placeholder = Digitalizatu errezetak hizkuntza-eredu handi baten bidez (AI).
+add-digitise-dialog-ai-tab-setup = Konfiguratu AI hornitzaile bat
+    .description = Errezetaren digitalizazioak hizkuntza-eredu handi bat (LLM) erabiltzen du zure errezeta formatu egituratu bihurtzeko. Hasteko, konektatu AI hornitzaile bat.
+add-digitise-dialog-ocr-tab-description = Errezetak karaktere optikoen bidezko irakurketaren (OCR) bitartez digitalizatu.
+ai-failed-client-init = Ezin izan da AI bezeroa hasi. Egiaztatu konfiguratutako AI hornitzaileetako sartzeko datuak.
+llm-model-select = Aukeratu modelo bat
+action-configure-ai-provider = AI hornitzailea konfiguratu
+action-digitise = Digitalizatu
+settings-connections-ai-providers = IA konfigurazioa
+    .description = Sartu erabili nahi dituzun IA hornitzaile bakoitzaren API giltza eta amaiera-puntura.
+settings-connections-ai-providers-select-unconfigured = Konfiguratu gabeko hornitzaileak
+settings-connections-ai-providers-select-configured = Konfiguratuak diren hornitzaileak
+settings-connections-delete-provider-confirm = Ziur zaude '{ $name }' hornitzailea ezabatu nahi duzula?
+apply-for-all-users = Aplikatu erabiltzaile guztietarako
+    .description-ai-providers = Erabili konfiguraturiko hornitzaile guztien acreditazio berak erabiltzaile guztietarako.
+failed-extract-recipe-using-llm = Ezin izan da errezeta { $llm } LLMaren bidez atera. Begiratu logak.
+failed-fetch-user-provider = Ezin izan da erabiltzailearen hornitzailea eskuratu.
+preparing-extraction = Esekzioa prestatzen…
+extracting-with-llm = LLMarekin ateratzen { $model }…
+inserting-recipe-in-db = Errezeta gorde…
+models-loading = Modelak kargatzen ari dira. Itxaron mesedez…
+provider-reconfigured = Horniduraren acreditazioak eguneratu dira.
+use-admin-credentials-for-providers = Administratzaileak zure hornitzaileen sartzeko datuak ezarri ditu.
+where-to-fetch =
+    .anthropic-credentials = Bisitatu <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic-en kontrol-panela</a> API-gakoa sortzeko.
+    .deepseek-credentials = Bisitatu <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek-en kontrol-panela</a> API-gakoa sortzeko.
+    .fireworks-credentials = Bisitatu <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks-en kontrol-panela</a> API-gakoa sortzeko.
+    .gemini-credentials = Bisitatu <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI-ren kontrol-panela</a> API-gakoa sortzeko.
+    .githubcopilot-credentials = Bisitatu zure <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub-eko ezarpenak</a> sarbide pertsonaleko token bat sortzeko.
+    .ollamacloud-credentials = Bisitatu <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama-ren kontrol-panela</a> API-gakoa sortzeko.
+    .openai-credentials = Bisitatu <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI-ren kontrol-panela</a> API-gakoa sortzeko.
+    .together-credentials = Bisitatu <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together-ren kontrol-panela</a> API-gakoa sortzeko.
+    .xai-credentials = Bisitatu <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI-ren kontrol-panela</a> API-gakoa sortzeko.

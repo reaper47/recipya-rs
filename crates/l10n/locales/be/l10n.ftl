@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Выбраць усе рэцэпты (р
 keyboard-shortcuts-select-range-recipes = Выбраць дыяпазон рэцэптаў (рэжым выбару)
 translations = Пераклады
 help-improve-translations = Дапамажыце палепшыць пераклады.
+ai = ШІ
+api-key = API-ключ
+endpoint-url = URL канчатковай кропкі
+model = Мадэль
+admin-only = Аперацыя дазволена толькі адміністратару.
+auth-api-connect-failed = Не ўдалося прайсці аўтэнтыфікацыю. Праверце URL, імя карыстальніка і пароль.
+toast-bold-ingredients-failed = Не ўдалося ўсталяваць стан смялых інгрэдыентаў.
+toast-user-get-owner-failed = Не ўдалося атрымаць уладальніка карыстальніка.
+toast-add-provider-success = Правайдэр паспяхова дададзены.
+toast-delete-provider-success = Правайдэр выдалены.
+toast-settings-failed-delete-provider = Не ўдалося выдаліць правайдара.
+toast-settings-fetch-ai-providers-configured-failed = Няўдача атрымання наладжаных правайдараў ШІ.
+toast-settings-fetch-ai-providers-unconfigured-failed = Памылка атрымання неканфігураваных правайдараў ШІ.
+toast-settings-insert-provider-credentials-failed = Не ўдалося ўставіць уліковыя даныя пастаўшчыка.
+toast-settings-edit-provider-credentials-failed = Не ўдалося змяніць уласныя даныя правайдара.
+toast-failed-get-database-connection = Не ўдалося ўстанавіць злучэнне з базай даных.
+toast-connection-successful = Падключэнне ажыццёўлена.
+recipe-create-failed = Не ўдалося стварыць рэцэпт. Праверце журналы.
+recipe-missing =
+    .name = Адсутнічае назва
+    .ingredients = Адсутнічаюць інгрэдыенты
+    .instructions = Адсутнічаюць інструкцыі
+add-digitise-dialog-title = Ахвяраваць рэцэпты
+add-digitise-dialog-ai-tab-placeholder = Аўтаматызуйце рэцэпты з дапамогай вялікай мадэлі моў (ШІ).
+add-digitise-dialog-ai-tab-setup = Наладзіць правайдара ШІ
+    .description = Дыгіталізацыя рэцэптаў выкарыстоўвае вялікую мадэль моў (LLM), каб ператварыць ваш рэцэпт у структураваны фармат. Каб пачаць, падключыце правайдара ШІ.
+add-digitise-dialog-ocr-tab-description = Ажыццяўляйце лічбаванне рэцэптаў з дапамогай аптычнага распазнавання сімвалаў (OCR).
+ai-failed-client-init = Не ўдалося ініцыялізаваць кліент ШІ. Праверце ўваходныя даныя для наладжаных правайдараў ШІ.
+llm-model-select = Выбраць мадэль
+action-configure-ai-provider = Настроіць правайдара ШІ
+action-digitise = Ацыфраваць
+settings-connections-ai-providers = Канфігурацыя ШІ
+    .description = Увядзіце ключ API і канцавую кропку для кожнага правайдара ШІ, якім вы хочаце карыстацца.
+settings-connections-ai-providers-select-unconfigured = Ненастройленыя правайдэры
+settings-connections-ai-providers-select-configured = Наладжаныя правайдэры
+settings-connections-delete-provider-confirm = Вы ўпэўненыя, што хочаце выдаліць правайдэр «{ $name }»?
+apply-for-all-users = Застасоўваць для ўсіх карыстальнікаў
+    .description-ai-providers = Выкарыстоўвайце адны і тыя ж уліковыя даныя ўсіх наладжаных правайдараў для ўсіх карыстальнікаў.
+failed-extract-recipe-using-llm = Не ўдалося выцягнуць рэцэпт з дапамогай { $llm } LLM. Праверце журналы.
+failed-fetch-user-provider = Не ўдалося атрымаць правайдара карыстальніка.
+preparing-extraction = Падрыхтоўка экстракцыі…
+extracting-with-llm = Выцягванне з дапамогай LLM { $model }…
+inserting-recipe-in-db = Захаванне рэцэпту…
+models-loading = Модэлі загружаюцца. Пачакайце…
+provider-reconfigured = Уваходныя даныя правайдара абноўлены.
+use-admin-credentials-for-providers = Адміністратар задаў уліковыя даныя для вашых правайдараў.
+where-to-fetch =
+    .anthropic-credentials = Навядзіцеся ў <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">панэль кіравання Anthropic</a>, каб згенераваць API-ключ.
+    .deepseek-credentials = Навядзіцеся ў <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">панэль кіравання DeepSeek</a>, каб згенераваць API-ключ.
+    .fireworks-credentials = Навядзіцеся ў <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">панэль кіравання Fireworks</a>, каб згенераваць API-ключ.
+    .gemini-credentials = Навядзіцеся ў <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">панэль кіравання Google AI</a>, каб згенераваць API-ключ.
+    .githubcopilot-credentials = Навядзіцеся ў свае <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">налады GitHub</a>, каб згенераваць асабісты даступны токен.
+    .ollamacloud-credentials = Навядзіцеся ў <a class="link" target="_blank" href="https://ollama.com/settings/keys">панэль кіравання Ollama</a>, каб згенераваць API-ключ.
+    .openai-credentials = Навядзіцеся ў <a class="link" target="_blank" href="https://platform.openai.com/api-keys">панэль кіравання OpenAI</a>, каб згенераваць API-ключ.
+    .together-credentials = Навядзіцеся ў <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">панэль кіравання Together</a>, каб згенераваць API-ключ.
+    .xai-credentials = Навядзіцеся ў <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">панэль кіравання xAI</a>, каб згенераваць API-ключ.

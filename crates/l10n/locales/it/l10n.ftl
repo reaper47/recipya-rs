@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Seleziona tutte le ricette (modalità di
 keyboard-shortcuts-select-range-recipes = Seleziona un intervallo di ricette (modalità di selezione)
 translations = Traduzioni
 help-improve-translations = Aiuta a migliorare le traduzioni.
+ai = Intelligenza artificiale
+api-key = Chiave API
+endpoint-url = URL del endpoint
+model = Modello
+admin-only = Operazione consentita solo dall'amministratore.
+auth-api-connect-failed = Impossibile autenticarsi. Controllare l'URL, il nome utente e la password.
+toast-bold-ingredients-failed = Impossibile impostare lo stato degli ingredienti in grassetto.
+toast-user-get-owner-failed = Impossibile ottenere il proprietario dell'utente.
+toast-add-provider-success = Il provider è stato aggiunto con successo.
+toast-delete-provider-success = Il provider è stato eliminato.
+toast-settings-failed-delete-provider = Impossibile eliminare il provider.
+toast-settings-fetch-ai-providers-configured-failed = Impossibile recuperare i provider AI configurati.
+toast-settings-fetch-ai-providers-unconfigured-failed = Impossibile recuperare i provider AI non configurati.
+toast-settings-insert-provider-credentials-failed = Impossibile inserire le credenziali del provider.
+toast-settings-edit-provider-credentials-failed = Impossibile modificare le credenziali del provider.
+toast-failed-get-database-connection = Impossibile ottenere la connessione al database.
+toast-connection-successful = Connessione riuscita.
+recipe-create-failed = Impossibile creare la ricetta. Controllare i log.
+recipe-missing =
+    .name = Nome mancante
+    .ingredients = Ingredienti mancanti
+    .instructions = Istruzioni mancanti
+add-digitise-dialog-title = Digitalizza ricette
+add-digitise-dialog-ai-tab-placeholder = Digitalizza le ricette utilizzando un modello linguistico di grandi dimensioni (IA).
+add-digitise-dialog-ai-tab-setup = Configura un fornitore di IA
+    .description = La digitalizzazione delle ricette utilizza un modello linguistico di grandi dimensioni (LLM) per trasformare la tua ricetta in un formato strutturato. Per iniziare, collega un fornitore di IA.
+add-digitise-dialog-ocr-tab-description = Digitalizza le ricette tramite il riconoscimento ottico dei caratteri (OCR).
+ai-failed-client-init = Impossibile inizializzare il client AI. Verificare le credenziali dei provider AI configurati.
+llm-model-select = Scegli un modello
+action-configure-ai-provider = Configura provider IA
+action-digitise = Digitalizza
+settings-connections-ai-providers = Configurazione IA
+    .description = Inserisci la chiave API e l'endpoint per ogni fornitore di IA che desideri utilizzare.
+settings-connections-ai-providers-select-unconfigured = Provider non configurati
+settings-connections-ai-providers-select-configured = Provider configurati
+settings-connections-delete-provider-confirm = Sei sicuro di voler eliminare il provider '{ $name }'?
+apply-for-all-users = Applica a tutti gli utenti
+    .description-ai-providers = Utilizza le stesse credenziali di tutti i provider configurati per tutti gli utenti.
+failed-extract-recipe-using-llm = Impossibile estrarre la ricetta tramite il modello LLM { $llm }. Controllare i log.
+failed-fetch-user-provider = Impossibile recuperare il provider dell'utente.
+preparing-extraction = Preparazione dell'estrazione in corso…
+extracting-with-llm = Estrazione con LLM { $model }…
+inserting-recipe-in-db = Salvataggio della ricetta in corso…
+models-loading = I modelli sono in caricamento. Attendere prego…
+provider-reconfigured = Le credenziali del provider sono state aggiornate.
+use-admin-credentials-for-providers = L'amministratore ha impostato le credenziali per i tuoi provider.
+where-to-fetch =
+    .anthropic-credentials = Visita la <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">dashboard di Anthropic</a> per generare una chiave API.
+    .deepseek-credentials = Visita la <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">dashboard di DeepSeek</a> per generare una chiave API.
+    .fireworks-credentials = Visita la <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">dashboard di Fireworks</a> per generare una chiave API.
+    .gemini-credentials = Visita la <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">dashboard di Google AI</a> per generare una chiave API.
+    .githubcopilot-credentials = Visita le tue <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">impostazioni di GitHub</a> per generare un token di accesso personale.
+    .ollamacloud-credentials = Visita la <a class="link" target="_blank" href="https://ollama.com/settings/keys">dashboard di Ollama</a> per generare una chiave API.
+    .openai-credentials = Visita la <a class="link" target="_blank" href="https://platform.openai.com/api-keys">dashboard di OpenAI</a> per generare una chiave API.
+    .together-credentials = Visita la <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">dashboard di Together</a> per generare una chiave API.
+    .xai-credentials = Visita la <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">dashboard di xAI</a> per generare una chiave API.

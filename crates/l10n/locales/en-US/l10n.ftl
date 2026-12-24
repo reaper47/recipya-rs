@@ -4,15 +4,19 @@
 
 ## Shared vocabulary
 
+ai = AI
+api-key = API key
 categorise = Categorize
 cookbooks = Cookbooks
 cookbook = Cookbook
+endpoint-url = Endpoint URL
 recipes = Recipes
 reports = Reports
 settings = Settings
 shopping = Shopping
 login = Log in
 logout = Log out
+model = Model
 signup = Sign up
 unknown = Unknown
 of = of
@@ -37,6 +41,10 @@ column-environment = Environment
 column-value = Value
 
 country-usa = United States of America
+
+## General
+
+admin-only = Operation only permitted by the administrator.
 
 ## Pages
 
@@ -98,6 +106,7 @@ recipe-rating-aria-label =
 ## Authentication
 
 auth-account-verified = Your account has been verified.
+auth-api-connect-failed = Couldn't authenticate. Check the URL, username and password.
 auth-password-reset-requested-title = Password reset requested
 auth-password-reset-requested-text = An email with instructions on how to reset your password has been sent to you.
 auth-token-expired-title = Token expired
@@ -136,6 +145,7 @@ toast-http-client-failed = Could not create HTTP client.
 toast-download-token-not-found = Failed to find download token.
 toast-components-failed = Error fetching components.
 toast-paper-sizes-failed = Failed to fetch paper sizes.
+toast-bold-ingredients-failed = Failed to set bold ingredients state.
 toast-fetch-url-failed = Could not fetch URL.
 toast-invalid-url = Invalid URL
 toast-export-file-open-failed = Failed to open export file.
@@ -169,6 +179,7 @@ toast-users-fetch-settings-failed = Error fetching user settings.
 toast-users-fetch-users-failed = Failed to fetch users.
 toast-users-fetch-user-failed = Failed to fetch user.
 toast-users-not-found = User not found.
+toast-user-get-owner-failed = Failed to get the user's owner.
 
 ## Toasts: recipes
 
@@ -224,8 +235,15 @@ toast-timeline-components-fetch-failed = Failed to fetch timeline components.
 
 ## Toasts: settings
 
+toast-add-provider-success = Provider has been added successfully.
+toast-delete-provider-success = Provider has been deleted.
+toast-settings-failed-delete-provider = Failed to delete the provider.
+toast-settings-fetch-ai-providers-configured-failed = Error fetching configured AI providers.
+toast-settings-fetch-ai-providers-unconfigured-failed = Error fetching unconfigured AI providers.
 toast-settings-fetch-categories-failed = Error fetching categories.
 toast-settings-fetch-languages-failed = Error fetching languages.
+toast-settings-insert-provider-credentials-failed = Failed to insert provider credentials.
+toast-settings-edit-provider-credentials-failed = Failed to edit provider credentials.
 toast-settings-invalid-nutrition-source = Nutrition source '{ $name }' is invalid.
 toast-settings-invalid-timezone = Invalid time zone.
 toast-settings-invalid-theme = Theme '{ $name }' is invalid.
@@ -264,10 +282,12 @@ toast-shopping-write-list-failed = Failed to write shopping list.
 
 ## Toasts: states
 
+toast-failed-get-database-connection = Failed to acquire database connection.
 toast-failed-verify-import-state = Failed to verify import state.
 toast-failed-update-import-state = Failed to set import state.
 toast-import-in-progress = Import in progress. Please try again later.
 toast-bulk-update-failed = Bulk update failed.
+toast-connection-successful = Connection successful.
 
 ## Fetching recipes
 
@@ -373,7 +393,8 @@ wakelock-activated = Screen lock activated.
 wakelock-deactivated = Screen lock deactivated.
 
 select-recipes-label = Select recipes to perform a bulk action.
-sort-recipes-label = Sort recipes by...
+sort-recipes-label = Sort recipes by…
+recipe-create-failed = Failed to create recipe. Please check logs.
 
 ## Recipe timeline
 
@@ -393,6 +414,11 @@ recipe-timeline-event-image = Event image
 recipe-timeline-no-image = No image
 recipe-timeline-open = Open timeline
 
+recipe-missing =
+    .name = Missing name
+    .ingredients = Missing ingredients
+    .instructions = Missing instructions
+
 ## Add recipe page
 
 add-recipe-page-title = Add recipe
@@ -404,14 +430,14 @@ manual-recipe-card-image-alt = Writing on a piece of paper with a traditional pe
 manual-recipe-card-description = Add a new recipe by filling out its content manually.
 manual-recipe-card-fill-in = Fill in
 
-scan-card-title = Scan
-scan-card-image-alt = A cell phone used as a camera.
-scan-card-description = Upload the image files or PDF of the recipe you want to add or take a picture using your device's camera.
+scan-card-title = Digitize
+scan-card-image-alt = A cellphone used as a camera.
+scan-card-description = Upload image files or a PDF of the recipe you want to add, or take a picture using your device's camera to digitize an analog recipe.
 scan-card-dialog-title = Scan recipe
-scan-card-dialog-description = Select your recipe's images ordered by page or a recipe document in PDF format.
+scan-card-dialog-description = Select your recipe's images ordered by page or a recipe document in the PDF format.
 
 fetch-website-card-title = Website
-fetch-website-card-image-alt = Earth connected end-to-end by telecommunications.
+fetch-website-card-image-alt = Earth connected from end-to-end by telecommunications.
 fetch-website-card-description = Fetch a recipe or recipes from { $supported } websites. If the website is unsupported, the software will try to extract the recipe, but there is no guarantee of success.
 fetch-website-card-fetch-recipes = Fetch recipes
 fetch-website-card-dialog-title = Fetch recipes from websites
@@ -451,9 +477,18 @@ raw-json-dialog-schema = Schema
 raw-json-dialog-fetch-schema = Fetching schema…
 raw-json-dialog-fetch-wait = Please wait while the schema is being fetched…
 
+add-digitise-dialog-title = Digitize recipes
+add-digitise-dialog-ai-tab-placeholder = Digitize recipes using a large language model (AI).
+add-digitise-dialog-ai-tab-setup = Set up an AI provider
+    .description = Recipe digitising uses a large language model (LLM) to turn your recipe into a structured format. To get started, connect an AI provider.
+add-digitise-dialog-ocr-tab-description = Digitize recipes using optical character recognition (OCR).
+
 bookmarklet-name = { -brand } Bookmarklet
     .data-tip = Simply drag this link to your bookmarks bar, and click the bookmark while on a recipe website. If a recipe schema downloads successfully, you can import it here.
 bookmarklet-description = You may also download recipe schema files directly using the { $bookmarklet }.
+
+ai-failed-client-init = Failed to initialize AI client. Please verify credentials for configured AI providers.
+llm-model-select = Choose a model
 
 ## Nutrition
 
@@ -481,11 +516,13 @@ nutrition-sources-dialog-last-updated = Last updated
 
 action-actions = Actions
 action-add = Add
+action-configure-ai-provider = Configure AI provider
 action-cancel = Cancel
 action-clear = Clear
 action-close = Close
 action-copy = Copy
 action-delete = Delete
+action-digitise = Digitize
 action-download = Download
 action-duplicate = Duplicate
 action-edit = Edit
@@ -685,7 +722,11 @@ settings-connections-vision-placeholder = Vision endpoint URL
 settings-connections-resource-key = Resource key
     .placeholder = Resource key
 settings-connections-test = Test connection
-
+settings-connections-ai-providers = AI configuration
+    .description = Enter the API key and endpoint for each AI provider you want to use.
+settings-connections-ai-providers-select-unconfigured = Unconfigured providers
+settings-connections-ai-providers-select-configured = Configured providers
+settings-connections-delete-provider-confirm = Are you sure you want to delete the '{ $name }' provider?
 settings-general-no-edit-runtime = Cannot be edited at runtime.
 settings-general-language = Language
     .description = Choose the language for the UI.
@@ -766,5 +807,29 @@ update-div-last-checked-at = Last checked: { $date }
 update-div-last-updated-at = Last updated: { $date }
 update-div-read-release-notes = Read the { $link }
 update-div-release-notes = release notes
+
+## Providers
+
+apply-for-all-users = Apply for all users
+    .description-ai-providers = Use the same credentials of all configured providers for all users.
+failed-extract-recipe-using-llm = Failed to extract the recipe using the { $llm } LLM. Please check logs.
+failed-fetch-user-provider = Failed to fetch the user's provider.
+preparing-extraction = Preparing extraction…
+extracting-with-llm = Extracting with LLM { $model }…
+inserting-recipe-in-db = Saving recipe…
+models-loading = Models are loading. Please wait…
+provider-reconfigured = Provider credentials have been updated.
+use-admin-credentials-for-providers = The administrator has set the credentials for your providers.
+where-to-fetch =
+    .anthropic-credentials = Visit the <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropic dashboard</a> to generate an API key.
+    .deepseek-credentials = Visit the <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeek dashboard</a> to generate an API key.
+    .fireworks-credentials = Visit the <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworks dashboard</a> to generate an API key.
+    .gemini-credentials = Visit the <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI dashboard</a> to generate an API key.
+    .githubcopilot-credentials = Visit your <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHub settings</a> to generate a personal access token.
+    .ollamacloud-credentials = Visit the <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama dashboard</a> to generate an API key.
+    .openai-credentials = Visit the <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI dashboard</a> to generate an API key.
+    .together-credentials = Visit the <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together dashboard</a> to generate an API key.
+    .xai-credentials = Visit the <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI dashboard</a> to generate an API key.
+
 translations = Translations
 help-improve-translations = Help improve translations.

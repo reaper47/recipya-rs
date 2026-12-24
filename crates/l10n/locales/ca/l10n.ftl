@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Seleccionar totes les receptes (mode de 
 keyboard-shortcuts-select-range-recipes = Seleccioneu un interval de receptes (mode de selecció)
 translations = Traduccions
 help-improve-translations = Ajuda a millorar les traduccions.
+ai = IA
+api-key = Clau API
+endpoint-url = URL del punt final
+model = Model
+admin-only = L’operació només està permesa a l’administrador.
+auth-api-connect-failed = No s'ha pogut autenticar. Comproveu l'URL, el nom d'usuari i la contrasenya.
+toast-bold-ingredients-failed = No s’ha pogut establir l’estat dels ingredients negres.
+toast-user-get-owner-failed = No s'ha pogut obtenir el propietari de l'usuari.
+toast-add-provider-success = El proveïdor s’ha afegit correctament.
+toast-delete-provider-success = El proveïdor s'ha eliminat.
+toast-settings-failed-delete-provider = No s’ha pogut esborrar el proveïdor.
+toast-settings-fetch-ai-providers-configured-failed = Error al recuperar els proveïdors d’IA configurats.
+toast-settings-fetch-ai-providers-unconfigured-failed = Error al recuperar els proveïdors d’IA no configurats.
+toast-settings-insert-provider-credentials-failed = No s'han pogut inserir les credencials del proveïdor.
+toast-settings-edit-provider-credentials-failed = No s’han pogut editar les credencials del proveïdor.
+toast-failed-get-database-connection = No s’ha pogut obtenir la connexió a la base de dades.
+toast-connection-successful = Connexió establerta amb èxit.
+recipe-create-failed = No s’ha pogut crear la recepta. Comproveu els registres.
+recipe-missing =
+    .name = Nom absent
+    .ingredients = Ingredients absents
+    .instructions = Instruccions absents
+add-digitise-dialog-title = Digitalitza receptes
+add-digitise-dialog-ai-tab-placeholder = Digitalitza receptes mitjançant un model lingüístic gran (IA).
+add-digitise-dialog-ai-tab-setup = Configura un proveïdor d’IA
+    .description = La digitalització de receptes utilitza un model lingüístic gran (LLM) per convertir la recepta en un format estructurat. Per començar, connecta un proveïdor d’IA.
+add-digitise-dialog-ocr-tab-description = Digitalitza receptes mitjançant el reconeixement òptic de caràcters (OCR).
+ai-failed-client-init = No s’ha pogut inicialitzar el client d’IA. Comproveu les credencials dels proveïdors d’IA configurats.
+llm-model-select = Trieu un model
+action-configure-ai-provider = Configura el proveïdor d’IA
+action-digitise = Digitalitzar
+settings-connections-ai-providers = Configuració de la IA
+    .description = Introduïu la clau API i el punt final per a cada proveïdor de IA que vulgueu utilitzar.
+settings-connections-ai-providers-select-unconfigured = Proveïdors no configurats
+settings-connections-ai-providers-select-configured = Proveïdors configurats
+settings-connections-delete-provider-confirm = Esteu segur que voleu suprimir el proveïdor «{ $name }»?
+apply-for-all-users = Sol·licita per a tots els usuaris
+    .description-ai-providers = Utilitza les mateixes credencials de tots els proveïdors configurats per a tots els usuaris.
+failed-extract-recipe-using-llm = No s’ha pogut extreure la recepta mitjançant el LLM { $llm }. Comproveu els registres.
+failed-fetch-user-provider = No s'ha pogut obtenir el proveïdor de l'usuari.
+preparing-extraction = Preparant l’extracció…
+extracting-with-llm = Extraient amb LLM { $model }…
+inserting-recipe-in-db = Desant recepta…
+models-loading = Els models s’estan carregant. Espereu…
+provider-reconfigured = Les credencials del proveïdor s’han actualitzat.
+use-admin-credentials-for-providers = L’administrador ha configurat les credencials dels vostres proveïdors.
+where-to-fetch =
+    .anthropic-credentials = Visiteu el tauler d’Anthropic a <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">https://platform.claude.com/keys/api-keys</a> per generar una clau API.
+    .deepseek-credentials = Visiteu el tauler de DeepSeek a <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">https://platform.deepseek.com/api_keys</a> per generar una clau API.
+    .fireworks-credentials = Visiteu el tauler de Fireworks a <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">https://app.fireworks.ai/account/home</a> per generar una clau API.
+    .gemini-credentials = Visiteu el tauler de Google AI a <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">https://aistudio.google.com/app/api-keys</a> per generar una clau API.
+    .githubcopilot-credentials = Visiteu la vostra configuració de GitHub a <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">https://github.com/settings/personal-access-tokens</a> per generar un token d’accés personal.
+    .ollamacloud-credentials = Visiteu el tauler d’Ollama a <a class="link" target="_blank" href="https://ollama.com/settings/keys">https://ollama.com/settings/keys</a> per generar una clau API.
+    .openai-credentials = Visiteu el tauler d’OpenAI a <a class="link" target="_blank" href="https://platform.openai.com/api-keys">https://platform.openai.com/api-keys</a> per generar una clau API.
+    .together-credentials = Visiteu el tauler de Together a <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys</a> per generar una clau API.
+    .xai-credentials = Visiteu el tauler d’xAI a <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">https://grok.com/dashboard/api-keys</a> per generar una clau API.

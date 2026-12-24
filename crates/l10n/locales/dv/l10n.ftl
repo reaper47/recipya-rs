@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = ހުރިހާ ރެސިޕީތައް ހޮވ
 keyboard-shortcuts-select-range-recipes = ރެސިޕީތަކުގެ ދާއިރާއެއް ހޮވާ (ހޮވުމުގެ މޯޑް)
 translations = ތަރުޖަމާތައް
 help-improve-translations = ތަރުޖަމާތައް ރަނގަޅުކުރުމަށް އެހީވެއްޖެއް.
+ai = AI
+api-key = API ކީ
+endpoint-url = އެންޑްޕޮއިންޓް URL
+model = މޮޑެލް
+admin-only = މި އަމަލު ކުރެވޭނީ އެޑްމިނިސްޓްރޭޓަރަށް އެކަނި.
+auth-api-connect-failed = ތަސްދީޤު ކުރެވިފައެއް ނެތް. URL، ޔޫޒަރނޭމް އަދި ޕާސްވޯޑް ޗެކް ކުރައްވާ.
+toast-bold-ingredients-failed = ބޯލްޑް އިންގްރެޑިއެންޓްސްގެ ހާލަތު ސެޓް ކުރުމަށް ނުކުޅެދުނު.
+toast-user-get-owner-failed = ބޭނުންކުރާ މީހާގެ ވެރިޔާ ހޯދުން ފޭލްވި.
+toast-add-provider-success = ޕްރޮވައިޑަރ ކާމިޔާބުކަމާއެކު އިތުރުކޮށްފި.
+toast-delete-provider-success = ޕްރޮވައިޑަރ ފޮހެލެވިއްޖެ.
+toast-settings-failed-delete-provider = ޕްރޮވައިޑަރ ފޮހެލުމަށް ނުކުޅެދުނު.
+toast-settings-fetch-ai-providers-configured-failed = ކޮންފިގަރ ކުރެވިފައިވާ AI ޕްރޮވައިޑަރުތައް ފެޗް ކުރުމުގައި ކުށެއް ދިމާވި.
+toast-settings-fetch-ai-providers-unconfigured-failed = ޢަދަދު ނުކުރެވިފައިވާ AI ޕްރޮވައިޑަރުތައް ފެޗް ކުރުމުގައި ތަޚްލީފެއް ވެއްޖެ.
+toast-settings-insert-provider-credentials-failed = ޕްރޮވައިޑަރ ކްރެޑެންޝަލްزް ލުމަށް ނުކުޅެދުނު.
+toast-settings-edit-provider-credentials-failed = ޕްރޮވައިޑަރގެ ކްރެޑެންޝަލްސް އެޑިޓް ކުރުމަށް ނުކުޅެދުނު.
+toast-failed-get-database-connection = ޑޭޓާބޭސް ކަނެކްޝަން ހޯދުމަށް ނާކާމިޔާބުވި.
+toast-connection-successful = ގުޅުން ކާމިޔާބު.
+recipe-create-failed = ރެސިޕީ އުފެއްދުމަށް ނުކުޅެދުނު. ލޮގްތައް ބަލާލައްވާ.
+recipe-missing =
+    .name = ނަން ނެތް
+    .ingredients = ތެރޭގައި ހިމެނޭ ތަކެތި ނެތް
+    .instructions = އަދި ހިއްލާލުމުގެ ގޮތް ނެތް
+add-digitise-dialog-title = ރެސިޕީތައް ޑިޖިޓަލް ފޯމަށް ބަދަލުކުރުން
+add-digitise-dialog-ai-tab-placeholder = ބޮޑު ލެންގުއޭޖް މޮޑެލެއް (AI) ބޭނުންކޮށް ރެސިޕީތައް ޑިޖިޓައިޒް ކުރައްވާ.
+add-digitise-dialog-ai-tab-setup = AI ޕްރޮވައިޑަރެއް ސެޓް އަޕް ކުރޭ
+    .description = ރެސިޕީ ޑިޖިޓައިޒް ކުރުމުގައި ބޮޑު ލެންގުއޭޖް މޮޑެލް (LLM) އެއް ބޭނުންކޮށް ތިޔަ ރެސިޕީ ސްޓްރަކްޗަރޑް ފޯމެޓަކަށް ބަދަލުކުރެއެވެ. ފެށުމަށް AI ޕްރޮވައިޑަރެއް ކަނެކްޓް ކުރޭ.
+add-digitise-dialog-ocr-tab-description = އޮޕްޓިކަލް ކެރެކްޓަރ ރެކޮގްނިޝަން (OCR) ބޭނުންކޮށް ރެސިޕީތައް ޑިޖިޓައިޒް ކުރޭ.
+ai-failed-client-init = AI ކްލައިންޓް ފެށުމަށް ނުކުޅެދުނު. ކޮންފިގަރ ކުރެވިފައިވާ AI ޕްރޮވައިޑަރުތަކުގެ ކްރެޑެންޝަލްތައް ޔަގީންކުރައްވާ.
+llm-model-select = މޮޑެލެއް ހޮވާ
+action-configure-ai-provider = AI ޕްރޮވައިޑަރ ކޮންފިގަރ ކުރުން
+action-digitise = ޑިޖިޓަލް ފޯމަށް ބަދަލުކުރުން
+settings-connections-ai-providers = AI ކޮންފިގަރޭޝަން
+    .description = ބޭނުންކުރަން ބޭނުންވާ ކޮންމެ AI ޕްރޮވައިޑަރެއްގެ API ކީ އަދި އެންޑްޕޮއިންޓް ލިޔެލައްވާ.
+settings-connections-ai-providers-select-unconfigured = ކޮންފިގަރ ނުކުރެވިފައިވާ ޕްރޮވައިޑަރުތައް
+settings-connections-ai-providers-select-configured = ކޮންފިގަރުކޮށްފައިވާ ޕްރޮވައިޑަރުތައް
+settings-connections-delete-provider-confirm = « { $name } » ޕްރޮވައިޑަރު ފޮހެލަން ޔަގީންތޯ؟
+apply-for-all-users = ހުރިހާ ބޭފުޅުންނަށް ތަޢުޔީން ކުރުން
+    .description-ai-providers = ހުރިހާ ބޭފުޅުންނަށް ސެޓްކޮށްފައިވާ ހުރިހާ ޕްރޮވައިޑަރުތަކުގެ އެއް ކްރެޑެންޝަލްތައް ބޭނުން ކުރާށެވެ.
+failed-extract-recipe-using-llm = { $llm } LLM ބޭނުންކޮށް ރެސިޕީ އެކްސްޓްރެކްޓް ކުރެވިފައެއް ނުވެއެވެ. ލޮގްތައް ބަލައިލައްވާ.
+failed-fetch-user-provider = ބޭނުންކުރާ މީހާގެ ޕްރޮވައިޑަރ ފެޗް ކުރުމަށް ނުކުޅެދުނު.
+preparing-extraction = ނެގުން ތައްޔާރު ކުރަމުން…
+extracting-with-llm = LLM { $model } ބޭނުންކޮށް ނެގުން…
+inserting-recipe-in-db = ރެސިޕީ ސޭވް ކުރަމުން…
+models-loading = މޮޑެލްތައް ލޯޑް ކުރަމުން ދެއެވެ. އިންތިޒާރު ކުރައްވާ…
+provider-reconfigured = ޕްރޮވައިޑަރުގެ ކްރެޑެންޝަލްތައް އަޕްޑޭޓް ކުރެވިއްޖެ.
+use-admin-credentials-for-providers = އެޑްމިނިސްޓްރޭޓަރުން ތިޔަ ޕްރޮވައިޑަރުތަކަށް ކްރެޑެންޝަލްތައް ސެޓްކޮށްފައިވެއެވެ.
+where-to-fetch =
+    .anthropic-credentials = API ކީއެއް ޖެނެރޭޓް ކުރުމަށް <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">އެންތްރޮޕިކް ޑެޝްބޯޑަށް</a> ދެއްވާ.
+    .deepseek-credentials = API ކީއެއް ޖެނެރޭޓް ކުރުމަށް <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">ޑީޕްސީކް ޑެޝްބޯޑަށް</a> ދެއްވާ.
+    .fireworks-credentials = API ކީއެއް ޖެނެރޭޓް ކުރުމަށް <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">ފަޔަރވޯކްސް ޑެޝްބޯޑަށް</a> ދެއްވާ.
+    .gemini-credentials = API ކީއެއް ޖެނެރޭޓް ކުރުމަށް <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">ގޫގަލް AI ޑެޝްބޯޑަށް</a> ދެއްވާ.
+    .githubcopilot-credentials = ޕާސަނަލް އެކްސެސް ޓޯކަންއެއް ޖެނެރޭޓް ކުރުމަށް ތިޔަގެ <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">ގިޓްހަބް ސެޓިންގްސްއަށް</a> ދެއްވާ.
+    .ollamacloud-credentials = API ކީއެއް ޖެނެރޭޓް ކުރުމަށް <a class="link" target="_blank" href="https://ollama.com/settings/keys">އޮލާމާ ޑެޝްބޯޑަށް</a> ދެއްވާ.
+    .openai-credentials = API ކީއެއް ޖެނެރޭޓް ކުރުމަށް <a class="link" target="_blank" href="https://platform.openai.com/api-keys">އޯޕަންއައި ޑެޝްބޯޑަށް</a> ދެއްވާ.
+    .together-credentials = API ކީއެއް ޖެނެރޭޓް ކުރުމަށް <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">ޓުގެތަރް ޑެޝްބޯޑަށް</a> ދެއްވާ.
+    .xai-credentials = API ކީއެއް ޖެނެރޭޓް ކުރުމަށް <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI ޑެޝްބޯޑަށް</a> ދެއްވާ.

@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = Vali kõik retseptid (valikurežiim)
 keyboard-shortcuts-select-range-recipes = Valige retseptide vahemik (valikurežiim)
 translations = Tõlked
 help-improve-translations = Aita tõlkeid parandada.
+ai = Tehisintellekt
+api-key = API-võti
+endpoint-url = Lõpp-punkti URL
+model = Mudel
+admin-only = Toimingut tohib teha ainult administraator.
+auth-api-connect-failed = Autentimine ebaõnnestus. Kontrollige URL-i, kasutajanime ja parooli.
+toast-bold-ingredients-failed = Raske sai koostisosade olekut seada.
+toast-user-get-owner-failed = Kasutaja omaniku hankimine ebaõnnestus.
+toast-add-provider-success = Pakkuja on edukalt lisatud.
+toast-delete-provider-success = Pakkuja on kustutatud.
+toast-settings-failed-delete-provider = Pakkuja kustutamine ebaõnnestus.
+toast-settings-fetch-ai-providers-configured-failed = Konfigureeritud tehisintellekti teenusepakkujate hankimisel esines viga.
+toast-settings-fetch-ai-providers-unconfigured-failed = Veatult ei õnnestunud määramata tehisintellekti teenusepakkujaid hankida.
+toast-settings-insert-provider-credentials-failed = Pakkuja tõendite lisamine ebaõnnestus.
+toast-settings-edit-provider-credentials-failed = Pakkuja tõendite muutmine ebaõnnestus.
+toast-failed-get-database-connection = Andmebaasiühenduse loomine ebaõnnestus.
+toast-connection-successful = Ühendus loodud edukalt.
+recipe-create-failed = Retsepti ei õnnestunud luua. Palun kontrollige logisid.
+recipe-missing =
+    .name = Puuduv nimi
+    .ingredients = Puuduvad koostisosad
+    .instructions = Puuduvad juhised
+add-digitise-dialog-title = Retseptide digiteerimine
+add-digitise-dialog-ai-tab-placeholder = Digitaliseeri retsepte suure keelemudeli (AI) abil.
+add-digitise-dialog-ai-tab-setup = Seadista tehisintellekti teenusepakkuja
+    .description = Retsepti digitaliseerimine kasutab suurt keelemudelit (LLM), et muuta teie retsept struktureeritud vormingusse. Alustamiseks ühendage tehisintellekti teenusepakkuja.
+add-digitise-dialog-ocr-tab-description = Digiteeri retseptid optilise märgituvastuse (OCR) abil.
+ai-failed-client-init = AI-kliendi käivitamine ebaõnnestus. Palun kontrollige konfigureeritud AI-teenusepakkujate tuvastusandmeid.
+llm-model-select = Valige mudel
+action-configure-ai-provider = Konfigureeri tehisintellekti teenusepakkuja
+action-digitise = Digitaalseks muuta
+settings-connections-ai-providers = AI konfiguratsioon
+    .description = Sisestage API-võti ja lõpp-punkt iga AI-pakkuja jaoks, mida soovite kasutada.
+settings-connections-ai-providers-select-unconfigured = Seadistamata teenusepakkujad
+settings-connections-ai-providers-select-configured = Konfigureeritud teenusepakkujad
+settings-connections-delete-provider-confirm = Kas olete kindel, et soovite '{ $name }' teenusepakkuja kustutada?
+apply-for-all-users = Rakenda kõigile kasutajatele
+    .description-ai-providers = Kasuta kõigile kasutajatele kõigi konfigureeritud teenusepakkuja samu sisselogimisandmeid.
+failed-extract-recipe-using-llm = Retsepti ei õnnestunud { $llm } suurkeelemodelli abil ekstraheerida. Palun kontrollige logisid.
+failed-fetch-user-provider = Kasutaja pakkuja hankimine ebaõnnestus.
+preparing-extraction = Ettevalmistamine…
+extracting-with-llm = Ekstraktsioon LLM-iga { $model }…
+inserting-recipe-in-db = Retsepti salvestamine…
+models-loading = Mudelid laaduvad. Palun oodake…
+provider-reconfigured = Pakkuja sisselogimisandmed on uuendatud.
+use-admin-credentials-for-providers = Administrator on määranud teie teenusepakkujate sisselogimisandmed.
+where-to-fetch =
+    .anthropic-credentials = Külastage <a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">Anthropici juhtpaneeli</a>, et genereerida API-võti.
+    .deepseek-credentials = Külastage <a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">DeepSeeki juhtpaneeli</a>, et genereerida API-võti.
+    .fireworks-credentials = Külastage <a class="link" target="_blank" href="https://app.fireworks.ai/account/home">Fireworksi juhtpaneeli</a>, et genereerida API-võti.
+    .gemini-credentials = Külastage <a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">Google AI juhtpaneeli</a>, et genereerida API-võti.
+    .githubcopilot-credentials = Külastage oma <a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">GitHubi seadeid</a>, et genereerida isiklik juurdepääsutoken.
+    .ollamacloud-credentials = Külastage <a class="link" target="_blank" href="https://ollama.com/settings/keys">Ollama juhtpaneeli</a>, et genereerida API-võti.
+    .openai-credentials = Külastage <a class="link" target="_blank" href="https://platform.openai.com/api-keys">OpenAI juhtpaneeli</a>, et genereerida API-võti.
+    .together-credentials = Külastage <a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">Together juhtpaneeli</a>, et genereerida API-võti.
+    .xai-credentials = Külastage <a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">xAI juhtpaneeli</a>, et genereerida API-võti.

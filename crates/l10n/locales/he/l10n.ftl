@@ -619,3 +619,59 @@ keyboard-shortcuts-select-all-recipes = בחר את כל המתכונים (מצ�
 keyboard-shortcuts-select-range-recipes = בחר טווח של מתכונים (מצב בחירה)
 translations = תרגומים
 help-improve-translations = עזרו לשפר את התרגומים.
+ai = בינה מלאכותית
+api-key = מפתח API
+endpoint-url = כתובת URL של נקודת הקצה
+model = מודל
+admin-only = הפעולה מותרת למנהל בלבד.
+auth-api-connect-failed = לא ניתן היה לבצע אימות. בדקו את כתובת האתר, שם המשתמש והסיסמה.
+toast-bold-ingredients-failed = נכשל בהגדרת מצב המרכיבים המודגשים.
+toast-user-get-owner-failed = נכשל בקבלת הבעלים של המשתמש.
+toast-add-provider-success = הספק נוסף בהצלחה.
+toast-delete-provider-success = הספק נמחק.
+toast-settings-failed-delete-provider = לא ניתן היה למחוק את הספק.
+toast-settings-fetch-ai-providers-configured-failed = שגיאה בהשגת ספקי הבינה המלאכותית המוגדרים.
+toast-settings-fetch-ai-providers-unconfigured-failed = שגיאה בקבלת ספקי הבינה המלאכותית שלא הוגדרו.
+toast-settings-insert-provider-credentials-failed = נכשל בהוספת אישורי הספק.
+toast-settings-edit-provider-credentials-failed = לא ניתן היה לערוך את אישורי הספק.
+toast-failed-get-database-connection = לא ניתן היה ליצור חיבור למסד הנתונים.
+toast-connection-successful = החיבור בוצע בהצלחה.
+recipe-create-failed = לא ניתן היה ליצור את המתכון. אנא בדקו את היומן.
+recipe-missing =
+    .name = שם חסר
+    .ingredients = מרכיבים חסרים
+    .instructions = הוראות חסרות
+add-digitise-dialog-title = דיגיטציה של מתכונים
+add-digitise-dialog-ai-tab-placeholder = ספררו מתכונים באמצעות מודל שפה גדול (AI).
+add-digitise-dialog-ai-tab-setup = הגדר ספק בינה מלאכותית
+    .description = דיגיטציה של מתכונים משתמשת במודל שפה גדול (LLM) כדי להפוך את המתכון שלכם לפורמט מובנה. כדי להתחיל, חברו ספק בינה מלאכותית.
+add-digitise-dialog-ocr-tab-description = ספרו מתכונים באמצעות זיהוי אופטי של תווים (OCR).
+ai-failed-client-init = לא ניתן היה להתחיל את לקוח הבינה המלאכותית. אנא בדקו את אישורי הזיהוי עבור ספקי הבינה המלאכותית המוגדרים.
+llm-model-select = בחר דגם
+action-configure-ai-provider = הגדר ספק בינה מלאכותית
+action-digitise = ספרור
+settings-connections-ai-providers = הגדרות AI
+    .description = הזינו את מפתח ה-API ונקודת הקצה עבור כל ספק AI שברצונכם להשתמש בו.
+settings-connections-ai-providers-select-unconfigured = ספקים שלא הוגדרו
+settings-connections-ai-providers-select-configured = ספקים מוגדרים
+settings-connections-delete-provider-confirm = האם אתה בטוח שברצונך למחוק את הספק '{ $name }'?
+apply-for-all-users = החל על כל המשתמשים
+    .description-ai-providers = השתמש באותן אישורי זיהוי של כל הספקים המוגדרים עבור כל המשתמשים.
+failed-extract-recipe-using-llm = לא ניתן היה לחלץ את המתכון באמצעות ה-LLM { $llm }. אנא בדקו את היומנים.
+failed-fetch-user-provider = לא ניתן היה להביא את הספק של המשתמש.
+preparing-extraction = מכינים את החילוץ…
+extracting-with-llm = חילוץ באמצעות LLM { $model }…
+inserting-recipe-in-db = שמירת המתכון מתבצעת…
+models-loading = הדגמים נטענים. אנא המתן…
+provider-reconfigured = אישורי הספק עודכנו.
+use-admin-credentials-for-providers = המנהל הגדיר את אימותי ההזדהות עבור הספקים שלך.
+where-to-fetch =
+    .anthropic-credentials = בקרו ב<a class="link" target="_blank" href="https://platform.claude.com/keys/api-keys">לוח הבקרה של Anthropic</a> כדי ליצור מפתח API.
+    .deepseek-credentials = בקרו ב<a class="link" target="_blank" href="https://platform.deepseek.com/api_keys">לוח הבקרה של DeepSeek</a> כדי ליצור מפתח API.
+    .fireworks-credentials = בקרו ב<a class="link" target="_blank" href="https://app.fireworks.ai/account/home">לוח הבקרה של Fireworks</a> כדי ליצור מפתח API.
+    .gemini-credentials = בקרו ב<a class="link" target="_blank" href="https://aistudio.google.com/app/api-keys">לוח הבקרה של Google AI</a> כדי ליצור מפתח API.
+    .githubcopilot-credentials = בקרו ב<a class="link" target="_blank" href="https://github.com/settings/personal-access-tokens">ההגדרות של GitHub</a> כדי ליצור אסימון גישה אישי.
+    .ollamacloud-credentials = בקרו ב<a class="link" target="_blank" href="https://ollama.com/settings/keys">לוח הבקרה של Ollama</a> כדי ליצור מפתח API.
+    .openai-credentials = בקרו ב<a class="link" target="_blank" href="https://platform.openai.com/api-keys">לוח הבקרה של OpenAI</a> כדי ליצור מפתח API.
+    .together-credentials = בקרו ב<a class="link" target="_blank" href="https://api.together.ai/settings/projects/proj_Ci2Uy6NTGbMqg33vZ581y/api-keys">לוח הבקרה של Together</a> כדי ליצור מפתח API.
+    .xai-credentials = בקרו ב<a class="link" target="_blank" href="https://grok.com/dashboard/api-keys">לוח הבקרה של xAI</a> כדי ליצור מפתח API.
