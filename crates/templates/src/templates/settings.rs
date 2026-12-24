@@ -480,7 +480,7 @@ fn settings_general(
     }
 }
 
-fn paper_sizes_dialog() -> Html {
+const fn paper_sizes_dialog() -> Html {
     html! {
         dialog #paper-sizes-dialog class="justify-self-center self-center" {}
     }
@@ -889,7 +889,7 @@ fn settings_data(_data: &Data, messages: &Messages) -> Html {
     }
 }
 
-fn export_data_dialog() -> Html {
+const fn export_data_dialog() -> Html {
     html! {
         dialog #export-data-dialog class="justify-self-center self-center" {}
     }
@@ -975,7 +975,7 @@ pub fn render_export_data_dialog_recipes(
                         }
                     }
                 }
-                (cancel_submit_form_actions(&icons::arrow_down_tray(), "export-data-submit-button", true, messages))
+                (cancel_submit_form_actions(icons::arrow_down_tray(), "export-data-submit-button", true, messages))
             }
         }
     }

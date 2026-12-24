@@ -305,7 +305,7 @@ pub(super) fn render_nav(path: &str, messages: &Messages) -> Html {
     }
 }
 
-pub(super) fn render_empty_nav_extra_content() -> Html {
+pub(super) const fn render_empty_nav_extra_content() -> Html {
     html! {
          div #navbar-extra-content .hidden hx-swap-oob="true" {}
     }

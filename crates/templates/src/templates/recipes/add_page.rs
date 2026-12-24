@@ -28,7 +28,7 @@ pub fn add_page(
                 &messages.add_recipe_page_title(),
                 path,
                 data,
-                &render_add_page(messages),
+                render_add_page(messages),
                 messages,
                 user_setting,
             ))

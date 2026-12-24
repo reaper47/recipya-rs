@@ -36,7 +36,7 @@ pub fn index(
             &messages.recipes(),
             path,
             data,
-            &render_index(fs_support, path, data, data_dir, messages),
+            render_index(fs_support, path, data, data_dir, messages),
             messages,
             user_setting,
         )
