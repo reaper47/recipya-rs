@@ -150,7 +150,6 @@ fn copy_assets_to_fs() -> Result<()> {
         ("img/icon/favicon.ico", "favicon.ico"),
         ("img/icon/favicon-16x16.png", "favicon-16x16.png"),
         ("img/icon/favicon-32x32.png", "favicon-32x32.png"),
-        ("img/icon/mstile-150x150.png", "mstile-150x150.png"),
         ("img/icon/safari-pinned-tab.svg", "safari-pinned-tab.svg"),
     ] {
         let dest = icon.join(dest);

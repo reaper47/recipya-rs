@@ -31,11 +31,9 @@ async fn test_static_files_routes_ok() -> Result<()> {
         ("/public/img/icon/favicon.ico", StatusCode::OK),
         ("/public/img/icon/favicon-16x16.png", StatusCode::OK),
         ("/public/img/icon/favicon-32x32.png", StatusCode::OK),
-        ("/public/img/icon/mstile-150x150.png", StatusCode::OK),
         ("/public/img/icon/safari-pinned-tab.svg", StatusCode::OK),
         ("/public/robots.txt", StatusCode::OK),
         ("/public/site.webmanifest", StatusCode::OK),
-        ("/public/browserconfig.xml", StatusCode::OK),
         ("/public/chicken-meat-pie.png", StatusCode::NOT_FOUND),
     ] {
         let res = app
@@ -43,7 +41,7 @@ async fn test_static_files_routes_ok() -> Result<()> {
             .oneshot(Request::builder().uri(path).body(Body::empty())?)
             .await?;
 
-        pretty_assertions::assert_eq!(res.status(), want_status, "Failed on route: {}", path);
+        pretty_assertions::assert_eq!(res.status(), want_status, "Failed on route: {path}");
     }
 
     Ok(())
