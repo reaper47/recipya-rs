@@ -459,7 +459,7 @@ mod tests_login {
             &res,
             &[
                 r#"<form class="card w-80 sm:w-96 bg-base-100 shadow-xl" hx-post="/auth/login">"#,
-                r#"<div class="card-body"><div class="chat chat-end"><div class="chat-image avatar"><div class="w-10 rounded-full"><img alt="Bananacat" src="/data/images/Icon/android-chrome-192x192.png"></div></div><div class="chat-bubble">The stove is hot. Shall we cook?</div></div>"#,
+                r#"<div class="card-body"><div class="chat chat-end"><div class="chat-image avatar"><img class="w-18" alt="Bananacat" src="/data/images/Icon/android-chrome-192x192.png" witdth="4rem"></div><div class="chat-bubble">The stove is hot. Shall we cook?</div></div>"#,
                 r#"<h2 class="card-title self-center underline">Log in to Recipya</h2>"#,
                 r#"<fieldset class="fieldset"><label class="label" for="email">Email</label><input class="input" id="email" type="email" required name="email" placeholder="Enter email address" autocomplete="username" value=""></fieldset>"#,
                 r#"<fieldset class="fieldset"><label class="label block" for="password">Password<a class="btn btn-sm btn-ghost float-right" href="/auth/forgot-password">Forgot your password?</a></label><input class="input" id="password" type="password" required name="password" placeholder="Enter password" autocomplete="current-password" value=""></fieldset>"#,

@@ -85,9 +85,7 @@ pub fn login(demo: &DemoState, signups: &SignupsState, messages: &Messages) -> M
                 div .card-body {
                     div class="chat chat-end" {
                       div class="chat-image avatar" {
-                        div class="w-10 rounded-full" {
-                          img alt="Bananacat" src="/data/images/Icon/android-chrome-192x192.png";
-                        }
+                          img .w-18 alt="Bananacat" src="/data/images/Icon/android-chrome-192x192.png" witdth="4rem";
                       }
                       div .chat-bubble {
                           (messages.login_form_greeting_1())

@@ -16,7 +16,6 @@ pub fn static_files_routes(state: &AppState) -> Router<AppState> {
         .route("/favicon.ico", get(static_files_handler))
         .route("/favicon-16x16.png", get(static_files_handler))
         .route("/favicon-32x32.png", get(static_files_handler))
-        .route("/mstile-150x150.png", get(static_files_handler))
         .route("/safari-pinned-tab.svg", get(static_files_handler))
         .route("/site.webmanifest", get(static_files_handler))
         .route("/public/{*file}", get(static_files_handler))
