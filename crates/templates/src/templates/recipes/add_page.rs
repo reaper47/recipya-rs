@@ -1,5 +1,5 @@
 use l10n::Messages;
-use maud::{Markup, PreEscaped, html};
+use maud::{Html, html};
 
 use integrations::api::all_apis;
 use integrations::{FileFormat, all_apps};
@@ -16,7 +16,7 @@ pub fn add_page(
     data: &Data,
     messages: &Messages,
     user_setting: &UserSettingDetails,
-) -> Markup {
+) -> Html {
     html! {
         @if data.is_hx_request {
             title hx-swap-oob="true" {
@@ -37,7 +37,7 @@ pub fn add_page(
     }
 }
 
-fn render_add_page(messages: &Messages) -> Markup {
+fn render_add_page(messages: &Messages) -> Html {
     html! {
         div class="grid w-full h-full grid-cols-1 gap-4 p-4 md:grid-cols-2 md:grid-rows-[auto_1fr] xl:m-auto xl:max-w-6xl md:grid-flow-col" {
             div class="card card-border bg-base-200 h-96 shadow-sm rounded-xl" {
@@ -61,7 +61,7 @@ fn render_add_page(messages: &Messages) -> Markup {
     }
 }
 
-fn render_fetch_websites_card(messages: &Messages) -> Markup {
+fn render_fetch_websites_card(messages: &Messages) -> Html {
     // let supported = messages.fetch_website_card_search_placeholder();
     let supported = messages.supported();
     let button_markup = html! {
@@ -90,7 +90,7 @@ fn render_fetch_websites_card(messages: &Messages) -> Markup {
     }
 }
 
-fn render_import_apps_card(messages: &Messages) -> Markup {
+fn render_import_apps_card(messages: &Messages) -> Html {
     let various_apps = messages.import_apps_card_various_apps();
     let various_markup = html! {
         button class="underline cursor-pointer" hx-get="/recipes/supported-applications" hx-target="#application-results" _="on click open #supported-apps-import-dialog" {
@@ -171,7 +171,7 @@ fn render_import_apps_card(messages: &Messages) -> Markup {
     }
 }
 
-fn render_manual_recipe_card(messages: &Messages) -> Markup {
+fn render_manual_recipe_card(messages: &Messages) -> Html {
     html! {
         figure {
             img class="object-cover w-full h-40 rounded-t-xl" src="/public/img/recipes/new/manual.webp" alt=(messages.manual_recipe_card_image_alt());
@@ -196,7 +196,7 @@ fn render_manual_recipe_card(messages: &Messages) -> Markup {
     }
 }
 
-fn render_digitise_card(messages: &Messages) -> Markup {
+fn render_digitise_card(messages: &Messages) -> Html {
     html! {
         figure {
             img class="object-cover w-full h-40 rounded-t-xl" src="/public/img/recipes/new/camera.webp" alt=(messages.scan_card_image_alt());
@@ -223,7 +223,7 @@ fn render_digitise_card(messages: &Messages) -> Markup {
     }
 }
 
-fn add_digitise_dialog(messages: &Messages) -> Markup {
+fn add_digitise_dialog(messages: &Messages) -> Html {
     html! {
         dialog #digitise-recipes-dialog .modal {
             div #digitise-recipes-dialog-container class="modal-box max-w-none w-96 max-h-[92vh] p-4 flex flex-col" {
@@ -244,7 +244,7 @@ fn add_digitise_dialog(messages: &Messages) -> Markup {
     }
 }
 
-fn digitise_with_llm_tab(messages: &Messages) -> Markup {
+fn digitise_with_llm_tab(messages: &Messages) -> Html {
     html! {
         label .tab title=(messages.add_digitise_dialog_ai_tab_placeholder()) {
             input type="radio" name="digitise-recipe-tab" checked _="on click set #digitise-recipes-dialog-container.style.width to ''";
@@ -259,7 +259,7 @@ fn digitise_with_llm_tab(messages: &Messages) -> Markup {
 }
 
 #[allow(unused)]
-fn digitise_with_api_tab(messages: &Messages) -> Markup {
+fn digitise_with_api_tab(messages: &Messages) -> Html {
     html! {
         label .tab title=(messages.add_digitise_dialog_ocr_tab_description()) {
             input type="radio" name="digitise-recipe-tab" _="on click set #digitise-recipes-dialog-container.style.width to ''";
@@ -285,7 +285,7 @@ fn digitise_with_api_tab(messages: &Messages) -> Markup {
 }
 
 #[allow(clippy::too_many_lines)]
-fn import_recipes_dialog(messages: &Messages) -> Markup {
+fn import_recipes_dialog(messages: &Messages) -> Html {
     html! {
         dialog #import-recipes-dialog .modal {
             div #import-recipes-dialog-container class="modal-box max-w-none w-96 max-h-[92vh] p-4 flex flex-col" {
@@ -516,7 +516,7 @@ fn import_recipes_dialog(messages: &Messages) -> Markup {
     }
 }
 
-fn supported_apps_import_dialog(messages: &Messages) -> Markup {
+fn supported_apps_import_dialog(messages: &Messages) -> Html {
     html! {
         dialog #supported-apps-import-dialog .modal {
             div class="modal-box h-2/3" {
@@ -525,8 +525,8 @@ fn supported_apps_import_dialog(messages: &Messages) -> Markup {
                 }
                 h3 .mb-1 {
                     label .floating-label {
-                        input type="search" placeholder=(messages.import_apps_card_search_placeholder()) class=(PreEscaped("input input-sm w-11/12"))
-                            _=(PreEscaped("on input show <tbody>tr/> in next <table/> when its textContent.toLowerCase() contains my value.toLowerCase()"));
+                        input type="search" placeholder=(messages.import_apps_card_search_placeholder()) class=(Html::from_already_escaped_const("input input-sm w-11/12"))
+                            _=(Html::from_already_escaped_const("on input show <tbody>tr/> in next <table/> when its textContent.toLowerCase() contains my value.toLowerCase()"));
                     }
                 }
                 div .overflow-x-auto {
@@ -552,7 +552,7 @@ fn supported_apps_import_dialog(messages: &Messages) -> Markup {
     }
 }
 
-fn supported_websites_dialog(messages: &Messages) -> Markup {
+fn supported_websites_dialog(messages: &Messages) -> Html {
     html! {
         dialog #supported-websites-dialog .modal {
             div class="modal-box h-2/3" {
@@ -562,7 +562,7 @@ fn supported_websites_dialog(messages: &Messages) -> Markup {
                 h3 .mb-1 {
                     label .floating-label {
                         input type="search" placeholder=(messages.fetch_website_card_search_placeholder()) class="input input-sm w-11/12"
-                              _=(PreEscaped("on input show <tbody>tr/> in next <table/> when its textContent.toLowerCase() contains my value.toLowerCase()"));
+                              _=(Html::from_already_escaped_const("on input show <tbody>tr/> in next <table/> when its textContent.toLowerCase() contains my value.toLowerCase()"));
                     }
                 }
                 div .overflow-x-auto {
@@ -585,7 +585,7 @@ fn supported_websites_dialog(messages: &Messages) -> Markup {
     }
 }
 
-fn websites_dialog(messages: &Messages) -> Markup {
+fn websites_dialog(messages: &Messages) -> Html {
     html! {
         dialog #websites-dialog .modal {
             div class="modal-box max-w-md" {
@@ -599,7 +599,7 @@ fn websites_dialog(messages: &Messages) -> Markup {
                     (messages.fetch_website_card_dialog_description())
                 }
                 form class="flex flex-col gap-3" hx-post="/recipes/add/website" hx-swap="none"
-                    _=(PreEscaped("on submit call #websites-dialog.close() then set me.querySelector('textarea').value to ''")) {
+                    _=(Html::from_already_escaped_const("on submit call #websites-dialog.close() then set me.querySelector('textarea').value to ''")) {
                     textarea class="textarea w-full text-sm" name="urls" rows="10" placeholder="https://example.com/recipe-1\nhttps://example.com/recipe-2\nhttps://example.com/recipe-3" {}
                     div class="flex justify-end gap-2" {
                         button type="button" class="btn btn-ghost btn-sm" _="on click set #websites-dialog's querySelector('textarea').value to '' then call #websites-dialog.close()" {
@@ -616,7 +616,7 @@ fn websites_dialog(messages: &Messages) -> Markup {
 }
 
 /// Renders the content of the digitise recipes dialog's AI tab.
-pub fn render_digitise_dialog_content(messages: &Messages, data: &AiData) -> Markup {
+pub fn render_digitise_dialog_content(messages: &Messages, data: &AiData) -> Html {
     html! {
         div .text-sm {
             @if data.configured_providers.is_empty() {

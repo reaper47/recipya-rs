@@ -3,7 +3,7 @@ use std::sync::Arc;
 use fluent_static::Message;
 use jiff::SignedDuration;
 use l10n::Messages;
-use maud::{Markup, PreEscaped, html};
+use maud::{Html, html};
 use models::recipe::structs::nutrition::{Nutrition, NutritionPerServingDetails};
 use models::types::Source;
 use serde_json::json;
@@ -32,7 +32,7 @@ pub fn view_recipe(
     data: &Data,
     user_setting: &UserSettingDetails,
     messages: &Messages,
-) -> Result<Markup> {
+) -> Result<Html> {
     let view = data
         .recipes
         .first()
@@ -68,7 +68,7 @@ pub fn view_recipe_helper(
     data_dir: &DataDir,
     data: &Data,
     messages: &Messages,
-) -> Result<Markup> {
+) -> Result<Html> {
     let view = data
         .recipes
         .first()
@@ -82,7 +82,7 @@ pub fn view_recipe_helper(
     Ok(html! {
         @if let Ok(schema) = serde_json::to_string(&view.recipe_details.to_schema()) {
             script type="application/ld+json" {
-                (PreEscaped(&schema))
+                (Html::from_already_escaped(schema))
             }
         }
 
@@ -244,7 +244,7 @@ pub fn view_recipe_helper(
                                     (messages.recipe_page_notes())
                                 }
                                 div class="prose gap-2 py-2 px-4" {
-                                    (PreEscaped(markdown::to_html(notes)))
+                                    (Html::from_already_escaped(markdown::to_html(notes)))
                                 }
                             }
                         }
@@ -257,7 +257,7 @@ pub fn view_recipe_helper(
     })
 }
 
-fn print_description(recipe: &Recipe, messages: &Messages) -> Markup {
+fn print_description(recipe: &Recipe, messages: &Messages) -> Html {
     html! {
         @if let Some(description) = &recipe.description {
             div class="hidden print:block print:mx-2" {
@@ -272,7 +272,7 @@ fn print_description(recipe: &Recipe, messages: &Messages) -> Markup {
     }
 }
 
-fn print_source(recipe: &Recipe, messages: &Messages) -> Markup {
+fn print_source(recipe: &Recipe, messages: &Messages) -> Html {
     let source = recipe.source.as_str();
 
     html! {
@@ -307,7 +307,7 @@ fn render_header(
     recipe: &Recipe,
     recipe_details: &RecipeDetails,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         h2 class="card-title bg-base-200 px-2 pt-2 place-content-center rounded-t-2xl print:border-b print:border-black" style="justify-content: space-between" {
             @if !data.is_preview {
@@ -326,7 +326,7 @@ fn render_header(
     }
 }
 
-fn render_left_controls(recipe_id: i64, data: &Data, messages: &Messages) -> Markup {
+fn render_left_controls(recipe_id: i64, data: &Data, messages: &Messages) -> Html {
     html! {
         span class="grid grid-flow-col place-items-center pb-2 print:hidden" {
             button #wakelock-button title=(messages.recipe_page_toggle_screen_lock())
@@ -362,7 +362,7 @@ fn render_right_controls(
     is_favourite: bool,
     data: &Data,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         span class="hidden md:hidden" {
             div #recipe-menu popover style="inset: unset; top: 3.5rem; right: 0.5rem;"
@@ -556,7 +556,7 @@ fn render_right_controls(
     }
 }
 
-fn render_ingredients(recipe_details: &RecipeDetails, messages: &Messages) -> Markup {
+fn render_ingredients(recipe_details: &RecipeDetails, messages: &Messages) -> Html {
     let ingredients = &recipe_details.ingredients;
     let col_count = if ingredients.len() > 10 {
         "column-count: 2"
@@ -610,7 +610,7 @@ fn render_ingredients(recipe_details: &RecipeDetails, messages: &Messages) -> Ma
     }
 }
 
-fn render_instructions(recipe_details: &RecipeDetails, messages: &Messages) -> Markup {
+fn render_instructions(recipe_details: &RecipeDetails, messages: &Messages) -> Html {
     html! {
         h1 class="text-sm print:ml-2 print:mb-1" {
             b {
@@ -628,7 +628,7 @@ fn render_instructions(recipe_details: &RecipeDetails, messages: &Messages) -> M
                             @for ins in section.items.iter() {
                                 li class="print:mr-4" {
                                     span class="text-sm whitespace-pre-line" {
-                                        (PreEscaped(&ins.text))
+                                        (Html::from_already_escaped(ins.text.clone()))
                                     }
                                 }
                             }
@@ -641,7 +641,7 @@ fn render_instructions(recipe_details: &RecipeDetails, messages: &Messages) -> M
                     @for ins in items.iter() {
                         li class="print:mr-4" {
                             span class="text-sm whitespace-pre-line" {
-                                (PreEscaped(&ins.text))
+                                (Html::from_already_escaped(ins.text.clone()))
                             }
                         }
                     }
@@ -656,7 +656,7 @@ fn render_media(
     recipe_details: &RecipeDetails,
     data_dir: &DataDir,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         div class="w-[95vw] md:w-full text-center border-b border-gray-700 md:col-span-3 md:border-r md:border-b-0 flex items-center justify-center print:hidden" {
             @match recipe_details.num_media()  {
@@ -753,7 +753,7 @@ fn render_media(
     }
 }
 
-fn render_nutrition(recipe_details: &RecipeDetails, messages: &Messages) -> Markup {
+fn render_nutrition(recipe_details: &RecipeDetails, messages: &Messages) -> Html {
     html! {
         table class="table table-zebra table-xs print:hidden" {
             thead {
@@ -942,7 +942,7 @@ fn nutrition_per_serving_data(
     ]
 }
 
-fn render_source(source: &Source, messages: &Messages) -> Markup {
+fn render_source(source: &Source, messages: &Messages) -> Html {
     html! {
         @match source {
             Source::Url(url) => {
@@ -976,7 +976,7 @@ fn render_source(source: &Source, messages: &Messages) -> Markup {
     }
 }
 
-fn render_tools(recipe_details: &RecipeDetails, messages: &Messages) -> Markup {
+fn render_tools(recipe_details: &RecipeDetails, messages: &Messages) -> Html {
     html! {
         @if !recipe_details.tools.is_empty() {
             h1 class="text-sm print:mb-1" {
@@ -1006,7 +1006,7 @@ fn render_tools(recipe_details: &RecipeDetails, messages: &Messages) -> Markup {
 }
 
 /// Renders the ingredient and the instruction lists.
-pub fn render_ingredients_instructions(recipe: &RecipeDetails, messages: &Messages) -> Markup {
+pub fn render_ingredients_instructions(recipe: &RecipeDetails, messages: &Messages) -> Html {
     html! {
         div #ingredients-instructions-container class="grid text-sm md:grid-cols-6 md:col-span-6" {
             div class="col-span-6 border-gray-700 border-y px-4 py-2 md:col-span-2 md:border-r md:border-y-0 print:hidden" {
@@ -1066,7 +1066,7 @@ pub fn render_ingredients_instructions(recipe: &RecipeDetails, messages: &Messag
     }
 }
 
-fn render_ingredients_list(ingredients: &[Item]) -> Markup {
+fn render_ingredients_list(ingredients: &[Item]) -> Html {
     html! {
         ul #ingredients-list-container class="list grid gap-1" {
             @for ingredient in ingredients {
@@ -1083,7 +1083,7 @@ fn render_ingredients_list(ingredients: &[Item]) -> Markup {
     }
 }
 
-fn render_instructions_list(instructions: &[Item], messages: &Messages) -> Markup {
+fn render_instructions_list(instructions: &[Item], messages: &Messages) -> Html {
     html! {
         ol class="grid list-decimal" {
             @for (idx, instruction) in instructions.iter().enumerate() {
@@ -1091,7 +1091,7 @@ fn render_instructions_list(instructions: &[Item], messages: &Messages) -> Marku
                     _="on mousedown toggle .line-through toggle .opacity-40 then if I match .line-through then add .invisible to .timer in me else remove .invisible from .timer in me" {
                     div .flex {
                         div class="whitespace-pre-line w-full transition-all" {
-                            (PreEscaped(&instruction.text))
+                            (Html::from_already_escaped(instruction.text.clone()))
                         }
                          @if let Some(d) = instruction.duration_seconds {
                             div id={ "timer-container-" (idx) } class="timer-container" _="on mousedown halt the event"{
@@ -1119,7 +1119,7 @@ fn format_timer_label(seconds: i32, messages: &Messages) -> String {
         .to_string()
 }
 
-fn render_countdown(id: &str, num_seconds: i32, messages: &Messages) -> Markup {
+fn render_countdown(id: &str, num_seconds: i32, messages: &Messages) -> Html {
     let hours = num_seconds / 3600;
     let minutes = (num_seconds % 3600) / 60;
     let seconds = num_seconds % 60;
@@ -1179,7 +1179,7 @@ pub fn render_favourite_button(
     is_deletable: bool,
     is_view_recipe: bool,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     let id = format!("favourite-{recipe_id}");
 
     let class = if is_view_recipe {

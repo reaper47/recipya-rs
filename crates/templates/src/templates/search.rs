@@ -1,13 +1,13 @@
 use fluent_static::Message;
 use l10n::Messages;
-use maud::{Markup, PreEscaped, html};
+use maud::{Html, html};
 
 use models::data::SearchbarData;
 
 use super::icons;
 
 /// Renders the searchbar.
-pub(super) fn searchbar(data: &SearchbarData, messages: &Messages) -> Markup {
+pub(super) fn searchbar(data: &SearchbarData, messages: &Messages) -> Html {
     html! {
         div class="relative w-full" {
             label class="input input-sm flex justify-between px-0 gap-2 z-20 w-full" {
@@ -25,7 +25,7 @@ pub(super) fn searchbar(data: &SearchbarData, messages: &Messages) -> Markup {
                     hx-include="this"
                     hx-swap="innerHTML"
                     hx-push-url="false"
-                    _=(PreEscaped("
+                    _=(Html::from_already_escaped_const("
                         on keyup
                             if event.target.value !== '' then
                                 remove .md:block from #search-shortcut
@@ -46,7 +46,7 @@ pub(super) fn searchbar(data: &SearchbarData, messages: &Messages) -> Markup {
 
             ul #search-suggestions-menu
                 class="hidden grid absolute top-full left-1/2 -translate-x-1/2 mt-1 menu bg-base-300 rounded-box shadow-lg z-50 max-h-60 overflow-y-auto w-full"
-                _=(PreEscaped("
+                _=(Html::from_already_escaped_const("
                     on htmx:afterSwap
                         if my.children.length > 0 then
                             remove .hidden from me
@@ -63,7 +63,7 @@ pub(super) fn searchbar(data: &SearchbarData, messages: &Messages) -> Markup {
     }
 }
 
-fn render_sort_options_button(sort: &str, messages: &Messages) -> Markup {
+fn render_sort_options_button(sort: &str, messages: &Messages) -> Html {
     html! {
         div class="dropdown dropdown-left ml-1" title=(messages.sort_recipes_label()) aria-label=(messages.sort_recipes_label()) {
             div tabindex="0" role="button" class="btn btn-sm p-1" {
@@ -89,7 +89,7 @@ fn search_sort_option(
     subtitle: Option<&str>,
     value: &str,
     selected_opt: &str,
-) -> Markup {
+) -> Html {
     let id = format!("sort-opt-{value}");
     html! {
         fieldset class="fieldset flex" {
@@ -102,7 +102,7 @@ fn search_sort_option(
                 span .ml-1 {
                     (title)
                     @if let Some(sub) = subtitle {
-                        (PreEscaped("<br/>"))
+                        (Html::from_already_escaped_const("<br/>"))
                         (sub)
                     }
                 }
@@ -116,7 +116,7 @@ pub fn render_search_favourites_button(
     is_show_favourites: bool,
     is_oob_swap: bool,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         div #search-favourites hx-swap-oob=[is_oob_swap.then_some("true")] {
             input #fav type="hidden" name="fav" value=(is_show_favourites);
@@ -132,7 +132,7 @@ pub fn render_search_favourites_button(
     }
 }
 
-fn render_select_recipes_button(messages: &Messages) -> Markup {
+fn render_select_recipes_button(messages: &Messages) -> Html {
     html! {
         div #select-recipes {
             button #toggle-select-recipes-button type="button"
@@ -148,7 +148,7 @@ fn render_select_recipes_button(messages: &Messages) -> Markup {
 }
 
 /// Renders the search help pop up.
-pub(super) fn search_help(messages: &Messages) -> Markup {
+pub(super) fn search_help(messages: &Messages) -> Html {
     let data = search_help_data(messages);
 
     html! {
@@ -287,7 +287,7 @@ fn search_help_data(messages: &Messages) -> [(Message, String); 20] {
 }
 
 /// Renders the component to display when there are no search results.
-pub fn no_results(is_favourites: bool, messages: &Messages) -> Markup {
+pub fn no_results(is_favourites: bool, messages: &Messages) -> Html {
     html! {
         div #list-recipes class="grid place-content-center text-sm text-center h-3/5 md:text-base" {
             p .pt-2 {

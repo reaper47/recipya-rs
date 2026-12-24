@@ -1,4 +1,4 @@
-use maud::{Markup, html};
+use maud::{Html, html};
 
 /// Truncates a string to the specified number of characters and appends an ellipsis (`…`) if truncated.
 pub(super) fn cut_string(s: &str, num_chars: usize) -> String {
@@ -18,15 +18,11 @@ pub(super) enum Replace {
 
 enum Piece<'a> {
     Text(&'a str),
-    Slot(&'a Markup),
+    Slot(&'a Html),
 }
 
 /// Injects HTML markup into a Fluent message.
-pub(super) fn inject_markup_in_message(
-    text: &str,
-    slots: &[(&str, Markup)],
-    mode: &Replace,
-) -> Markup {
+pub(super) fn inject_markup_in_message(text: &str, slots: &[(&str, Html)], mode: &Replace) -> Html {
     let mut pieces = Vec::new();
     let mut rest = text;
 

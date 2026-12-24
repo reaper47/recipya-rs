@@ -1,10 +1,10 @@
 use l10n::Messages;
-use maud::{Markup, PreEscaped, html};
+use maud::{Html, html};
 
 const BUILD_HASH: &str = env!("BUILD_HASH");
 
 /// Renders the <head> section of the HTML.
-pub(super) fn head(title: &str) -> Markup {
+pub(super) fn head(title: &str) -> Html {
     html! {
         head {
             title hx-swap-oob="true" {
@@ -47,7 +47,7 @@ pub(super) fn head(title: &str) -> Markup {
 }
 
 /// Renders a notification toast.
-pub(super) fn toast(messages: &Messages) -> Markup {
+pub(super) fn toast(messages: &Messages) -> Html {
     html! {
         div #toast-container class="toast toast-top toast-end hidden z-20 cursor-default" {
             div class="hidden alert-error alert-info alert-success alert-warning" {}
@@ -71,7 +71,7 @@ pub(super) fn toast_sse(
     content: &str,
     is_toast_visible: bool,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         (toast(messages))
         div #sse-notification-container class={
@@ -84,7 +84,7 @@ pub(super) fn toast_sse(
                 p class="font-medium text-center pb-1" {
                     (title)
                 }
-                (PreEscaped(content))
+                (Html::from_already_escaped(content.into()))
             }
         }
     }

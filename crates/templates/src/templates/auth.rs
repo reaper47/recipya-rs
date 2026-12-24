@@ -1,4 +1,4 @@
-use maud::{Markup, html};
+use maud::{Html, html};
 
 use config::{DemoState, SignupsState};
 use l10n::Messages;
@@ -6,7 +6,7 @@ use l10n::Messages;
 use crate::templates::layouts;
 
 /// Renders the forgot password request form.
-pub fn forgot_password(messages: &Messages) -> Markup {
+pub fn forgot_password(messages: &Messages) -> Html {
     layouts::auth(
         &messages.forgot_password_form_title(),
         &html! {
@@ -40,7 +40,7 @@ pub fn forgot_password(messages: &Messages) -> Markup {
 }
 
 /// Renders the forgot password reset form.
-pub fn forgot_password_reset(token: &str, messages: &Messages) -> Markup {
+pub fn forgot_password_reset(token: &str, messages: &Messages) -> Html {
     layouts::auth(
         &messages.reset_password_form_title(),
         &html! {
@@ -77,7 +77,7 @@ pub fn forgot_password_reset(token: &str, messages: &Messages) -> Markup {
 }
 
 /// Renders the login form template.
-pub fn login(demo: &DemoState, signups: &SignupsState, messages: &Messages) -> Markup {
+pub fn login(demo: &DemoState, signups: &SignupsState, messages: &Messages) -> Html {
     layouts::auth(
         &messages.login_form_tab_title(),
         &html! {
@@ -138,7 +138,7 @@ pub fn login(demo: &DemoState, signups: &SignupsState, messages: &Messages) -> M
 }
 
 /// Renders the user registration page.
-pub fn register(messages: &Messages) -> Markup {
+pub fn register(messages: &Messages) -> Html {
     layouts::auth(
         &messages.register_form_tab_title(),
         &html! {

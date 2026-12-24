@@ -1,4 +1,4 @@
-use maud::{DOCTYPE, Markup, PreEscaped, html};
+use maud::{DOCTYPE, Html, ToHtml, html};
 
 use l10n::Messages;
 use models::{paper::PaperSize, recipe::structs::recipe::Category};
@@ -7,7 +7,7 @@ use super::layouts;
 use crate::settings::SEARCH_INPUT_JS;
 
 /// Renders each of the categories as an option.
-pub fn render_categories_for_datalist(categories: &[Category]) -> Markup {
+pub fn render_categories_for_datalist(categories: &[Category]) -> Html {
     html! {
         @for c in categories {
             option value=(c.name) {}
@@ -16,7 +16,7 @@ pub fn render_categories_for_datalist(categories: &[Category]) -> Markup {
 }
 
 /// Renders the paper sizes table.
-pub fn render_paper_sizes_table(data: &[(usize, &str, &PaperSize)], messages: &Messages) -> Markup {
+pub fn render_paper_sizes_table(data: &[(usize, &str, &PaperSize)], messages: &Messages) -> Html {
     html! {
         div class="card bg-base-100 shadow-sm p-2 min-w-[50vw]" {
             div .card-body {
@@ -28,7 +28,7 @@ pub fn render_paper_sizes_table(data: &[(usize, &str, &PaperSize)], messages: &M
                                 path d="m21 21-4.3-4.3" {}
                             }
                         }
-                        input type="search" placeholder=(messages.paper_sizes_search_placeholder()) _=(PreEscaped(SEARCH_INPUT_JS));
+                        input type="search" placeholder=(messages.paper_sizes_search_placeholder()) _=(Html::from_already_escaped_const(SEARCH_INPUT_JS));
                     }
                 }
                 div class="overflow-auto h-[50vh]" {
@@ -84,7 +84,7 @@ pub fn render_paper_sizes_table(data: &[(usize, &str, &PaperSize)], messages: &M
 }
 
 /// Renders content for the print view of a component.
-pub fn render_print_view(content: &Markup, messages: &Messages) -> Markup {
+pub fn render_print_view(content: impl ToHtml, messages: &Messages) -> Html {
     html! {
         (DOCTYPE)
         html {
@@ -105,7 +105,7 @@ pub fn render_print_view(content: &Markup, messages: &Messages) -> Markup {
 }
 
 /// Renders a share link component.
-pub fn share_link(url: &str, messages: &Messages) -> Markup {
+pub fn share_link(url: &str, messages: &Messages) -> Html {
     html! {
         div class="grid grid-flow-col gap-2" {
             label {
@@ -119,7 +119,7 @@ pub fn share_link(url: &str, messages: &Messages) -> Markup {
 }
 
 /// Renders a simple page that displays a message.
-pub fn simple(title: &str, content: &str, messages: &Messages) -> Markup {
+pub fn simple(title: &str, content: &str, messages: &Messages) -> Html {
     layouts::auth(
         title,
         &html! {
