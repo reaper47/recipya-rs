@@ -1,5 +1,5 @@
 use jiff::tz::TimeZone;
-use maud::{Markup, PreEscaped, html};
+use maud::{Html, html};
 use models::types::Rating;
 
 use l10n::Messages;
@@ -39,7 +39,7 @@ impl From<RecipeTimeline> for Event {
 }
 
 /// Renders the timeline dialog for a recipe.
-pub fn render_dialog(recipe_id: i64, events: &[Event], messages: &Messages) -> Markup {
+pub fn render_dialog(recipe_id: i64, events: &[Event], messages: &Messages) -> Html {
     html! {
         dialog #timeline-dialog .modal {
             div class="modal-box relative w-fit max-w-[80vw] overflow-auto" {
@@ -124,7 +124,7 @@ pub fn render_dialog(recipe_id: i64, events: &[Event], messages: &Messages) -> M
     }
 }
 
-pub fn render_events(recipe_id: i64, events: &[Event], messages: &Messages) -> Markup {
+pub fn render_events(recipe_id: i64, events: &[Event], messages: &Messages) -> Html {
     let num_events = events.len();
 
     html! {
@@ -141,7 +141,7 @@ pub fn render_event(
     num_events: usize,
     recipe_id: i64,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     let timeline_edit_url = format!(
         "/recipes/{recipe_id}/timelines/{}/edit?index={}&max-index={}",
         event.id, index, num_events
@@ -199,7 +199,7 @@ pub fn render_event(
     }
 }
 
-fn edit_button(timeline_edit_url: &str, hx_target: &str) -> Markup {
+fn edit_button(timeline_edit_url: &str, hx_target: &str) -> Html {
     html! {
         button class="btn btn-ghost btn-square btn-sm" hx-get=(timeline_edit_url) hx-target={ "#" (hx_target) } hx-swap="outerHTML" {
             (icons::pencil(false))
@@ -218,7 +218,7 @@ pub fn render_edit(
     num_events: usize,
     recipe_id: i64,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     let event_id = event.id;
     let local_time = event
         .created_at
@@ -318,7 +318,7 @@ pub fn render_edit(
                                 end",
                         ));
 
-                (PreEscaped(format!(r"<script>
+                (Html::from_already_escaped(format!(r"<script>
                     document.querySelector('#{date_id}').value = (new Date('{local_time}')).toISOString().split('T')[0];
                     document.querySelector('#{cally_timeline_id}').innerText = (new Date('{local_time}')).toISOString().split('T')[0];
                 </script>")))

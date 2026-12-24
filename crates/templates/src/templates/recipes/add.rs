@@ -1,5 +1,5 @@
 use l10n::Messages;
-use maud::{Markup, PreEscaped, html};
+use maud::{Html, html};
 
 use models::data::{Data, ViewRecipe};
 use models::recipe::structs::recipe::{Category, Keyword};
@@ -22,7 +22,7 @@ pub fn add_recipe_manual(
     categories: &[Category],
     keywords: &[Keyword],
     messages: &Messages,
-) -> Markup {
+) -> Html {
     let path = "/add/manual";
     let view = data.recipes.first();
 
@@ -45,7 +45,7 @@ fn render_add_recipe_manual(
     categories: &[Category],
     keywords: &[Keyword],
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         section .p-2 {
             div class="flex justify-center" {
@@ -147,7 +147,7 @@ pub fn render_categories(
     view: Option<&ViewRecipe>,
     categories: &[Category],
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         fieldset .fieldset {
             label .label for="category" {
@@ -166,7 +166,7 @@ pub fn render_categories(
     }
 }
 
-fn render_description(view: Option<&ViewRecipe>, messages: &Messages) -> Markup {
+fn render_description(view: Option<&ViewRecipe>, messages: &Messages) -> Html {
     html! {
         textarea name="description" placeholder=(messages.recipe_page_description_placeholder()) class="textarea textarea-ghost w-full h-full resize-none rounded-none focus:outline-none" {
             (
@@ -176,7 +176,7 @@ fn render_description(view: Option<&ViewRecipe>, messages: &Messages) -> Markup 
     }
 }
 
-pub(super) fn render_ingredients(view: Option<&ViewRecipe>, messages: &Messages) -> Markup {
+pub(super) fn render_ingredients(view: Option<&ViewRecipe>, messages: &Messages) -> Html {
     html! {
         (add_section("ingredient", Some("section-base-ingredient"), Some("hidden"), messages))
         h2 class="font-semibold text-center pb-2" {
@@ -227,7 +227,7 @@ pub(super) fn render_ingredients(view: Option<&ViewRecipe>, messages: &Messages)
     }
 }
 
-fn render_instructions(view: Option<&ViewRecipe>, messages: &Messages) -> Markup {
+fn render_instructions(view: Option<&ViewRecipe>, messages: &Messages) -> Html {
     html! {
         (add_section("instruction", Some("section-base-instruction"), Some("hidden"), messages))
         h2 class="font-semibold text-center pb-2" {
@@ -278,14 +278,14 @@ fn render_instructions(view: Option<&ViewRecipe>, messages: &Messages) -> Markup
     }
 }
 
-fn render_keywords(view: Option<&ViewRecipe>, keywords: &[Keyword], messages: &Messages) -> Markup {
+fn render_keywords(view: Option<&ViewRecipe>, keywords: &[Keyword], messages: &Messages) -> Html {
     html! {
         @if let Some(v) = view {
             @for kw in v.recipe_details.keywords.iter() {
                 div class="badge badge-sm badge-neutral p-3 pr-0" {
                     input type="hidden" name="keyword" value=(kw);
                     span class="select-none" { (kw) }
-                    button type="button" class="btn btn-xs btn-ghost" _=(PreEscaped("on click remove closest <div/>")) { "X" }
+                    button type="button" class="btn btn-xs btn-ghost" _=(Html::from_already_escaped_const("on click remove closest <div/>")) { "X" }
                 }
             }
         }
@@ -293,7 +293,7 @@ fn render_keywords(view: Option<&ViewRecipe>, keywords: &[Keyword], messages: &M
     }
 }
 
-fn render_nutrition_table(messages: &Messages) -> Markup {
+fn render_nutrition_table(messages: &Messages) -> Html {
     html! {
         table class="table table-zebra table-xs" {
             (nutrition_table_header(messages))
@@ -349,7 +349,7 @@ fn render_nutrition_table(messages: &Messages) -> Markup {
     }
 }
 
-fn render_source(view: Option<&ViewRecipe>, messages: &Messages) -> Markup {
+fn render_source(view: Option<&ViewRecipe>, messages: &Messages) -> Html {
     let source = view.map_or_else(Source::default, |v| v.recipe_details.recipe.source.clone());
 
     html! {
@@ -365,7 +365,7 @@ fn render_source(view: Option<&ViewRecipe>, messages: &Messages) -> Markup {
     }
 }
 
-fn render_times(view: Option<&ViewRecipe>, messages: &Messages) -> Markup {
+fn render_times(view: Option<&ViewRecipe>, messages: &Messages) -> Html {
     html! {
         div class="flex justify-self-center items-center gap-1 cursor-default" title=(messages.recipe_page_prep_time()) {
             span data-tip=(messages.recipe_page_prep_time()) class="tooltip tooltip-left" {
@@ -400,7 +400,7 @@ fn render_times(view: Option<&ViewRecipe>, messages: &Messages) -> Markup {
     }
 }
 
-fn render_tools(view: Option<&ViewRecipe>, messages: &Messages) -> Markup {
+fn render_tools(view: Option<&ViewRecipe>, messages: &Messages) -> Html {
     html! {
         h2 class="font-semibold text-center pb-2" {
             span .underline {
@@ -423,7 +423,7 @@ fn render_tools(view: Option<&ViewRecipe>, messages: &Messages) -> Markup {
     }
 }
 
-fn render_yield(view: Option<&ViewRecipe>, messages: &Messages) -> Markup {
+fn render_yield(view: Option<&ViewRecipe>, messages: &Messages) -> Html {
     html! {
         fieldset .fieldset {
             label .label for="servings" {

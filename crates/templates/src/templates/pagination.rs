@@ -1,6 +1,6 @@
 use std::cmp;
 
-use maud::{Markup, html};
+use maud::{Html, html};
 
 use l10n::Messages;
 use models::data::{PageSlot, PaginationData};
@@ -8,7 +8,7 @@ use models::data::{PageSlot, PaginationData};
 use crate::templates::helpers::{Replace, inject_markup_in_message};
 
 /// Renders the pagination strip.
-pub(super) fn pagination(p: &PaginationData, messages: &Messages) -> Markup {
+pub(super) fn pagination(p: &PaginationData, messages: &Messages) -> Html {
     let oob_attr = if p.htmx.is_swap {
         Some("innerHTML:#pagination-anchor")
     } else {
@@ -106,7 +106,7 @@ pub(super) fn pagination(p: &PaginationData, messages: &Messages) -> Markup {
     }
 }
 
-fn render_summary(p: &PaginationData, messages: &Messages) -> Markup {
+fn render_summary(p: &PaginationData, messages: &Messages) -> Html {
     let from_num = calc_start_result(p.selected, p.results_per_page);
     let from = messages.count(from_num);
     let from_markup = html! {

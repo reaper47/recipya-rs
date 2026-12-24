@@ -2,7 +2,7 @@ use std::path::Path;
 use std::sync::Arc;
 
 use l10n::Messages;
-use maud::{Markup, PreEscaped, html};
+use maud::{Html, html};
 use models::recipe::structs::recipe::Keyword;
 use models::recipe::structs::tool::ToolRecipe;
 use models::types::Rating;
@@ -16,7 +16,7 @@ use crate::recipes::render_favourite_button;
 use crate::templates::helpers::cut_string;
 use crate::templates::icons;
 
-pub(super) fn add_tool(tool: Option<&ToolRecipe>, messages: &Messages) -> Markup {
+pub(super) fn add_tool(tool: Option<&ToolRecipe>, messages: &Messages) -> Html {
     html! {
         li .pb-2 data-drag-row {
             div class="grid grid-flow-col items-center" {
@@ -36,7 +36,7 @@ pub(super) fn add_tool(tool: Option<&ToolRecipe>, messages: &Messages) -> Markup
                         (messages.action_add())
                     }
                     button type="button" class="delete-button btn btn-square btn-sm btn-outline btn-error"
-                        _=(PreEscaped("on click
+                        _=(Html::from_already_escaped_const("on click
                             if (closest <ol/>).childElementCount > 1
                                 remove closest <li/>
                             else
@@ -49,7 +49,7 @@ pub(super) fn add_tool(tool: Option<&ToolRecipe>, messages: &Messages) -> Markup
     }
 }
 
-pub(super) fn add_ingredient(name: &str, messages: &Messages) -> Markup {
+pub(super) fn add_ingredient(name: &str, messages: &Messages) -> Html {
     html! {
         (add_section("ingredient", None, None, messages))
         (add_ingredient_without_section(name, None, messages))
@@ -60,7 +60,7 @@ pub(super) fn add_ingredient_without_section(
     name: &str,
     section: Option<&str>,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     let input_name =
         section.map_or_else(|| "ingredient".to_string(), |s| format!("ingredient<>{s}"));
 
@@ -95,7 +95,7 @@ pub(super) fn add_instruction(
     name: &str,
     section_base_class: Option<&str>,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         (add_section("instruction", None, section_base_class, messages))
         (add_instruction_without_section(name, None, messages))
@@ -106,7 +106,7 @@ pub(super) fn add_instruction_without_section(
     name: &str,
     section: Option<&str>,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     let textarea_name = section.map_or_else(
         || "instruction".to_string(),
         |s| format!("instruction<>{s}"),
@@ -147,7 +147,7 @@ pub(super) fn add_section(
     id: Option<&str>,
     base_class: Option<&str>,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         li id=[id] class=[base_class] data-drag-row {
             div class="flex items-center" data-drageable draggable="true" {
@@ -202,7 +202,7 @@ pub fn list_recipes(
     data: &Data,
     data_dir: &DataDir,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     let is_tile_deletable = data.searchbar.clone().unwrap_or_default().is_favourites
         && path.starts_with("/recipes/search");
 
@@ -282,7 +282,7 @@ pub fn list_recipes(
     }
 }
 
-fn category_badge(category: &str, is_inside_card: bool) -> Markup {
+fn category_badge(category: &str, is_inside_card: bool) -> Html {
     html! {
         @if !category.contains(':') {
             span class={
@@ -323,9 +323,9 @@ fn category_badge(category: &str, is_inside_card: bool) -> Markup {
     }
 }
 
-pub(super) fn init_recipe_form_js() -> Markup {
+pub(super) fn init_recipe_form_js() -> Html {
     html! {
-        (PreEscaped(r##"<script>
+        (Html::from_already_escaped_const(r##"<script>
             document.addEventListener("htmx:afterSettle", function handler() {
                 if (document.querySelector("#ingredients-list")) {
                     initRecipeFormJS();
@@ -363,7 +363,7 @@ pub(super) fn render_rating(
     is_readonly: bool,
     form_id: Option<&str>,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     let value = value.into_inner().clamp(0, RATING_MAX);
     let size = size.map_or_else(|| RatingSize::Medium.to_class(), |v| v.to_class());
 
@@ -374,7 +374,7 @@ pub(super) fn render_rating(
     }
 }
 
-fn render_readonly_rating(size: &str, value: u8, messages: &Messages) -> Markup {
+fn render_readonly_rating(size: &str, value: u8, messages: &Messages) -> Html {
     html! {
         div class="hidden mask-half-1 mask-half-2" {}
         div class={"rating rating-half " (size)} {
@@ -393,7 +393,7 @@ fn render_writable_rating(
     value: u8,
     form_id: Option<&str>,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         div class=(format!("rating rating-half {size}").trim()) {
             input type="radio" name=(name) .rating-hidden value="" aria-label=(messages.action_clear()) checked[value == 0] form=[form_id];
@@ -409,12 +409,12 @@ fn render_writable_rating(
     }
 }
 
-pub(super) fn recipe_keyword_empty(keywords: &[Keyword], messages: &Messages) -> Markup {
+pub(super) fn recipe_keyword_empty(keywords: &[Keyword], messages: &Messages) -> Html {
     html! {
         div #hidden-keyword class="hidden badge badge-sm badge-soft p-3 pr-0" {
             input type="hidden" name="keyword" value="";
             span .select-none {}
-            button type="button" class="btn btn-xs btn-ghost" _=(PreEscaped("on click remove closest <div/>")) { "X" }
+            button type="button" class="btn btn-xs btn-ghost" _=(Html::from_already_escaped_const("on click remove closest <div/>")) { "X" }
         }
         div #empty-keyword class="badge badge-sm badge-soft p-3 pr-0"
             _="on keydown if event.key is 'Enter' halt the event then addKeyword(event)" {
@@ -429,17 +429,13 @@ pub(super) fn recipe_keyword_empty(keywords: &[Keyword], messages: &Messages) ->
                 }
             }
             button type="button" class="btn btn-xs btn-ghost" _="on click addKeyword(event)" {
-                (PreEscaped("&#10003;"))
+                (Html::from_already_escaped_const("&#10003;"))
             }
         }
     }
 }
 
-pub(super) fn render_media_editor(
-    image_num: usize,
-    image_src: &str,
-    messages: &Messages,
-) -> Markup {
+pub(super) fn render_media_editor(image_num: usize, image_src: &str, messages: &Messages) -> Html {
     html! {
         label id={ "media-" (image_num) } class={
             "block"
@@ -466,7 +462,7 @@ pub(super) fn render_media_editor(
                     @if !image_src.is_empty() { " hidden" }
                 } {
                     input type="file" accept="image/*,video/*" name="media" class="file-input file-input-sm file-input-bordered w-full max-w-sm"
-                          _=(PreEscaped("on dragover or dragenter halt the event then set the target's style.background to 'lightgray'
+                          _=(Html::from_already_escaped_const("on dragover or dragenter halt the event then set the target's style.background to 'lightgray'
                              on dragleave or drop set the target's style.background to ''
                              on drop or change
                              make an FileReader called reader
@@ -534,10 +530,10 @@ pub(super) fn render_media_editor(
                         @if !image_src.is_empty() { " hidden" }
                     } {
                        div class="join" {
-                          button type="button" title="Move" class="btn join-item btn-square btn-sm" _=(PreEscaped("on click remove .btn-active from next <button/> then add .btn-active then call window.imageEditor.setHandle('move')")) {
+                          button type="button" title="Move" class="btn join-item btn-square btn-sm" _=(Html::from_already_escaped_const("on click remove .btn-active from next <button/> then add .btn-active then call window.imageEditor.setHandle('move')")) {
                              (icons::move_thin())
                           }
-                          button type="button" title="Crop" class="btn join-item btn-square btn-sm btn-active" _=(PreEscaped("on click remove .btn-active from previous <button/> then add .btn-active then call window.imageEditor.setHandle('select')")) {
+                          button type="button" title="Crop" class="btn join-item btn-square btn-sm btn-active" _=(Html::from_already_escaped_const("on click remove .btn-active from previous <button/> then add .btn-active then call window.imageEditor.setHandle('select')")) {
                              (icons::crop())
                           }
                           button type="button" title="Zoom in" class="btn join-item btn-square btn-sm" _="on click call window.imageEditor.zoom(0.05)" {
@@ -574,7 +570,7 @@ pub(super) fn render_media_editor(
     }
 }
 
-pub(super) fn nutrition_table_header(messages: &Messages) -> Markup {
+pub(super) fn nutrition_table_header(messages: &Messages) -> Html {
     html! {
         thead {
             tr {

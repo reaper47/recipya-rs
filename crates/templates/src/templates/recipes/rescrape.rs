@@ -1,7 +1,7 @@
 use std::sync::Arc;
 
 use l10n::Messages;
-use maud::{Markup, html};
+use maud::{Html, html};
 use uuid::Uuid;
 
 use config::DataDir;
@@ -45,7 +45,7 @@ pub fn rescrape_recipe_diff(
     recipe_id: i64,
     diff: RecipeDiff,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     let old_name = diff.old.name.clone();
     let content = render_rescrape(data_dir, fs_support, recipe_id, diff, messages);
 
@@ -68,7 +68,7 @@ fn render_rescrape(
     recipe_id: i64,
     diff: RecipeDiff,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     let old_recipe_c = diff.old;
     let new_recipe_c = diff.new;
     let changes = diff.changes;
@@ -208,7 +208,7 @@ fn render_rescrape(
     }
 }
 
-fn render_title(old_title: &str, new_title: &str, changes: RecipeField) -> Markup {
+fn render_title(old_title: &str, new_title: &str, changes: RecipeField) -> Html {
     const TITLE_SOURCE: &str = "title-source";
     const TITLE_OLD: &str = "title-old";
     const TITLE_NEW: &str = "title-new";
@@ -243,7 +243,7 @@ fn render_category(
     old_category: Option<&str>,
     new_category: Option<&str>,
     changes: RecipeField,
-) -> Markup {
+) -> Html {
     const DEFAULT_CATEGORY: &str = "uncategorized";
     const CATEGORY_SOURCE: &str = "category-source";
     const CATEGORY_OLD: &str = "category-old";
@@ -287,7 +287,7 @@ fn render_description(
     new_description: Option<&str>,
     changes: RecipeField,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     const DESCRIPTION_SOURCE: &str = "description-source";
     const DESCRIPTION_OLD: &str = "description-old";
     const DESCRIPTION_NEW: &str = "description-new";
@@ -330,7 +330,7 @@ fn render_ingredients(
     new_ingredients: &SectionComponents,
     changes: RecipeField,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     const INGREDIENTS_SOURCE: &str = "ingredients-source";
     const INGREDIENTS_OLD: &str = "ingredients-old";
     const INGREDIENTS_NEW: &str = "ingredients-new";
@@ -378,7 +378,7 @@ fn render_instructions(
     new_instructions: &SectionComponents,
     changes: RecipeField,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     const INSTRUCTIONS_SOURCE: &str = "instructions-source";
     const INSTRUCTIONS_OLD: &str = "instructions-old";
     const INSTRUCTIONS_NEW: &str = "instructions-new";
@@ -417,7 +417,7 @@ fn render_instructions(
     }
 }
 
-fn render_section(components: &SectionComponents, input_name_base: &str) -> Markup {
+fn render_section(components: &SectionComponents, input_name_base: &str) -> Html {
     html! {
         @match components {
             SectionComponents::Grouped(sections) => {
@@ -466,7 +466,7 @@ fn render_keywords(
     new_keywords: Vec<&str>,
     changes: RecipeField,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     const KEYWORDS_SOURCE: &str = "keywords-source";
     const KEYWORDS_OLD: &str = "keywords-old";
     const KEYWORDS_NEW: &str = "keywords-new";
@@ -546,7 +546,7 @@ fn render_media(
     diff: &DiffMedia,
     changes: RecipeField,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     const MEDIA_SOURCE: &str = "media-source";
     const MEDIA_NEW_IMAGE: &str = "media-new-image";
     const MEDIA_NEW_VIDEO: &str = "media-new-video";
@@ -811,7 +811,7 @@ fn render_notes(
     new_notes: &str,
     changes: RecipeField,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     const NOTES_SOURCE: &str = "notes-source";
     const NOTES_OLD: &str = "notes-old";
     const NOTES_NEW: &str = "notes-new";
@@ -939,7 +939,7 @@ fn render_nutrition(
     new_nutrition: &NutritionDetailsForCreate,
     changes: RecipeField,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     const NUTRITION_SOURCE: &str = "nutrition-source";
     const NUTRITION_OLD: &str = "nutrition-old";
     const NUTRITION_NEW: &str = "nutrition-new";
@@ -1152,7 +1152,7 @@ fn render_nutrition(
     }
 }
 
-fn render_source(source: &Source, messages: &Messages) -> Markup {
+fn render_source(source: &Source, messages: &Messages) -> Html {
     html! {
         a class="btn btn-sm btn-outline no-underline" href=(source.as_str()) target="_blank" {
             (icons::globe_alt())
@@ -1166,7 +1166,7 @@ fn render_rating_diff(
     new_rating: Rating,
     changes: RecipeField,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     const RATING_SOURCE: &str = "rating-source";
     const RATING_OLD: &str = "rating-old";
     const RATING_NEW: &str = "rating-new";
@@ -1199,7 +1199,7 @@ fn render_times(
     new_times: Option<&TimesForCreate>,
     changes: RecipeField,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     const DEFAULT_TIME: &str = "00:15:00";
     const DEFAULT_DATETIME: &str = "PT15M";
     const DEFAULT_DISPLAY: &str = "15m";
@@ -1331,7 +1331,7 @@ fn render_tools(
     new_tools: &[ToolForCreate],
     changes: RecipeField,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     const TOOLS_SOURCE: &str = "tools-source";
     const TOOLS_OLD: &str = "tools-old";
     const TOOLS_NEW: &str = "tools-new";
@@ -1431,7 +1431,7 @@ fn render_yield(
     new_yield: &str,
     changes: RecipeField,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     const YIELD_SOURCE: &str = "yield-source";
     const YIELD_OLD: &str = "yield-old";
     const YIELD_NEW: &str = "yield-new";

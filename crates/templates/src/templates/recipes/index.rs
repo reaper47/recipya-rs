@@ -3,7 +3,7 @@ use std::sync::Arc;
 use l10n::Messages;
 
 use config::DataDir;
-use maud::{Markup, html};
+use maud::{Html, html};
 use models::data::Data;
 use models::settings::UserSettingDetails;
 use support::fs::FsSupport;
@@ -24,7 +24,7 @@ pub fn index(
     data_dir: &DataDir,
     user_setting: &UserSettingDetails,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     if data.is_hx_request {
         html! {
             (render_index(fs_support, path, data, data_dir, messages))
@@ -36,7 +36,7 @@ pub fn index(
             &messages.recipes(),
             path,
             data,
-            &render_index(fs_support, path, data, data_dir, messages),
+            render_index(fs_support, path, data, data_dir, messages),
             messages,
             user_setting,
         )
@@ -49,7 +49,7 @@ fn render_index(
     data: &Data,
     data_dir: &DataDir,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     if data.recipes.is_empty() {
         let add_recipe_page_title = messages.add_recipe_page_title();
         let button_markup = html! {
@@ -142,7 +142,7 @@ fn render_index(
     }
 }
 
-fn dialog_select_recipes_categorise(messages: &Messages) -> Markup {
+fn dialog_select_recipes_categorise(messages: &Messages) -> Html {
     html! {
         div #select-recipes-categorise popover class="place-self-center min-w-[15%]" {
             div class="card" {

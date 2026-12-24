@@ -1,5 +1,5 @@
 use l10n::Messages;
-use maud::{Markup, PreEscaped, html};
+use maud::{Html, html};
 
 use models::{
     data::{Data, PaginationData, PaginationHtmxData, ReportsData},
@@ -15,7 +15,7 @@ pub fn index(
     data: &Data,
     messages: &Messages,
     user_setting: &UserSettingDetails,
-) -> Markup {
+) -> Html {
     let reports_data = &data.reports.clone().unwrap_or_default();
     let content = render_index(reports_data, messages);
 
@@ -31,7 +31,7 @@ pub fn index(
     }
 }
 
-fn render_index(data: &ReportsData, messages: &Messages) -> Markup {
+fn render_index(data: &ReportsData, messages: &Messages) -> Html {
     html! {
         div #report-index class="flex flex-col-reverse md:flex-row h-full" {
             aside class="relative max-h-full"
@@ -60,7 +60,7 @@ fn render_index(data: &ReportsData, messages: &Messages) -> Markup {
             }
         }
         script {
-            (PreEscaped(r#"
+            (Html::from_already_escaped_const(r#"
                 document.body.addEventListener("htmx:wsAfterMessage", (event) => {
                     try {
                         const data = JSON.parse(event.detail.message);
@@ -79,7 +79,7 @@ fn render_index(data: &ReportsData, messages: &Messages) -> Markup {
 /// # Panics
 ///
 /// Panics if the time formatting is invalid.
-pub fn render_reports_list(data: &ReportsData, messages: &Messages) -> Markup {
+pub fn render_reports_list(data: &ReportsData, messages: &Messages) -> Html {
     html! {
         ul #report-menu class={
             "menu block bg-base-100 w-full overflow-y-auto max-h-[40vh] md:max-h-[89vh] pb-16 md:pb-0"
@@ -161,7 +161,7 @@ pub fn render_report(
     primary_report_type: &ReportTypePrimary,
     logs: &[ViewReportLog],
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         // Desktop table
         div class="hidden md:block overflow-x-auto" {

@@ -1,7 +1,7 @@
 use std::sync::Arc;
 
 use l10n::Messages;
-use maud::{Markup, html};
+use maud::{Html, html, html_lazy};
 use serde_json::json;
 
 use config::DataDir;
@@ -22,7 +22,7 @@ pub fn search_results(
     data_dir: &DataDir,
     user_setting: &UserSettingDetails,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     if data.is_hx_request {
         let is_fav = data.searchbar.as_ref().is_some_and(|sb| sb.is_favourites);
 
@@ -34,7 +34,7 @@ pub fn search_results(
             }
         }
     } else {
-        let content: Markup = html! {
+        let content = html_lazy! {
             (search_bar(data, messages))
             (list_recipes(fs_support, path, data, data_dir, messages))
         };
@@ -43,7 +43,7 @@ pub fn search_results(
             &messages.recipes(),
             path,
             data,
-            &content,
+            content,
             messages,
             user_setting,
         )
@@ -51,7 +51,7 @@ pub fn search_results(
 }
 
 /// Renders the searchbar component.
-pub fn search_bar(data: &Data, messages: &Messages) -> Markup {
+pub fn search_bar(data: &Data, messages: &Messages) -> Html {
     html! {
         div class="flex flex-col pb-2" {
             section class="grid w-full max-w-xl mx-auto px-4 pt-4" {

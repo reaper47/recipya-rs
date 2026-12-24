@@ -1,6 +1,6 @@
 use fluent_static::Message;
 use jiff::tz;
-use maud::{Markup, PreEscaped, html};
+use maud::{Html, html};
 use strum::IntoEnumIterator;
 
 use ai::provider::{
@@ -40,10 +40,10 @@ pub struct EmailSettingsForView {
 }
 
 /// Renders a new recipe category form.
-pub fn new_recipe_category(category: &str, messages: &Messages) -> Markup {
+pub fn new_recipe_category(category: &str, messages: &Messages) -> Html {
     html! {
         div class="badge badge-outline p-3 pr-0" {
-            form .inline-flex hx-delete="/recipes/categories" hx-target=(PreEscaped("closest <div/>")) hx-swap="delete" {
+            form .inline-flex hx-delete="/recipes/categories" hx-target=(Html::from_already_escaped_const("closest <div/>")) hx-swap="delete" {
                 input type="hidden" name="category" value=(category);
                 span .select-none { (category) }
                 button type="submit" .btn.btn-xs.btn-ghost { "X" }
@@ -53,15 +53,15 @@ pub fn new_recipe_category(category: &str, messages: &Messages) -> Markup {
     }
 }
 
-fn empty_recipe_category(messages: &Messages) -> Markup {
+fn empty_recipe_category(messages: &Messages) -> Html {
     html! {
         div class="badge badge-outline p-3 pr-0" {
-            form .inline-flex hx-post="/recipes/categories" hx-target=(PreEscaped("closest <div/>")) hx-swap="outerHTML" {
+            form .inline-flex hx-post="/recipes/categories" hx-target=(Html::from_already_escaped_const("closest <div/>")) hx-swap="outerHTML" {
                 label .input {
                     input required type="text" placeholder=(messages.settings_recipes_new_category()) class="input input-ghost input-xs w-[16ch] focus:outline-none" name="category" autocomplete="off";
                 }
                 button .btn.btn-xs.btn-ghost {
-                    (PreEscaped("&#10003;"))
+                    (Html::from_already_escaped_const("&#10003;"))
                 }
             }
         }
@@ -77,16 +77,16 @@ pub fn settings(
     languages: &[Language],
     config: &SettingsForView,
     messages: &Messages,
-) -> Markup {
-    let onclick = |settings_block_id: &str| -> Markup {
-        PreEscaped(format!(
+) -> Html {
+    let onclick = |settings_block_id: &str| -> Html {
+        Html::from_already_escaped(format!(
             "on mousedown add .hidden to the children of #settings-blocks then remove .hidden from #settings-{settings_block_id}"
         ))
     };
 
     html! {
         script type="text/hyperscript" {
-            (PreEscaped(r"behavior ReselectTab
+            (Html::from_already_escaped_const(r"behavior ReselectTab
                   on 'language-changed' from body
                     call htmx.ajax('GET', window.location.href, {target: '#content', swap: 'innerHTML'})
                     set $refreshed to true
@@ -105,7 +105,7 @@ pub fn settings(
 
         div class="flex flex-col menu-sm sm:flex-row sm:menu-md" hx-get="/settings" hx-trigger="language-changed from:body" _="install ReselectTab" {
             ul class="menu menu-horizontal flex-nowrap overflow-x-auto w-full sm:overflow-x-clip sm:w-48 sm:menu-vertical"
-               _=(PreEscaped("on click remove .menu-active from .setting-tab then add .menu-active to closest <a/> to event.target")) {
+               _=(Html::from_already_escaped_const("on click remove .menu-active from .setting-tab then add .menu-active to closest <a/> to event.target")) {
 
                 li {
                     a #settings-recipes-tab class="setting-tab menu-active" _=(onclick("recipes")) {
@@ -182,7 +182,7 @@ fn settings_recipes(
     categories: &[Category],
     settings: &UserSettingDetails,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         div #settings-recipes class="p-3 md:h-[50vh] overflow-y-auto" {
             div class="flex justify-between items-center text-sm" {
@@ -209,7 +209,7 @@ fn settings_recipes(
                                 input required type="text" placeholder=(messages.settings_recipes_new_category()) class="input input-ghost input-xs w-[16ch] focus:outline-none" name="category" autocomplete="off";
                             }
                             button class="btn btn-xs btn-circle btn-ghost" {
-                                (PreEscaped("&#10003;"))
+                                (Html::from_already_escaped_const("&#10003;"))
                             }
                         }
                     }
@@ -291,7 +291,7 @@ fn settings_recipes(
                                 (messages.recipes())
                             }
                             form hx-post="/placeholder" hx-encoding="multipart/form-data" hx-swap="none"
-                                  _=(PreEscaped("on htmx:afterRequest call reloadImg('/data/images/Placeholders/placeholder.recipe.webp')")) {
+                                  _=(Html::from_already_escaped_const("on htmx:afterRequest call reloadImg('/data/images/Placeholders/placeholder.recipe.webp')")) {
                                 img src="/data/images/Placeholders/placeholder.recipe.webp" alt="Recipe placeholder" class="w-60 h-60";
                                 input type="hidden" name="name" value="recipe";
                                 input type="file" name="images" class="file-input file-input-bordered file-input-sm max-w-60 mt-1";
@@ -303,7 +303,7 @@ fn settings_recipes(
                                    hx-post="/placeholder/restore"
                                    hx-vals=r#"js:{t: "recipe"}"#
                                    hx-swap="none"
-                                   _=(PreEscaped("on htmx:afterRequest call reloadImg('/data/images/Placeholders/placeholder.recipe.webp')")) {
+                                   _=(Html::from_already_escaped_const("on htmx:afterRequest call reloadImg('/data/images/Placeholders/placeholder.recipe.webp')")) {
                                 (messages.action_restore_original())
                             }
                         }
@@ -312,7 +312,7 @@ fn settings_recipes(
                                 (messages.cookbooks())
                             }
                             form hx-post="/placeholder" hx-encoding="multipart/form-data" hx-swap="none"
-                                 _=(PreEscaped("on htmx:afterRequest call reloadImg('/data/images/Placeholders/placeholder.cookbook.webp')")) {
+                                 _=(Html::from_already_escaped_const("on htmx:afterRequest call reloadImg('/data/images/Placeholders/placeholder.cookbook.webp')")) {
                                 img src="/data/images/Placeholders/placeholder.cookbook.webp" alt="Cookbook placeholder" class="w-60 h-60";
                                 input type="hidden" name="name" value="cookbook";
                                 input type="file" name="images" class="file-input file-input-bordered file-input-sm max-w-60 mt-1";
@@ -324,7 +324,7 @@ fn settings_recipes(
                                    hx-post="/placeholder/restore"
                                    hx-vals=r#"js:{name: "cookbook"}"#
                                    hx-swap="none"
-                                   _=(PreEscaped("on htmx:afterRequest call reloadImg('/data/images/Placeholders/placeholder.cookbook.webp')")) {
+                                   _=(Html::from_already_escaped_const("on htmx:afterRequest call reloadImg('/data/images/Placeholders/placeholder.cookbook.webp')")) {
                                 (messages.action_restore_original())
                             }
                         }
@@ -335,10 +335,7 @@ fn settings_recipes(
     }
 }
 
-fn supported_nutrition_sources_dialog(
-    settings: &UserSettingDetails,
-    messages: &Messages,
-) -> Markup {
+fn supported_nutrition_sources_dialog(settings: &UserSettingDetails, messages: &Messages) -> Html {
     html! {
         dialog #supported-nutrition-sources-dialog class="justify-self-center self-center" {
             div class="card bg-base-100 shadow-sm min-w-[50vw]" {
@@ -351,7 +348,7 @@ fn supported_nutrition_sources_dialog(
                                     path d="m21 21-4.3-4.3" {}
                                  }
                             }
-                            input type="search" placeholder=(messages.nutrition_sources_dialog_search_placeholder()) _=(PreEscaped(SEARCH_INPUT_JS));
+                            input type="search" placeholder=(messages.nutrition_sources_dialog_search_placeholder()) _=(Html::from_already_escaped_const(SEARCH_INPUT_JS));
                         }
                     }
                     div class="overflow-auto h-96" {
@@ -404,7 +401,7 @@ fn settings_general(
     user_settings: &UserSettingDetails,
     languages: &[Language],
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         div #settings-general class="p-3 max-h-96 hidden" {
             div class="flex justify-between items-center text-sm" {
@@ -483,7 +480,7 @@ fn settings_general(
     }
 }
 
-fn paper_sizes_dialog() -> Markup {
+const fn paper_sizes_dialog() -> Html {
     html! {
         dialog #paper-sizes-dialog class="justify-self-center self-center" {}
     }
@@ -499,7 +496,7 @@ fn all_tz() -> Vec<String> {
     all_tz
 }
 
-fn settings_connections(config: &SettingsForView, messages: &Messages, is_admin: bool) -> Markup {
+fn settings_connections(config: &SettingsForView, messages: &Messages, is_admin: bool) -> Html {
     html! {
         div #settings-connections class="p-3 overflow-y-auto hidden" {
             @if is_admin {
@@ -528,7 +525,7 @@ fn settings_connections(config: &SettingsForView, messages: &Messages, is_admin:
     }
 }
 
-fn connections_email_config(messages: &Messages, config: &SettingsForView) -> Markup {
+fn connections_email_config(messages: &Messages, config: &SettingsForView) -> Html {
     html! {
         div #email-config class="flex justify-between items-center text-sm" {
             details .w-full {
@@ -585,7 +582,7 @@ fn connections_email_config(messages: &Messages, config: &SettingsForView) -> Ma
     }
 }
 
-fn settings_server(data: &Data, config: &SettingsForView, messages: &Messages) -> Markup {
+fn settings_server(data: &Data, config: &SettingsForView, messages: &Messages) -> Html {
     html! {
         div #settings-server class="hidden p-3 md:max-h-96" {
             div class="flex justify-between items-center text-sm" {
@@ -652,7 +649,7 @@ fn settings_admin(
     user_settings: &UserSettingDetails,
     demo: DemoState,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         div #settings-admin class="hidden p-3 md:max-h-96"  {
             div class="flex justify-between items-center text-sm" {
@@ -683,7 +680,7 @@ fn settings_admin(
     }
 }
 
-pub fn render_users_table(users: &[User], is_swap_oob: bool, messages: &Messages) -> Markup {
+pub fn render_users_table(users: &[User], is_swap_oob: bool, messages: &Messages) -> Html {
     if is_swap_oob {
         html! {
             table #users-table class="table table-zebra table-sm" hx-swap-oob="true" {
@@ -709,14 +706,14 @@ pub fn render_users_table(users: &[User], is_swap_oob: bool, messages: &Messages
     }
 }
 
-pub fn new_user_with_new_row(curr_idx: usize, user: &User, messages: &Messages) -> Markup {
+pub fn new_user_with_new_row(curr_idx: usize, user: &User, messages: &Messages) -> Html {
     html! {
         (user_row(curr_idx, user, messages))
         (new_user_row(curr_idx + 1, messages))
     }
 }
 
-pub fn user_row(idx: usize, user: &User, messages: &Messages) -> Markup {
+pub fn user_row(idx: usize, user: &User, messages: &Messages) -> Html {
     let user_id = user.id;
 
     html! {
@@ -736,7 +733,7 @@ pub fn user_row(idx: usize, user: &User, messages: &Messages) -> Markup {
     }
 }
 
-pub fn edit_user_row(curr_idx: usize, user: &User, messages: &Messages) -> Markup {
+pub fn edit_user_row(curr_idx: usize, user: &User, messages: &Messages) -> Html {
     let user_id = user.id;
     let hx_target = format!("#user-row-{curr_idx}");
 
@@ -788,7 +785,7 @@ pub fn edit_user_row(curr_idx: usize, user: &User, messages: &Messages) -> Marku
     }
 }
 
-fn new_user_row(num_users: usize, messages: &Messages) -> Markup {
+fn new_user_row(num_users: usize, messages: &Messages) -> Html {
     html! {
         tr id="new-row-user" {
             th { (num_users) }
@@ -836,7 +833,7 @@ fn new_user_row(num_users: usize, messages: &Messages) -> Markup {
     }
 }
 
-fn settings_data(_data: &Data, messages: &Messages) -> Markup {
+fn settings_data(_data: &Data, messages: &Messages) -> Html {
     html! {
        div #settings-data class="hidden p-3" {
             div class="flex justify-between items-center text-sm" {
@@ -892,7 +889,7 @@ fn settings_data(_data: &Data, messages: &Messages) -> Markup {
     }
 }
 
-fn export_data_dialog() -> Markup {
+const fn export_data_dialog() -> Html {
     html! {
         dialog #export-data-dialog class="justify-self-center self-center" {}
     }
@@ -903,7 +900,7 @@ pub fn render_export_data_dialog_recipes(
     current_url: &str,
     recipes: Vec<Recipe>,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         form class="card bg-base-100 shadow-sm min-w-[50vw]"
             hx-post="/settings/export-data"
@@ -918,7 +915,7 @@ pub fn render_export_data_dialog_recipes(
                                 path d="m21 21-4.3-4.3" {}
                              }
                         }
-                        input type="search" placeholder=(messages.search_recipe_input_placeholder()) _=(PreEscaped(SEARCH_INPUT_JS));
+                        input type="search" placeholder=(messages.search_recipe_input_placeholder()) _=(Html::from_already_escaped_const(SEARCH_INPUT_JS));
                     }
                     select required name="type" class="[display:ruby] md:block select select-sm w-fit place-self-end" {
                         option value="json" selected { "JSON" }
@@ -978,13 +975,13 @@ pub fn render_export_data_dialog_recipes(
                         }
                     }
                 }
-                (cancel_submit_form_actions(&icons::arrow_down_tray(), "export-data-submit-button", true, messages))
+                (cancel_submit_form_actions(icons::arrow_down_tray(), "export-data-submit-button", true, messages))
             }
         }
     }
 }
 
-fn settings_account(messages: &Messages) -> Markup {
+fn settings_account(messages: &Messages) -> Html {
     html! {
         div #settings-account class="hidden p-3 md:max-h-96" {
             div class="flex justify-between items-center text-sm" {
@@ -1042,7 +1039,7 @@ fn themes_palette(
     default_theme: &Theme,
     selected_theme: &Theme,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     let theme_id = if is_set_default {
         "theme-name-default"
     } else {
@@ -1078,7 +1075,7 @@ fn themes_palette(
     };
 
     html! {
-        div id=(palette_id) class="dropdown dropdown-end hidden z-30 [@supports(color:oklch(0%_0_0))]:block" _=(PreEscaped(init)) {
+        div id=(palette_id) class="dropdown dropdown-end hidden z-30 [@supports(color:oklch(0%_0_0))]:block" _=(Html::from_already_escaped(init)) {
             div tabindex="0" role="button" class="btn btn-sm btn-outline w-40 justify-between" {
                 svg width="20" height="20" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="h-5 w-5 stroke-current" {
                     path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" {}
@@ -1112,7 +1109,7 @@ fn themes_palette(
     }
 }
 
-fn render_theme(theme_name: &Theme, endpoint: &str, theme_id: &str) -> Markup {
+fn render_theme(theme_name: &Theme, endpoint: &str, theme_id: &str) -> Html {
     if endpoint == "/settings/theme-default" {
         html! {
             button class="outline-base-content text-start outline-offset-4"
@@ -1122,7 +1119,7 @@ fn render_theme(theme_name: &Theme, endpoint: &str, theme_id: &str) -> Markup {
                     hx-trigger="click"
                     hx-swap="none"
                     hx-on::after-request="this.closest('.dropdown').querySelector(':focus')?.blur()"
-                    _=(PreEscaped(format!("on click put '{theme_name}' into #{theme_id}"))) {
+                    _=(Html::from_already_escaped(format!("on click put '{theme_name}' into #{theme_id}"))) {
                 (render_theme_button_content(theme_name))
             }
         }
@@ -1136,14 +1133,14 @@ fn render_theme(theme_name: &Theme, endpoint: &str, theme_id: &str) -> Markup {
                     hx-headers=(r#"{"Content-Type": "application/json"}"#)
                     hx-trigger="click"
                     hx-swap="none"
-                    _=(PreEscaped(format!("on click put '{theme_name}' into #{theme_id}"))) {
+                    _=(Html::from_already_escaped(format!("on click put '{theme_name}' into #{theme_id}"))) {
                 (render_theme_button_content(theme_name))
             }
         }
     }
 }
 
-fn render_theme_button_content(theme_name: &Theme) -> Markup {
+fn render_theme_button_content(theme_name: &Theme) -> Html {
     html! {
         span class="bg-base-100 rounded-btn text-base-content block w-full cursor-pointer font-sans" {
             span class="grid grid-cols-5 grid-rows-3" {
@@ -1165,7 +1162,7 @@ fn render_theme_button_content(theme_name: &Theme) -> Markup {
 }
 
 #[allow(clippy::too_many_lines)]
-fn settings_about(data: &Data, messages: &Messages) -> Markup {
+fn settings_about(data: &Data, messages: &Messages) -> Html {
     html! {
         div #settings-about class={
             "hidden p-3 md:p-0 md:pr-4"
@@ -1274,7 +1271,7 @@ fn settings_about(data: &Data, messages: &Messages) -> Markup {
     }
 }
 
-fn render_shortcuts_table(title: &Message, shortcuts: &[(&[&str], &Message)]) -> Markup {
+fn render_shortcuts_table(title: &Message, shortcuts: &[(&[&str], &Message)]) -> Html {
     html! {
         div {
             p .font-medium {
@@ -1312,7 +1309,7 @@ pub fn render_ai_providers_config(
     unconfigured: UnconfiguredProviders,
     is_admin: bool,
     settings: &UserSettingDetails,
-) -> Markup {
+) -> Html {
     html! {
         @if !configured.is_empty() {
             (configured_providers(messages, configured, is_admin, settings))
@@ -1329,7 +1326,7 @@ fn configured_providers(
     configured: &ConfiguredProviders,
     is_admin: bool,
     settings: &UserSettingDetails,
-) -> Markup {
+) -> Html {
     html! {
         div .py-2 {
             p class="font-semibold pb-2" {
@@ -1398,7 +1395,7 @@ fn configured_providers(
     }
 }
 
-fn anyprovider_to_html(messages: &Messages, credentials: &AnyProviderCredentials) -> Markup {
+fn anyprovider_to_html(messages: &Messages, credentials: &AnyProviderCredentials) -> Html {
     html! {
         @match credentials {
             AnyProviderCredentials::ApiKeyOnly(credentials) => {
@@ -1444,7 +1441,7 @@ fn anyprovider_to_html(messages: &Messages, credentials: &AnyProviderCredentials
 }
 
 /// Lists the provider's credentials (key only).
-pub fn render_provider_credentials_key_only(messages: &Messages, id: i64, key: &str) -> Markup {
+pub fn render_provider_credentials_key_only(messages: &Messages, id: i64, key: &str) -> Html {
     html! {
         div id={ "provider-credentials-" (id) } class="text-xs uppercase font-semibold opacity-60" {
              p { (messages.api_key()) ": *****" (key) }
@@ -1457,7 +1454,7 @@ pub fn render_provider_credentials_endpoint_only(
     messages: &Messages,
     id: i64,
     endpoint: &str,
-) -> Markup {
+) -> Html {
     html! {
         div id={ "provider-credentials-" (id) } class="text-xs uppercase font-semibold opacity-60" {
              p { (messages.endpoint_url()) ": " (endpoint) }
@@ -1471,7 +1468,7 @@ pub fn render_provider_credentials_key_and_endpoint(
     id: i64,
     key: &str,
     endpoint: &str,
-) -> Markup {
+) -> Html {
     html! {
         div id={ "provider-credentials-" (id) } class="text-xs uppercase font-semibold opacity-60" {
             p { (messages.api_key()) ": *****" (key) }
@@ -1480,7 +1477,7 @@ pub fn render_provider_credentials_key_and_endpoint(
     }
 }
 
-fn configured_provider_actions(messages: &Messages, provider: &Provider) -> Markup {
+fn configured_provider_actions(messages: &Messages, provider: &Provider) -> Html {
     html! {
         div {
             button class="btn btn-square btn-ghost" title=(messages.action_edit()) onclick="editConfiguredProvider(event)" {
@@ -1500,7 +1497,7 @@ fn configured_provider_actions(messages: &Messages, provider: &Provider) -> Mark
     }
 }
 
-fn unconfigured_providers(messages: &Messages, unconfigured: UnconfiguredProviders) -> Markup {
+fn unconfigured_providers(messages: &Messages, unconfigured: UnconfiguredProviders) -> Html {
     html! {
         div class="py-2" {
             p class="font-semibold pb-2" {
@@ -1532,18 +1529,18 @@ fn unconfigured_providers(messages: &Messages, unconfigured: UnconfiguredProvide
                             }
                             p .pt-2 {
                                 @match c.name() {
-                                    SupportedProvider::Anthropic => (PreEscaped(messages.where_to_fetch_anthropic_credentials().to_string())),
-                                    SupportedProvider::DeepSeek => (PreEscaped(messages.where_to_fetch_deepseek_credentials().to_string())),
-                                    SupportedProvider::Fireworks => (PreEscaped(messages.where_to_fetch_fireworks_credentials().to_string())),
-                                    SupportedProvider::Gemini => (PreEscaped(messages.where_to_fetch_gemini_credentials().to_string())),
-                                    SupportedProvider::GitHubCopilot => (PreEscaped(messages.where_to_fetch_githubcopilot_credentials().to_string())),
+                                    SupportedProvider::Anthropic => (Html::from_already_escaped(messages.where_to_fetch_anthropic_credentials().to_string())),
+                                    SupportedProvider::DeepSeek => (Html::from_already_escaped(messages.where_to_fetch_deepseek_credentials().to_string())),
+                                    SupportedProvider::Fireworks => (Html::from_already_escaped(messages.where_to_fetch_fireworks_credentials().to_string())),
+                                    SupportedProvider::Gemini => (Html::from_already_escaped(messages.where_to_fetch_gemini_credentials().to_string())),
+                                    SupportedProvider::GitHubCopilot => (Html::from_already_escaped(messages.where_to_fetch_githubcopilot_credentials().to_string())),
                                     SupportedProvider::LlamaCpp |
                                     SupportedProvider::Ollama |
                                     SupportedProvider::Omlx => {},
-                                    SupportedProvider::OllamaCloud => (PreEscaped(messages.where_to_fetch_ollamacloud_credentials().to_string())),
-                                    SupportedProvider::OpenAI => (PreEscaped(messages.where_to_fetch_openai_credentials().to_string())),
-                                    SupportedProvider::Together => (PreEscaped(messages.where_to_fetch_together_credentials().to_string())),
-                                    SupportedProvider::Xai => (PreEscaped(messages.where_to_fetch_xai_credentials().to_string())),
+                                    SupportedProvider::OllamaCloud => (Html::from_already_escaped(messages.where_to_fetch_ollamacloud_credentials().to_string())),
+                                    SupportedProvider::OpenAI => (Html::from_already_escaped(messages.where_to_fetch_openai_credentials().to_string())),
+                                    SupportedProvider::Together => (Html::from_already_escaped(messages.where_to_fetch_together_credentials().to_string())),
+                                    SupportedProvider::Xai => (Html::from_already_escaped(messages.where_to_fetch_xai_credentials().to_string())),
                                 }
                             }
                         }

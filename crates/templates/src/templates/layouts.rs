@@ -1,5 +1,5 @@
 use l10n::Messages;
-use maud::{DOCTYPE, Markup, PreEscaped, html};
+use maud::{DOCTYPE, Html, ToHtml, html};
 
 use config::AutologinState;
 use models::data::Data;
@@ -12,7 +12,7 @@ use crate::shopping::{render_shopping_list_actions, render_shopping_list_mobile}
 use crate::templates::pagination::pagination;
 
 /// Renders the authentication layout template.
-pub fn auth(title: &str, content: &Markup, messages: &Messages) -> Markup {
+pub fn auth(title: &str, content: impl ToHtml, messages: &Messages) -> Html {
     html! {
         (DOCTYPE)
         html lang="en" class="h-full dark:bg-gray-900" {
@@ -36,15 +36,15 @@ pub fn main(
     title: &str,
     path: &str,
     data: &Data,
-    content: &Markup,
+    content: impl ToHtml,
     messages: &Messages,
     user_settings: &UserSettingDetails,
-) -> Markup {
+) -> Html {
     html! {
         (DOCTYPE)
         html lang="en" .h-full {
             (head(title))
-            body class="min-h-screen flex flex-col" hx-ext="sse" sse-connect="/sse" _=(PreEscaped(format!("on load call initTheme('{}', '{}')", user_settings.default_theme, user_settings.selected_theme))) {
+            body class="min-h-screen flex flex-col" hx-ext="sse" sse-connect="/sse" _=(Html::from_already_escaped(format!("on load call initTheme('{}', '{}')", user_settings.default_theme, user_settings.selected_theme))) {
                 div sse-swap="message" style="display:none" {}
                 div class="drawer lg:drawer-open" _="on htmx:afterSwap[target is #content] from body set #side-drawer-nav.checked to false" {
                     input #side-drawer-nav type="checkbox" class="drawer-toggle hidden";
@@ -229,7 +229,7 @@ pub fn main(
 }
 
 /// Renders the button to go the add recipe page.
-pub(super) fn render_recipe_button(is_oob_swap: bool, messages: &Messages) -> Markup {
+pub(super) fn render_recipe_button(is_oob_swap: bool, messages: &Messages) -> Html {
     html! {
         button
             id=(if is_oob_swap { "navbar-actions" } else { "add-recipe" })
@@ -246,7 +246,7 @@ pub(super) fn render_recipe_button(is_oob_swap: bool, messages: &Messages) -> Ma
 }
 
 /// Renders the desktop navigation sidebar.
-pub(super) fn render_nav(path: &str, messages: &Messages) -> Markup {
+pub(super) fn render_nav(path: &str, messages: &Messages) -> Html {
     html! {
         ul class="menu w-full" {
             li #recipes-sidebar-recipes
@@ -305,7 +305,7 @@ pub(super) fn render_nav(path: &str, messages: &Messages) -> Markup {
     }
 }
 
-pub(super) fn render_empty_nav_extra_content() -> Markup {
+pub(super) const fn render_empty_nav_extra_content() -> Html {
     html! {
          div #navbar-extra-content .hidden hx-swap-oob="true" {}
     }

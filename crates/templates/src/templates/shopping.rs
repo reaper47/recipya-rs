@@ -1,4 +1,4 @@
-use maud::{Markup, PreEscaped, html};
+use maud::{Html, html, html_lazy};
 use uuid::Uuid;
 
 use l10n::Messages;
@@ -19,7 +19,7 @@ pub fn lists_index(
     data: &Data,
     user_setting: &UserSettingDetails,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     let content = render_lists_index(data, messages);
 
     html! {
@@ -36,7 +36,7 @@ pub fn lists_index(
     }
 }
 
-fn render_lists_index(data: &Data, messages: &Messages) -> Markup {
+fn render_lists_index(data: &Data, messages: &Messages) -> Html {
     html! {
         @if !matches!(&data.share, Some(share) if share.is_shared) {
              dialog #share-dialog .modal {
@@ -121,7 +121,7 @@ fn render_lists_index(data: &Data, messages: &Messages) -> Markup {
     }
 }
 
-pub(super) fn render_shopping_list_mobile(shopping: &ShoppingData, messages: &Messages) -> Markup {
+pub(super) fn render_shopping_list_mobile(shopping: &ShoppingData, messages: &Messages) -> Html {
     html! {
         div #navbar-extra-content class="lg:hidden w-full p-2 bg-base-100 flex-1 min-h-0" hx-swap-oob="true" {
             div .divider.my-0 {}
@@ -139,7 +139,7 @@ fn render_shopping_list_mobile_actions(
     list_id: Uuid,
     is_oob_swap: bool,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         div #shopping-list-actions-mobile class="grid gap-1" hx-swap-oob=[is_oob_swap.then_some("true")] {
             (action_view_button(selected_view_mode, list_id, messages))
@@ -155,7 +155,7 @@ fn render_shopping_lists_list(
     shopping: &ShoppingData,
     is_mobile: bool,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     let shopping_lists = shopping.shopping_lists.as_slice();
     let selected = shopping.selected_shopping_list.as_ref();
 
@@ -221,7 +221,7 @@ pub fn render_shopping_list_items<T: AsRef<str>>(
     items: &[&ShoppingListItemDetails],
     is_add_new_label: bool,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     let label = label.as_ref();
     let label_no_spaces = label
         .chars()
@@ -252,7 +252,7 @@ pub fn render_shopping_list_view_edit(
     list: &ShoppingListDetails,
     is_hx_request: bool,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         div {
             (shopping_list_title(list.id, &list.name))
@@ -267,7 +267,7 @@ pub fn render_shopping_list_view_edit(
     }
 }
 
-fn item_sections(list: &ShoppingListDetails, messages: &Messages) -> Markup {
+fn item_sections(list: &ShoppingListDetails, messages: &Messages) -> Html {
     html! {
         div class="w-full max-w-[33rem] place-self-center" {
             @if list.items.is_empty() {
@@ -294,7 +294,7 @@ pub fn render_new_shopping_list<T: AsRef<str>>(
     list_id: Uuid,
     title: T,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     let title: &str = title.as_ref();
 
     html! {
@@ -321,7 +321,7 @@ pub fn render_new_shopping_list<T: AsRef<str>>(
     }
 }
 
-fn new_shopping_list_element(list_id: Uuid, title: &str, is_oob_swap: bool) -> Markup {
+fn new_shopping_list_element(list_id: Uuid, title: &str, is_oob_swap: bool) -> Html {
     let element_id = if is_oob_swap {
         format!("shopping-list-sidebar-mobile-{list_id}")
     } else {
@@ -359,7 +359,7 @@ fn new_shopping_list_element(list_id: Uuid, title: &str, is_oob_swap: bool) -> M
     }
 }
 
-pub fn render_shopping_list_item_count(list_id: Uuid, num_items: i64, is_swap_oob: bool) -> Markup {
+pub fn render_shopping_list_item_count(list_id: Uuid, num_items: i64, is_swap_oob: bool) -> Html {
     html! {
         div id={ "shopping-list-item-count-" (list_id) }
             class="badge badge-xs badge-primary"
@@ -376,7 +376,7 @@ pub(super) fn render_shopping_list_actions(
     selected_view_mode: &ViewMode,
     list_id: Uuid,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         div id=[is_oob_swap.then_some("navbar-actions")]
             hx-swap-oob=[is_oob_swap.then_some("true")] {
@@ -459,7 +459,7 @@ pub(super) fn render_shopping_list_actions(
     }
 }
 
-fn action_view_button(selected_mode: &ViewMode, list_id: Uuid, messages: &Messages) -> Markup {
+fn action_view_button(selected_mode: &ViewMode, list_id: Uuid, messages: &Messages) -> Html {
     html! {
         div class="dropdown w-full md:w-auto" {
             div tabindex="0" role="button" class="btn btn-sm btn-wide md:btn-md md:join-item md:w-auto" {
@@ -506,7 +506,7 @@ fn action_view_button(selected_mode: &ViewMode, list_id: Uuid, messages: &Messag
     }
 }
 
-fn action_export_button(messages: &Messages) -> Markup {
+fn action_export_button(messages: &Messages) -> Html {
     html! {
         button type="button" class="btn btn-sm btn-wide md:btn-md md:join-item md:w-auto" style="anchor-name:--anchor-copy-list" popovertarget="shopping-list-copy-popover" {
             (messages.action_export())
@@ -516,7 +516,7 @@ fn action_export_button(messages: &Messages) -> Markup {
     }
 }
 
-fn action_print_button(list_id: Uuid, messages: &Messages) -> Markup {
+fn action_print_button(list_id: Uuid, messages: &Messages) -> Html {
     html! {
         a #print-shopping-list-button title=(messages.shopping_list_print_list())
             class="btn btn-sm btn-wide md:btn-md md:join-item md:w-auto"
@@ -533,7 +533,7 @@ fn action_print_button(list_id: Uuid, messages: &Messages) -> Markup {
     }
 }
 
-fn action_share_button(list_id: Uuid, messages: &Messages) -> Markup {
+fn action_share_button(list_id: Uuid, messages: &Messages) -> Html {
     html! {
         button type="button" title=(messages.shopping_list_share_list())
             class="btn btn-sm btn-wide md:btn-md md:join-item md:w-auto"
@@ -560,7 +560,7 @@ fn action_share_button(list_id: Uuid, messages: &Messages) -> Markup {
     }
 }
 
-fn action_delete_button(list_id: Uuid, messages: &Messages) -> Markup {
+fn action_delete_button(list_id: Uuid, messages: &Messages) -> Html {
     html! {
         button type="button" title=(messages.shopping_list_delete_list())
             class="btn btn-sm btn-wide md:btn-md md:join-item md:w-auto"
@@ -575,7 +575,7 @@ fn action_delete_button(list_id: Uuid, messages: &Messages) -> Markup {
     }
 }
 
-fn new_shopping_list_item(list_id: Uuid, label: Option<&str>, messages: &Messages) -> Markup {
+fn new_shopping_list_item(list_id: Uuid, label: Option<&str>, messages: &Messages) -> Html {
     shopping_list_item(list_id, label, None, messages)
 }
 
@@ -585,7 +585,7 @@ pub fn shopping_list_item<T: AsRef<str>>(
     label: Option<T>,
     item: Option<&ShoppingListItemDetails>,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     let ingredient = item.as_ref().map_or_default(|i| i.ingredient.as_str());
 
     let quantity = item
@@ -616,8 +616,8 @@ pub fn shopping_list_item<T: AsRef<str>>(
         }
     };
 
-    let action = |icon: Markup| {
-        html! {
+    let action = |icon: Html| {
+        html_lazy! {
             div class="grid grid-flow-col gap-1 place-self-end" {
                 div class="grid grid-col gap-2 w-12" {
                     button class="btn join-item btn-sm" {
@@ -655,11 +655,7 @@ pub fn shopping_list_item<T: AsRef<str>>(
 }
 
 /// Renders the shopping list title.
-pub fn render_shopping_list_title<T: AsRef<str>>(
-    list_id: Uuid,
-    title: T,
-    num_items: i64,
-) -> Markup {
+pub fn render_shopping_list_title<T: AsRef<str>>(list_id: Uuid, title: T, num_items: i64) -> Html {
     let title = title.as_ref();
 
     html! {
@@ -688,7 +684,7 @@ pub fn render_shopping_list_title<T: AsRef<str>>(
     }
 }
 
-fn shopping_list_title<T: AsRef<str>>(list_id: Uuid, title: T) -> Markup {
+fn shopping_list_title<T: AsRef<str>>(list_id: Uuid, title: T) -> Html {
     html! {
         div {
             h1 class="text-2xl font-bold underline p-2" {
@@ -726,7 +722,7 @@ pub fn render_shopping_list_item_with_count(
     num_items: i64,
     readonly: bool,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         (render_shopping_list_item(list_id, item, readonly, messages))
         (render_shopping_list_item_count(list_id, num_items, true))
@@ -739,7 +735,7 @@ pub fn render_shopping_list_item(
     item: &ShoppingListItemDetails,
     readonly: bool,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         li class="list-row grid grid-cols-[1fr_auto]" data-item-id=(item.id) data-drag-row {
             div class="grid grid-flow-col" data-drageable draggable="true" {
@@ -774,7 +770,7 @@ pub fn render_shopping_list_item(
 }
 
 /// Renders the label.
-pub fn render_label<T: AsRef<str>>(label: T, list_id: Uuid, label_id: i64) -> Markup {
+pub fn render_label<T: AsRef<str>>(label: T, list_id: Uuid, label_id: i64) -> Html {
     let id = format!("label-{label_id}");
 
     html! {
@@ -813,7 +809,7 @@ pub fn render_view_shopping_list_details<T: AsRef<str>>(
     data: &Data,
     user_settings: &UserSettingDetails,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     let content = data.shopping.as_ref().map_or_else(
         || {
             html! {
@@ -847,7 +843,7 @@ pub fn render_shopping_list_view_view(
     list: &ShoppingListDetails,
     is_hx_request: bool,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         div .p-2 {
             h1 class="text-center text-2xl font-bold underline p-2" {
@@ -886,7 +882,7 @@ pub fn render_shopping_list_view_view(
     }
 }
 
-fn add_label(list_id: Uuid, messages: &Messages) -> Markup {
+fn add_label(list_id: Uuid, messages: &Messages) -> Html {
     html! {
         div .divider {
             div class="grid grid-flow-col gap-2 w-full" {
@@ -898,7 +894,7 @@ fn add_label(list_id: Uuid, messages: &Messages) -> Markup {
     }
 }
 
-pub fn render_label_new(list_id: Uuid) -> Markup {
+pub fn render_label_new(list_id: Uuid) -> Html {
     html! {
         form hx-post={ "/shopping/lists/" (list_id) "/labels" } hx-target="closest div.divider" hx-swap="outerHTML" {
             input type="text" autofocus required name="name" class="input input-sm gap-1" list="labels" autocomplete="off";
@@ -909,7 +905,7 @@ pub fn render_label_new(list_id: Uuid) -> Markup {
     }
 }
 
-pub fn render_shopping_list_print_mode(list: &ShoppingListDetails, messages: &Messages) -> Markup {
+pub fn render_shopping_list_print_mode(list: &ShoppingListDetails, messages: &Messages) -> Html {
     let render_list = |items: &[&ShoppingListItemDetails]| {
         html! {
             ul {
@@ -957,7 +953,7 @@ fn render_list_item_details(
     item: &ShoppingListItemDetails,
     view: &ViewMode,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     let div_class = match view {
         ViewMode::Edit | ViewMode::View => Some(
             "text-left [input:checked~&]:line-through [input:checked~&]:opacity-50 transition-all",
@@ -1014,17 +1010,17 @@ pub struct AddShoppingIngredient {
 }
 
 /// Renders the ingredient selector to shopping list dialog.
-pub fn render_recipe_add_shopping_dialog() -> Markup {
+pub fn render_recipe_add_shopping_dialog() -> Html {
     html! {
         dialog #add-to-shopping-list-dialog .modal {}
         (master_toggled_behaviour())
     }
 }
 
-pub fn master_toggled_behaviour() -> Markup {
+pub fn master_toggled_behaviour() -> Html {
     html! {
         script type="text/hyperscript" {
-            (PreEscaped(r#"
+            (Html::from_already_escaped_const(r#"
                 behavior OnMasterToggled
                     on masterToggled
                         js(me) return me.closest('tr').querySelector('input.checkbox-ingredient').checked end
@@ -1061,7 +1057,7 @@ pub fn render_recipe_add_shopping_dialog_content(
     shopping_lists: Vec<ShoppingList>,
     ingredients: Vec<(i64, AddShoppingIngredient)>,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     html! {
         form class="card bg-base-100 shadow-sm"
             hx-post="/shopping/recipes/ingredients"

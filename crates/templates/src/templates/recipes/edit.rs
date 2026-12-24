@@ -2,7 +2,7 @@ use std::sync::Arc;
 
 use fluent_static::Message;
 use l10n::Messages;
-use maud::{Markup, PreEscaped, html};
+use maud::{Html, html};
 
 use config::DataDir;
 use models::data::{Data, ViewRecipe};
@@ -30,7 +30,7 @@ pub fn edit_recipe(
     categories: &[Category],
     keywords: &[Keyword],
     messages: &Messages,
-) -> Result<Markup> {
+) -> Result<Html> {
     let view = data
         .recipes
         .pop()
@@ -61,7 +61,7 @@ fn render_edit_recipe(
     categories: &[Category],
     keywords: &[Keyword],
     messages: &Messages,
-) -> Markup {
+) -> Html {
     let recipe_id = view.recipe_details.recipe.id;
 
     html! {
@@ -161,7 +161,7 @@ fn render_edit_recipe(
     }
 }
 
-fn render_categories(view: &ViewRecipe, categories: &[Category], messages: &Messages) -> Markup {
+fn render_categories(view: &ViewRecipe, categories: &[Category], messages: &Messages) -> Html {
     html! {
         fieldset .fieldset {
             label .label for="category" {
@@ -179,7 +179,7 @@ fn render_categories(view: &ViewRecipe, categories: &[Category], messages: &Mess
     }
 }
 
-fn render_ingredients(view: &ViewRecipe, messages: &Messages) -> Markup {
+fn render_ingredients(view: &ViewRecipe, messages: &Messages) -> Html {
     html! {
         (add_section("ingredient", Some("section-base-ingredient"), Some("hidden"), messages))
         h2 class="font-semibold text-center pb-2" {
@@ -227,7 +227,7 @@ fn render_ingredients(view: &ViewRecipe, messages: &Messages) -> Markup {
     }
 }
 
-fn render_instructions(view: &ViewRecipe, messages: &Messages) -> Markup {
+fn render_instructions(view: &ViewRecipe, messages: &Messages) -> Html {
     html! {
         (add_section("instruction", Some("section-base-instruction"), Some("hidden"), messages))
         h2 class="font-semibold text-center pb-2" {
@@ -281,14 +281,14 @@ fn render_instructions(view: &ViewRecipe, messages: &Messages) -> Markup {
     }
 }
 
-fn render_keywords(view: &ViewRecipe, keywords: &[Keyword], messages: &Messages) -> Markup {
+fn render_keywords(view: &ViewRecipe, keywords: &[Keyword], messages: &Messages) -> Html {
     html! {
         div class="p-4 flex gap-2 flex-wrap" {
             @for kw in view.recipe_details.keywords.iter() {
                 div class="badge badge-sm badge-neutral p-3 pr-0" {
                     input type="hidden" name="keyword" value=(kw);
                     span .select-none { (kw) }
-                    button type="button" class="btn btn-xs btn-ghost" _=(PreEscaped("on click remove closest <div/>")) { "X" }
+                    button type="button" class="btn btn-xs btn-ghost" _=(Html::from_already_escaped_const("on click remove closest <div/>")) { "X" }
                 }
             }
             (recipe_keyword_empty(keywords, messages))
@@ -301,7 +301,7 @@ fn render_media(
     fs_support: &Arc<dyn FsSupport + Sync + Send>,
     data_dir: &DataDir,
     messages: &Messages,
-) -> Markup {
+) -> Html {
     const EXT_IMAGE: &str = ".webp";
     const EXT_VIDEO: &str = ".webm";
 
@@ -341,7 +341,7 @@ fn render_media(
                                     } else {
                                         ""
                                     })
-                                    _=(PreEscaped("on dragover or dragenter halt the event then set the target's style.background to 'lightgray'
+                                    _=(Html::from_already_escaped_const("on dragover or dragenter halt the event then set the target's style.background to 'lightgray'
                                           on dragleave or drop set the target's style.background to ''
                                           on drop or change
                                             make an FileReader called reader then
@@ -391,7 +391,7 @@ fn render_media(
     }
 }
 
-fn render_nutrition(view: &ViewRecipe, messages: &Messages) -> Markup {
+fn render_nutrition(view: &ViewRecipe, messages: &Messages) -> Html {
     html! {
         table class="table table-zebra table-xs" {
             (nutrition_table_header(messages))
@@ -588,7 +588,7 @@ fn nutrition_per_serving_data<'a>(
     ]
 }
 
-fn render_source(view: &ViewRecipe, messages: &Messages) -> Markup {
+fn render_source(view: &ViewRecipe, messages: &Messages) -> Html {
     html! {
         fieldset .fieldset {
             label .label for="source" {
@@ -604,7 +604,7 @@ fn render_source(view: &ViewRecipe, messages: &Messages) -> Markup {
     }
 }
 
-fn render_times(view: &ViewRecipe, messages: &Messages) -> Markup {
+fn render_times(view: &ViewRecipe, messages: &Messages) -> Html {
     html! {
         div class="flex justify-self-center items-center gap-1 cursor-default" {
             span data-tip=(messages.recipe_page_prep_time()) class="tooltip tooltip-left" {
@@ -629,7 +629,7 @@ fn render_times(view: &ViewRecipe, messages: &Messages) -> Markup {
     }
 }
 
-fn render_title(view: &ViewRecipe, messages: &Messages) -> Markup {
+fn render_title(view: &ViewRecipe, messages: &Messages) -> Html {
     let title = &view.recipe_details.recipe.name;
 
     html! {
@@ -643,7 +643,7 @@ fn render_title(view: &ViewRecipe, messages: &Messages) -> Markup {
     }
 }
 
-fn render_tools(view: &ViewRecipe, messages: &Messages) -> Markup {
+fn render_tools(view: &ViewRecipe, messages: &Messages) -> Html {
     html! {
         h2 class="font-semibold text-center pb-2" {
             span .underline {
@@ -662,7 +662,7 @@ fn render_tools(view: &ViewRecipe, messages: &Messages) -> Markup {
     }
 }
 
-fn render_yield(view: &ViewRecipe, messages: &Messages) -> Markup {
+fn render_yield(view: &ViewRecipe, messages: &Messages) -> Html {
     html! {
         fieldset .fieldset {
             label .label for="servings" {
