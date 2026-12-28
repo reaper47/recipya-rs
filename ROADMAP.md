@@ -31,7 +31,7 @@ This document gives you a rough idea of the work planned ahead for Recipya. The 
 - [x] Add benchmarks
 - [x] Prevent importing from multiple sources at the same time
 - [x] Accept importing multiple files for the same application
-- [ ] Review and fix scraper websites
+- [x] Review and fix scraper websites
 
 ## v1.1.0
 

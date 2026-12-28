@@ -213,11 +213,13 @@ url = "https://www.allrecipes.com/"
 test = "https://www.allrecipes.com/recipe/10813/best-chocolate-chip-cookies/"
 ```
 3. Save the file 
-4. Open [tests_scraper_a.rs](https://github.com/reaper47/recipya-rs/blob/main/crates/recipya-scraper/src/tests/tests_scraper_a.rs)
-5. Add the following test:
+4. Navigate to the folder where the [a](https://github.com/reaper47/recipya-rs/tree/main/crates/recipya-scraper/tests/integration/a) tests are stored
+5. Create and and open a file named `allrecipes.rs`
+6. Add the following test:
 ```rust
+use crate::prelude::*;
+
 #[test]
-#[tracing_test::traced_test]
 #[ignore = "Needs manual testing"]
 fn test_allrecipes_ok() -> Result<()> {
     let got = scrape(Website::AllRecipes, 0)?;
