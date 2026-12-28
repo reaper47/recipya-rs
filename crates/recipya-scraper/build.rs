@@ -112,7 +112,7 @@ impl FileContent {
                     }
                     write!(
                         acc,
-                        "\t\t\t\tWebsiteMetadata::new(\"{name}\", \"https://{variant}\", {cuisine:?})"
+                        "\t\t\t\tWebsiteMetadata::new(\"{name}\", \"{variant}\", {cuisine:?})"
                     )
                     .unwrap();
                     acc

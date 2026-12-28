@@ -4,7 +4,7 @@ use divan::{Bencher, black_box, counter::BytesCount};
 
 use recipya_scraper::{
     Scraper, Website,
-    tests::support::benchmark::{InMemoryClient, load_fixture},
+    benchmark::{InMemoryClient, load_fixture},
 };
 use support::fs::MockFs;
 use tokio::runtime::Runtime;
@@ -12,10 +12,8 @@ use tokio::runtime::Runtime;
 const WEBSITES: [Website; 16] = [
     Website::ZaatarAndZaytoun,
     Website::ZabihaHalal,
-    Website::ZagLeft,
-    // Website::ZardyPlants, // TODO: Fix the test because the website broke
+    Website::ZardyPlants,
     Website::Zarskitchen,
-    // Website::Zeezest, // TODO: Fix the test because the website broke
     Website::Zenbelly,
     Website::ZenHealth,
     // Website::ZenKimchi, // TODO: Fix the test because the website broke
@@ -23,7 +21,6 @@ const WEBSITES: [Website; 16] = [
     Website::ZestSouthIndianKitchen,
     Website::ZhangCatherine,
     Website::ZiaHatchChileCompany,
-    // Website::ZibaKitchen, // TODO: Fix the test because the website broke
     Website::ZoeBakes,
     Website::ZonaCooks,
     Website::ZsuzsaIsInTheKitchen,

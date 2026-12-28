@@ -5,7 +5,7 @@ use tokio::runtime::Runtime;
 
 use recipya_scraper::{
     Scraper, Website,
-    tests::support::benchmark::{InMemoryClient, load_fixture},
+    benchmark::{InMemoryClient, load_fixture},
 };
 use support::fs::MockFs;
 
