@@ -105,14 +105,6 @@ test = "https://www.alwadi.com/english/recipes/falafel-with-tarator-sauce?filter
 cuisine = "lebanese"
 
 [[website]]
-name = "Annams Recipes"
-domain = "annamsrecipes.wordpress.com"
-variant = "AnnamsRecipes"
-url = "http://annamsrecipes.com"
-test = "https://annamsrecipes.wordpress.com/2014/10/13/porivilangai-urundai/"
-cuisine = "indian"
-
-[[website]]
 name = "Arbuz"
 domain = "arbuz.com"
 variant = "Arbuz"
@@ -133,10 +125,3 @@ domain = "asicilianpeasantstable.com"
 variant = "ASicilianPeasantsTable"
 url = "https://asicilianpeasantstable.com/recipes/"
 test = "https://asicilianpeasantstable.com/2022/03/24/orzo-with-mushrooms/"
-
-[[website]]
-name = "A Treat's Affair"
-domain = "atreatsaffair.com"
-variant = "ATreatsAffair"
-url = "https://atreatsaffair.com/"
-test = "https://atreatsaffair.com/pumpkin-cupcakes-with-caramel-frosting-recipe/"

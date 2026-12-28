@@ -5,11 +5,11 @@ use tokio::runtime::Runtime;
 
 use recipya_scraper::{
     Scraper, Website,
-    tests::support::benchmark::{InMemoryClient, load_fixture},
+    benchmark::{InMemoryClient, load_fixture},
 };
 use support::fs::MockFs;
 
-const WEBSITES: [Website; 15] = [
+const WEBSITES: [Website; 14] = [
     Website::AaronParecki,
     Website::AceCanning,
     Website::ADayInTheLifeOnTheFarm,
@@ -23,7 +23,6 @@ const WEBSITES: [Website; 15] = [
     // Website::AlsoTheCrumbsPlease, // TODO: Fix the test because the website broke
     Website::AlvaradoStreetBakery,
     Website::Alwadi,
-    Website::AnnamsRecipes,
     Website::Arbuz,
     Website::ArgiroBarbarigou,
     Website::ASicilianPeasantsTable,

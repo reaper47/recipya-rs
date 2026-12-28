@@ -4,6 +4,7 @@ mod error;
 mod parsers;
 mod websites;
 
+pub mod benchmark;
 pub mod tests;
 
 use support::net::validate_ip;

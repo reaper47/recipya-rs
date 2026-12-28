@@ -28,8 +28,9 @@ impl SsrfSafeClient {
     pub fn new() -> Result<Self> {
         let client = wreq::Client::builder()
             .connect_timeout(DEFAULT_HTTP_CONNECTION_TIMEOUT)
-            .emulation(Emulation::Chrome145)
+            .emulation(Emulation::Chrome149)
             .dns_resolver(Arc::new(SSrfSafeResolver))
+            .no_proxy()
             .redirect(Policy::custom(|attempt| {
                 if attempt.previous.len() > 10 {
                     return attempt.error("stopped after 10 redirects");
@@ -56,6 +57,7 @@ impl SsrfSafeClient {
 
     /// Convenience method to make a GET request to a URI.
     pub async fn get(&self, url: Url) -> Result<Response> {
+        validate_ip(&url)?;
         let res = self.0.get(url.to_string()).send().await?;
         Ok(res)
     }

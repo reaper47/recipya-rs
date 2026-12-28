@@ -1,0 +1,21 @@
+annamsrecipes.com
+===
+The site requires the client to run JavaScript that completes a browser check before it serves the content, and a plain HTTP client only downloads that script without executing it.
+
+atreatsaffair.com
+===
+The site is a blog hard to parse where the ingredients are mixed in the instructions.
+
+samsungfood.com
+===
+This website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.
+
+zagleft.com
+===
+This website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.
+
+In all cases, an LLM would be able to extract the information from pasted HTML source output.
+
+zibakitchen
+===
+This website is using a security service to protect itself from online attacks. The action you just performed triggered the security solution. There are several actions that could trigger this block including submitting a certain word or phrase, a SQL command or malformed data.

@@ -6,7 +6,7 @@ use diesel_async::RunQueryDsl;
 use reqwest::{Method, StatusCode};
 
 use models::reports::report_log::ReportLog;
-use recipya_scraper::tests::support::scraper::scrape_test_websites;
+use recipya_scraper::tests::scrape_test_websites;
 use repository::schema;
 use router::schemas::recipes::RecipeScrapeForm;
 use test_db::default_config;

@@ -17,7 +17,7 @@ use models::{
     types::{Rating, RecipeYield, Source},
     user::User,
 };
-use recipya_scraper::tests::support::scraper::scrape_test_websites;
+use recipya_scraper::tests::scrape_test_websites;
 use router::schemas::recipes::RecipeScrapeForm;
 use test_db::default_config;
 use test_harness::assert_sse_messages_any_order;

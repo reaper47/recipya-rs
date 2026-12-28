@@ -4,7 +4,7 @@ use divan::{Bencher, black_box, counter::BytesCount};
 
 use recipya_scraper::{
     Scraper, Website,
-    tests::support::benchmark::{InMemoryClient, load_fixture},
+    benchmark::{InMemoryClient, load_fixture},
 };
 use support::fs::MockFs;
 use tokio::runtime::Runtime;

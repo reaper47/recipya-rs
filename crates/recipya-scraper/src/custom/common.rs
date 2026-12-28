@@ -1,9 +1,9 @@
 use schema_org::{
     AtType, DurationOrText,
     field::{
-        RecipeAuthorFieldEnum, RecipeDescriptionFieldEnum, RecipeKeywordsFieldEnum,
-        RecipeRecipeIngredientFieldEnum, RecipeRecipeInstructionsFieldEnum,
-        RecipeRecipeYieldFieldEnum,
+        RecipeAuthorFieldEnum, RecipeDescriptionFieldEnum, RecipeImageFieldEnum,
+        RecipeKeywordsFieldEnum, RecipeRecipeIngredientFieldEnum,
+        RecipeRecipeInstructionsFieldEnum, RecipeRecipeYieldFieldEnum,
     },
 };
 use scraper::{ElementRef, Html, Selector};
@@ -121,6 +121,15 @@ pub fn extract_attr<'a>(
         .ok_or_else(|| Error::MissingElement(css_selector.into()))?
         .value()
         .attr(attr))
+}
+
+#[allow(unused)]
+pub fn extract_images(fragment: &ElementRef) -> Result<Vec<RecipeImageFieldEnum>> {
+    Ok(fragment
+        .select(&Selector::parse("img")?)
+        .filter_map(|s| s.attr("src"))
+        .map(|s| RecipeImageFieldEnum::URL(s.into()))
+        .collect())
 }
 
 pub fn extract_metadata_property(fragment: &Html, property: &str) -> Result<Vec<String>> {
