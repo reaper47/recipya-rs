@@ -11,7 +11,7 @@ This document gives you a rough idea of the work planned ahead for Recipya. The 
 - [x] Add structured data to /recipes/{id}
 - [x] Implement PDF file type
 - [x] Implement OCR
-- [ ] Discard images that are the same on fetch
+- [x] Discard images that are the same on fetch
 
 #### Cookbook
 

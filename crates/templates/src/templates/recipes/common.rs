@@ -260,10 +260,9 @@ pub fn list_recipes(
                                     span class="badge badge-neutral badge-sm select-none p-2 m-1 cursor-pointer"
                                         hx-get="/recipes/search" hx-target="#list-recipes"
                                         hx-push-url="true" hx-swap="innerHTML show:window:top transition:true"
-                                        hx-vals=(json!({
-                                            "q": format!(r#""tag": {kw}"#)
-                                        }))
-                                        _=(format!("on click put 'tag:{}' into #search-recipes.value", kw)) {
+                                        hx-vals=(json!({ "q": format!(r#""tag": {kw}"#) }))
+                                        data-query=(format!("tag:{kw}"))
+                                        _="on click put my @data-query into #search-recipes.value" {
                                         (kw)
                                     }
                                 }
@@ -293,10 +292,9 @@ fn category_badge(category: &str, is_inside_card: bool) -> Html {
                 hx-target="#list-recipes"
                 hx-push-url="true"
                 hx-swap="innerHTML show:window:top transition:true"
-                hx-vals=(json!({
-                    "q": format!("cat:{category}")
-                }))
-                _=(format!("on click put \"cat:{category}\" into #search-recipes.value")) {
+                hx-vals=(json!({ "q": format!("cat:{category}") }))
+                data-query=(format!("cat:{category}"))
+                _="on click put my @data-query into #search-recipes.value" {
                 (category)
             }
         } @else {
@@ -311,10 +309,9 @@ fn category_badge(category: &str, is_inside_card: bool) -> Html {
                     span class="hover:bg-neutral"
                         hx-get="/recipes/search" hx-target="#list-recipes"
                         hx-push-url="true" hx-swap="innerHTML show:window:top transition:true"
-                        hx-vals=(json!({
-                            "q": format!(r"cat:{sub_cat}")
-                        }))
-                        _=(format!("on click put 'cat:{sub_cat}' into #search-recipes.value")) {
+                        hx-vals=(json!({ "q": format!(r"cat:{sub_cat}") }))
+                        data-query=(format!("cat:{sub_cat}"))
+                        _="on click put my @data-query into #search-recipes.value" {
                         (sub_cat)
                     }
                 }
