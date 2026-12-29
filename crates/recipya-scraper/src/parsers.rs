@@ -12,6 +12,8 @@ use serde_json::Value;
 use tracing::error;
 use url::Url;
 
+use support::strings;
+
 use crate::{Error, Result, Website};
 
 pub struct Parser<'a> {
@@ -118,6 +120,11 @@ impl Parser<'_> {
                         r.author = vec![];
                     }
                     r.is_part_of = vec![]; // Note: It would be nice if the serde deserialization skips deserialization if default.
+
+                    if !r.image.is_empty() {
+                        r.image = filter_image_urls(r.image.clone());
+                    }
+
                     r.url = vec![
                         self.url
                             .rsplit_once("<number>")
@@ -202,4 +209,23 @@ impl Parser<'_> {
     fn parse_manually(&self) -> Result<Recipe> {
         self.website.parse_manually(&self.doc, self.url)
     }
+}
+
+fn filter_image_urls(urls: Vec<RecipeImageFieldEnum>) -> Vec<RecipeImageFieldEnum> {
+    let images = urls
+        .into_iter()
+        .map(|e| match e {
+            schema_org::field::FieldEnum22::ImageObject(obj) => {
+                obj.url.first().cloned().unwrap_or_default()
+            }
+            schema_org::field::FieldEnum22::URL(u) => u,
+        })
+        .collect_vec();
+
+    let filtered_urls = strings::filter_similar_images(images);
+
+    filtered_urls
+        .into_iter()
+        .map(|s| RecipeImageFieldEnum::URL(s))
+        .collect_vec()
 }

@@ -6465,6 +6465,7 @@ dependencies = [
  "image",
  "itertools 0.15.0",
  "jiff 1.1.1",
+ "num-traits",
  "pretty_assertions",
  "rapidfuzz",
  "rayon",

@@ -212,6 +212,38 @@ fn calculate_levenshtein_disance(haystack_original: &str, needles: &[&str]) -> V
     results.iter().unique().copied().collect()
 }
 
+/// Returns the elements in the source vector that are more than 6 Levenshtein
+/// edits away from at least one other element in the list.
+pub fn filter_similar_images(mut images: Vec<String>) -> Vec<String> {
+    if images.len() < 2 {
+        return images;
+    }
+
+    images.sort_unstable();
+
+    let mut kept = Vec::new();
+    for image in &images {
+        if !kept.contains(&image) {
+            let scorer = levenshtein::BatchComparator::new(image.chars());
+            kept.extend(
+                images
+                    .iter()
+                    .filter(|other| scorer.distance(other.chars()) > 6),
+            );
+        }
+    }
+
+    let filtered_images = kept.into_iter().unique().cloned().collect_vec();
+
+    if filtered_images.is_empty()
+        && let Some(image) = images.last().cloned()
+    {
+        vec![image]
+    } else {
+        filtered_images
+    }
+}
+
 /// Result type for errors related to strings.
 pub type Result<T> = core::result::Result<T, Error>;
 
@@ -233,7 +265,7 @@ mod tests {
 
     type Result<T> = core::result::Result<T, Box<dyn std::error::Error>>;
 
-    mod tests_auto_convert_to_utf8 {
+    mod auto_convert_to_utf8 {
         use super::*;
 
         #[test]
@@ -350,7 +382,7 @@ mod tests {
         }
     }
 
-    mod tests_calc_seconds_from_parts {
+    mod calc_seconds_from_parts {
         use super::*;
 
         #[test]
@@ -375,7 +407,7 @@ mod tests {
         }
     }
 
-    mod tests_extract_number {
+    mod extract_number {
         use super::*;
 
         #[test]
@@ -410,7 +442,7 @@ mod tests {
         }
     }
 
-    mod tests_normalise_vulgar_fractions {
+    mod normalise_vulgar_fractions {
         use super::*;
 
         #[test]
@@ -472,7 +504,7 @@ mod tests {
         }
     }
 
-    mod tests_insert_space_after_leading_number {
+    mod insert_space_after_leading_number {
         use super::*;
 
         #[test]
@@ -485,7 +517,7 @@ mod tests {
         }
     }
 
-    mod tests_find_indexes {
+    mod find_indexes {
         use std::assert_matches;
 
         use super::*;
@@ -582,6 +614,89 @@ mod tests {
                 ]
             );
             Ok(())
+        }
+    }
+
+    mod filter_similiar_images {
+        use super::*;
+
+        #[test]
+        fn test_filter_image_set_1() {
+            let images = vec![
+                "https://theplantbasedwok.com/wp-content/uploads/2020/04/DSC7947-2-225x225.jpg"
+                    .to_string(),
+                "https://theplantbasedwok.com/wp-content/uploads/2020/04/DSC7947-2-260x195.jpg"
+                    .to_string(),
+                "https://theplantbasedwok.com/wp-content/uploads/2020/04/DSC7947-2-320x180.jpg"
+                    .to_string(),
+                "https://theplantbasedwok.com/wp-content/uploads/2020/04/DSC7948-3-scaled.jpg"
+                    .to_string(),
+                "https://theplantbasedwok.com/wp-content/uploads/2020/04/DSC7947-2-scaled.jpg"
+                    .to_string(),
+            ];
+
+            let got = filter_similar_images(images);
+
+            assert_eq!(
+                got,
+                vec![
+                    "https://theplantbasedwok.com/wp-content/uploads/2020/04/DSC7947-2-scaled.jpg",
+                    "https://theplantbasedwok.com/wp-content/uploads/2020/04/DSC7948-3-scaled.jpg",
+                ]
+            );
+        }
+
+        #[test]
+        fn test_filter_image_set_2() {
+            let images: Vec<String> = vec![
+                "https://www.browneyedbaker.com/wp-content/uploads/2020/02/Chicken-and-dumplings-16-square.jpg".to_string(),
+                "https://www.browneyedbaker.com/wp-content/uploads/2020/02/Chicken-and-dumplings-16-square-500x500.jpg".to_string(),
+                "https://www.browneyedbaker.com/wp-content/uploads/2020/02/Chicken-and-dumplings-16-square-500x375.jpg".to_string(),
+                "https://www.browneyedbaker.com/wp-content/uploads/2020/02/Chicken-and-dumplings-16-square-480x270.jpg".to_string(),
+            ];
+
+            let got = filter_similar_images(images);
+
+            assert_eq!(
+                got,
+                vec![
+                    "https://www.browneyedbaker.com/wp-content/uploads/2020/02/Chicken-and-dumplings-16-square.jpg",
+                ]
+            );
+        }
+
+        #[test]
+        fn test_filter_only_one_image() {
+            let images: Vec<String> = vec![
+                "https://www.allrecipes.com/thmb/8xwaWAHtl_QLij6D-G0Z4B1HDVA=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/10813-best-chocolate-chip-cookies-mfs-146-4x3-b108aceffa6043a1ac81c3c5a9b034c8.jpg".to_string(),
+            ];
+
+            let got = filter_similar_images(images);
+
+            assert_eq!(
+                got,
+                vec![
+                    "https://www.allrecipes.com/thmb/8xwaWAHtl_QLij6D-G0Z4B1HDVA=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/10813-best-chocolate-chip-cookies-mfs-146-4x3-b108aceffa6043a1ac81c3c5a9b034c8.jpg",
+                ]
+            );
+        }
+
+        #[test]
+        fn test_filter_very_similar_images() {
+            let images: Vec<String> = vec![
+                "https://cdn.apartmenttherapy.info/image/upload/f_jpg,q_auto:eco,c_fill,g_auto,w_1500,ar_16:9/k%2FPhoto%2FSeries%2F2020-06-Snapshot-Spaghetti-Squash%2FSpaghetti-Squash-Skillet-Chicken-Parm%2FSnapshot_Spaghetti-Squash-Skillet-Chicken-Parm937".into(),
+                "https://cdn.apartmenttherapy.info/image/upload/f_jpg,q_auto:eco,c_fill,g_auto,w_1500,ar_4:3/k%2FPhoto%2FSeries%2F2020-06-Snapshot-Spaghetti-Squash%2FSpaghetti-Squash-Skillet-Chicken-Parm%2FSnapshot_Spaghetti-Squash-Skillet-Chicken-Parm937".into(),
+                "https://cdn.apartmenttherapy.info/image/upload/f_jpg,q_auto:eco,c_fill,g_auto,w_1500,ar_1:1/k%2FPhoto%2FSeries%2F2020-06-Snapshot-Spaghetti-Squash%2FSpaghetti-Squash-Skillet-Chicken-Parm%2FSnapshot_Spaghetti-Squash-Skillet-Chicken-Parm937".into(),
+            ];
+
+            let got = filter_similar_images(images);
+
+            assert_eq!(
+                got,
+                vec![
+                    "https://cdn.apartmenttherapy.info/image/upload/f_jpg,q_auto:eco,c_fill,g_auto,w_1500,ar_4:3/k%2FPhoto%2FSeries%2F2020-06-Snapshot-Spaghetti-Squash%2FSpaghetti-Squash-Skillet-Chicken-Parm%2FSnapshot_Spaghetti-Squash-Skillet-Chicken-Parm937",
+                ]
+            );
         }
     }
 }
