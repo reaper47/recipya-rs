@@ -226,6 +226,6 @@ fn filter_image_urls(urls: Vec<RecipeImageFieldEnum>) -> Vec<RecipeImageFieldEnu
 
     filtered_urls
         .into_iter()
-        .map(|s| RecipeImageFieldEnum::URL(s))
+        .map(RecipeImageFieldEnum::URL)
         .collect_vec()
 }
