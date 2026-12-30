@@ -4,22 +4,21 @@ use std::path::PathBuf;
 
 use async_trait::async_trait;
 use jiff::Span;
-use reqwest::Client;
-use support::states::{AuthenticatedState, UnauthenticatedState};
 use tracing::{error, info};
 use uuid::Uuid;
 
-use schema_org::field::{
-    CommentAuthorFieldEnum, RecipeAuthorFieldEnum, RecipeDescriptionFieldEnum,
-    RecipeImageFieldEnum, RecipeRecipeIngredientFieldEnum, RecipeRecipeInstructionsFieldEnum,
-    RecipeToolFieldEnum, RecipeYieldFieldEnum,
-};
 use schema_org::{
     AggregateRating, AtType, Comment, Duration, DurationOrText, NutritionInformation, Recipe,
     at_context,
+    field::{
+        CommentAuthorFieldEnum, RecipeAuthorFieldEnum, RecipeDescriptionFieldEnum,
+        RecipeImageFieldEnum, RecipeRecipeIngredientFieldEnum, RecipeRecipeInstructionsFieldEnum,
+        RecipeToolFieldEnum, RecipeYieldFieldEnum,
+    },
 };
 use support::fs::new_fs_support;
-use support::time::DEFAULT_HTTP_CONNECTION_TIMEOUT;
+use support::net::SsrfSafeClient;
+use support::states::{AuthenticatedState, UnauthenticatedState};
 
 use super::host::Host;
 use crate::api::mealie::structs::{
@@ -67,6 +66,7 @@ pub trait Authenticated<C: RecipeClient>: Send + Sync {
     ) -> std::result::Result<Recipe, (Uuid, Error)>;
 }
 
+/// A client for interacting with a [Mealie](https://mealie.io) instance.
 #[derive(Clone)]
 pub struct Mealie<State, C: RecipeClient> {
     recipe_client: C,
@@ -118,10 +118,11 @@ impl<C: RecipeClient + Send> Authenticated<C> for Mealie<AuthenticatedState, C> 
     }
 }
 
+/// The HTTP implementation of [`RecipeClient`] for a Mealie instance.
 #[derive(Clone)]
 pub struct MealieRecipeClient {
     host: Host,
-    client: Client,
+    client: SsrfSafeClient,
 }
 
 #[async_trait]
@@ -130,13 +131,11 @@ impl RecipeClient for MealieRecipeClient {
         info!("Mealie API: Authenticating");
 
         let token = self.login_helper(credentials).await?;
+        let headers = assemble_token_header(&AuthType::Bearer, &token)?;
 
         Ok(Self {
             host: self.host,
-            client: Client::builder()
-                .connect_timeout(DEFAULT_HTTP_CONNECTION_TIMEOUT)
-                .default_headers(assemble_token_header(&AuthType::Bearer, &token)?)
-                .build()?,
+            client: SsrfSafeClient::builder().default_headers(headers).build()?,
         })
     }
 
@@ -181,7 +180,7 @@ impl RecipeClient for MealieRecipeClient {
     async fn logout(self) -> Result<Self> {
         info!("Mealie API: Logging out");
 
-        let res = self.client.post(self.host.logout_url()).send().await?;
+        let res = self.client.post(self.host.logout_url()?).await?;
 
         if res.status().is_client_error() {
             let base = "Failed to logout from the Mealie API";
@@ -193,30 +192,27 @@ impl RecipeClient for MealieRecipeClient {
 
         Ok(Self {
             host: self.host,
-            client: Client::new(),
+            client: SsrfSafeClient::new()?,
         })
     }
 }
 
 impl MealieRecipeClient {
     /// Creates a new instance of the `MealieRecipeClient`.
-    pub fn new(base_url: impl Into<String>) -> Self {
-        Self {
+    pub fn try_new(base_url: impl Into<String>) -> Result<Self> {
+        Ok(Self {
             host: Host::new(base_url),
-            client: Client::new(),
-        }
+            client: SsrfSafeClient::new()?,
+        })
     }
 
     async fn login_helper(&self, credentials: Credentials) -> Result<String> {
         let res = self
             .client
-            .post(self.host.login_url())
-            .form(&AuthPayload::new(
-                credentials.username,
-                credentials.password,
-                true,
-            ))
-            .send()
+            .post_form(
+                self.host.login_url()?,
+                &AuthPayload::new(credentials.username, credentials.password, true),
+            )
             .await?;
 
         if res.status().is_client_error() {
@@ -247,9 +243,10 @@ impl MealieRecipeClient {
         {
             let res = self
                 .client
-                .get(self.host.recipe_image_url(id))
-                .header("Accept", "image/webp,image/*,*/*")
-                .send()
+                .get_with_header(
+                    self.host.recipe_image_url(id)?,
+                    ("Accept", "image/webp,image/*,*/*"),
+                )
                 .await?;
 
             let content = res.bytes().await?;
@@ -266,7 +263,7 @@ impl MealieRecipeClient {
     }
 
     async fn fetch_recipes_page(&self, page: String) -> Result<MealieRecipes> {
-        let res = self.client.get(self.host.recipes_url(&page)).send().await?;
+        let res = self.client.get(self.host.recipes_url(&page)?).await?;
 
         if res.status().is_client_error() {
             let base = "Failed to fetch all recipes using the Mealie API";
@@ -285,8 +282,9 @@ impl MealieRecipeClient {
     ) -> std::result::Result<(Uuid, MealieRecipe), (Uuid, Error)> {
         for attempt in 1..=MAX_RETRY_ATTEMPTS {
             let delay = std::time::Duration::from_millis(50 * attempt as u64);
+            let url = self.host.recipe_url(id).map_err(|err| (id, err))?;
 
-            match self.client.get(self.host.recipe_url(id)).send().await {
+            match self.client.get(url).await {
                 Ok(res) if res.status().is_success() => {
                     let bytes = res
                         .bytes()
@@ -459,7 +457,7 @@ impl MealieRecipeClient {
     }
 
     async fn fetch_user(&self, user_id: Uuid) -> Result<MealieUser> {
-        let res = self.client.get(self.host.user_url(user_id)).send().await?;
+        let res = self.client.get(self.host.user_url(user_id)?).await?;
 
         if res.status().is_client_error() {
             let base = format!("Failed to fetch user '{user_id}' using the Mealie API");

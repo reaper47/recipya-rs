@@ -2,7 +2,6 @@ use std::{marker::PhantomData, path::PathBuf};
 
 use async_trait::async_trait;
 use base64::{Engine as _, engine::general_purpose};
-use reqwest::Client;
 use tracing::info;
 
 use schema_org::{
@@ -15,9 +14,10 @@ use schema_org::{
 };
 use support::{
     fs::new_fs_support,
+    net::SsrfSafeClient,
     states::{AuthenticatedState, UnauthenticatedState},
-    time::DEFAULT_HTTP_CONNECTION_TIMEOUT,
 };
+use url::Url;
 
 use crate::{
     Error, Result,
@@ -60,6 +60,7 @@ pub trait RecipeClient: Clone + Send + Sync {
     async fn fetch_recipe(&self, id: &str) -> Result<schema_org::Recipe>;
 }
 
+/// A client for interacting with a [Nextcloud](https://nextcloud.com) instance.
 #[derive(Clone)]
 pub struct Nextcloud<State, C: RecipeClient> {
     recipe_client: C,
@@ -107,10 +108,11 @@ impl<C: RecipeClient> Authenticated<C> for Nextcloud<AuthenticatedState, C> {
     }
 }
 
+/// The HTTP implementation of [`RecipeClient`] for a Nextcloud instance.
 #[derive(Clone)]
 pub struct NextcloudRecipeClient {
     host: Host,
-    client: Client,
+    client: SsrfSafeClient,
 }
 
 #[async_trait]
@@ -118,21 +120,18 @@ impl RecipeClient for NextcloudRecipeClient {
     async fn login(self, credentials: Credentials) -> Result<Self> {
         let credentials = format!("{}:{}", credentials.username, credentials.password);
         let token = general_purpose::STANDARD.encode(credentials.as_bytes());
+        let headers = assemble_token_header(&AuthType::Basic, &token)?;
 
         Ok(Self {
             host: self.host,
-            client: Client::builder()
-                .connect_timeout(DEFAULT_HTTP_CONNECTION_TIMEOUT)
-                .default_headers(assemble_token_header(&AuthType::Basic, &token)?)
-                .build()?,
+            client: SsrfSafeClient::builder().default_headers(headers).build()?,
         })
     }
 
     async fn fetch_recipe_ids(&self) -> Result<Vec<String>> {
         Ok(self
             .client
-            .get(self.host.recipes_url())
-            .send()
+            .get(self.host.recipes_url()?)
             .await?
             .json::<Vec<Recipes>>()
             .await?
@@ -154,37 +153,52 @@ impl RecipeClient for NextcloudRecipeClient {
 
 impl NextcloudRecipeClient {
     /// Creates a new instance of the `NextcloudRecipeClient`.
-    pub fn new(base_url: impl Into<String>) -> Self {
-        Self {
+    pub fn try_new(base_url: impl Into<String>) -> Result<Self> {
+        Ok(Self {
             host: Host::new(base_url),
-            client: Client::new(),
-        }
+            client: SsrfSafeClient::new()?,
+        })
     }
 
     async fn fetch_single_recipe_with_retry(
         &self,
         id: &str,
-    ) -> std::result::Result<(String, Recipe), (String, Error)> {
+    ) -> std::result::Result<(String, Recipe), (String, Box<Error>)> {
         for attempt in 1..=MAX_RETRY_ATTEMPTS {
             let delay = std::time::Duration::from_millis(50 * attempt as u64);
 
-            match self.client.get(self.host.recipe_url(id)).send().await {
+            let url = match self.host.recipe_url(id) {
+                Ok(u) => u,
+                Err(err) => {
+                    return Err((
+                        id.into(),
+                        Box::new(Error::InvalidUrl(format!(
+                            "Failed to get recipe url: {err}"
+                        ))),
+                    ));
+                }
+            };
+
+            match self.client.get(url).await {
                 Ok(res) if res.status().is_success() => {
                     let bytes = res
                         .bytes()
                         .await
-                        .map_err(|err| (id.into(), Error::ApiError(err.to_string())))?;
+                        .map_err(|err| (id.into(), Box::new(Error::ApiError(err.to_string()))))?;
 
                     if bytes.is_empty() {
                         if attempt < MAX_RETRY_ATTEMPTS {
                             tokio::time::sleep(delay).await;
                             continue;
                         }
-                        return Err((id.into(), Error::ApiError("Empty response body".into())));
+                        return Err((
+                            id.into(),
+                            Box::new(Error::ApiError("Empty response body".into())),
+                        ));
                     }
 
                     let recipe = serde_json::from_slice::<Recipe>(&bytes)
-                        .map_err(|err| (id.into(), err.into()))?;
+                        .map_err(|err| (id.into(), Box::new(err.into())))?;
 
                     return Ok((id.into(), recipe));
                 }
@@ -195,7 +209,7 @@ impl NextcloudRecipeClient {
                     }
                     return Err((
                         id.into(),
-                        Error::ApiError(res.text().await.unwrap_or_default()),
+                        Box::new(Error::ApiError(res.text().await.unwrap_or_default())),
                     ));
                 }
                 Err(err) => {
@@ -203,14 +217,16 @@ impl NextcloudRecipeClient {
                         tokio::time::sleep(delay).await;
                         continue;
                     }
-                    return Err((id.into(), Error::ApiError(err.to_string())));
+                    return Err((id.into(), Box::new(Error::ApiError(err.to_string()))));
                 }
             }
         }
 
         Err((
             id.into(),
-            Error::ApiError("Nextcloud Cookbook API - Exhausted retries".into()),
+            Box::new(Error::ApiError(
+                "Nextcloud Cookbook API - Exhausted retries".into(),
+            )),
         ))
     }
 
@@ -287,7 +303,7 @@ impl NextcloudRecipeClient {
         }
 
         let img_path = self
-            .fetch_recipe_image(&self.host.recipe_image_url(&recipe.id))
+            .fetch_recipe_image(self.host.recipe_image_url(&recipe.id)?)
             .await?;
 
         Ok(img_path
@@ -298,12 +314,10 @@ impl NextcloudRecipeClient {
             .unwrap_or_default())
     }
 
-    async fn fetch_recipe_image(&self, url: &str) -> Result<Option<PathBuf>> {
+    async fn fetch_recipe_image(&self, url: Url) -> Result<Option<PathBuf>> {
         let content = self
             .client
-            .get(url)
-            .header("Accept", "image/webp,image/*,*/*")
-            .send()
+            .get_with_header(url, ("Accept", "image/webp,image/*,*/*"))
             .await?
             .bytes()
             .await?;

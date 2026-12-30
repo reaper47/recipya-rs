@@ -148,7 +148,7 @@ async fn store_fetched_recipe(
         Ok(recipe_id) => Ok((recipe_id, recipe_name, num_recipes)),
         Err((name, err)) => {
             error!(?id, ?err, "Failed to push recipe with id to database");
-            Err((id, Some(name), num_recipes, Box::new(err)))
+            Err((id, Some(name), num_recipes, err))
         }
     }
 }

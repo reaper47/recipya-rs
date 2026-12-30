@@ -1,7 +1,7 @@
 use std::fmt;
 
-use reqwest::header::{AUTHORIZATION, HeaderMap, HeaderValue};
 use uuid::Uuid;
+use wreq::header::{AUTHORIZATION, HeaderMap, HeaderValue};
 
 use crate::{Error, Result};
 
@@ -10,6 +10,7 @@ pub type FailedRecipes = Vec<(Uuid, Error)>;
 /// Maximum number of retry attempts for fetching a single recipe.
 pub const MAX_RETRY_ATTEMPTS: usize = 3;
 
+/// The login details for a user account on a remote service.
 pub struct Credentials {
     pub username: String,
     pub password: String,
@@ -33,8 +34,11 @@ pub fn assemble_token_header(auth_type: &AuthType, token: &str) -> Result<Header
     Ok(headers)
 }
 
+/// The HTTP authentication scheme used to authorize requests.
 pub enum AuthType {
+    /// HTTP Basic authentication, using a username and password.
     Basic,
+    /// Bearer authentication, using an access token.
     Bearer,
 }
 

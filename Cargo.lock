@@ -472,7 +472,7 @@ dependencies = [
  "mime",
  "pin-project-lite",
  "serde_core",
- "serde_html_form",
+ "serde_html_form 0.2.8",
  "serde_path_to_error",
  "tower-layer",
  "tower-service",
@@ -3100,7 +3100,6 @@ dependencies = [
  "pretty_assertions",
  "quick-xml",
  "recipemd",
- "reqwest",
  "schema-org",
  "scraper",
  "serde",
@@ -3116,6 +3115,7 @@ dependencies = [
  "url",
  "uuid",
  "winnow 1.0.5",
+ "wreq",
  "zip 9.10.0",
 ]
 
@@ -5965,6 +5965,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "serde_html_form"
+version = "0.4.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5cb47bbdfe5aaf62921705c1be39c4bde7da0ac74cb3d64f3038869c7097ae2f"
+dependencies = [
+ "form_urlencoded",
+ "indexmap 2.15.0",
+ "itoa",
+ "serde_core",
+ "zmij",
+]
+
+[[package]]
 name = "serde_json"
 version = "1.0.157"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6470,6 +6483,7 @@ dependencies = [
  "rapidfuzz",
  "rayon",
  "regex",
+ "serde",
  "tokio",
  "tracing",
  "url",
@@ -8044,6 +8058,9 @@ dependencies = [
  "lru",
  "percent-encoding",
  "pin-project-lite",
+ "serde",
+ "serde_html_form 0.4.2",
+ "serde_json",
  "socket2",
  "tokio",
  "tokio-btls",

@@ -28,7 +28,6 @@ jiff.workspace = true
 libpaprika = { version = "0.4.1", default-features = false }
 num-traits.workspace = true
 recipemd = "0.2.0"
-reqwest = { workspace = true, features = ["json"] }
 schema-org.workspace = true
 scraper.workspace = true
 serde.workspace = true
@@ -44,6 +43,12 @@ url.workspace = true
 uuid.workspace = true
 winnow.workspace = true
 zip.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+wreq = { workspace = true, features = ["prefix-symbols"] }
+
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+wreq = { workspace = true }
 
 [dev-dependencies]
 pretty_assertions.workspace = true

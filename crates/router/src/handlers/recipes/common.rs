@@ -217,7 +217,7 @@ pub async fn push_recipe_in_db(
     state: &AppState,
     recipe: schema_org::Recipe,
     user_id: Uuid,
-) -> std::result::Result<i64, (String, Error)> {
+) -> std::result::Result<i64, (String, Box<Error>)> {
     let user_settings = UserSettingDetails::get(&state.mm, user_id)
         .await
         .unwrap_or_default();
@@ -227,11 +227,14 @@ pub async fn push_recipe_in_db(
         Ok(recipe_id) => Ok(recipe_id),
         Err(DuplicateEntityWithID(id)) => {
             warn!("Recipe exists: '{}' with id '{id}'", recipe.name);
-            Err((recipe.name, Error::Model(DuplicateEntityWithID(id))))
+            Err((
+                recipe.name,
+                Box::new(Error::Model(DuplicateEntityWithID(id))),
+            ))
         }
         Err(err) => {
             error!(name = recipe.name, ?err, "Error saving recipe");
-            Err((recipe.name, Error::Model(err)))
+            Err((recipe.name, Box::new(Error::Model(err))))
         }
     }
 }

@@ -38,7 +38,7 @@ use crate::{
 
 type NumRecipes = i64;
 
-/// Represents a collection of recipe management APIs.
+/// A collection of recipe management APIs.
 #[derive(Debug, Default, strum_macros::Display, EnumIter, EnumString)]
 #[strum(serialize_all = "lowercase")]
 pub enum Api {
@@ -76,7 +76,15 @@ impl Api {
         stream! {
             match self {
                 Self::Mealie => {
-                        let mealie = match Mealie::new(MealieRecipeClient::new(base_url)).login(credentials).await {
+                    let client = match MealieRecipeClient::try_new(base_url) {
+                            Ok(client) => client,
+                            Err(err) => {
+                                yield Err((String::new(), 0, err));
+                                return;
+                            }
+                        };
+
+                        let mealie = match Mealie::new(client).login(credentials).await {
                             Ok(m) => Arc::new(m),
                             Err(err) => {
                                 yield Err((String::new(), 0,  err));
@@ -131,7 +139,15 @@ impl Api {
                         }
                 }
                 Self::Nextcloud => {
-                    let nextcloud = match Nextcloud::new(NextcloudRecipeClient::new(base_url)).login(credentials).await {
+                    let client = match NextcloudRecipeClient::try_new(base_url) {
+                        Ok(c) => c,
+                        Err(err) => {
+                            yield Err((String::new(), 0,  err));
+                            return;
+                        },
+                    };
+
+                    let nextcloud = match Nextcloud::new(client).login(credentials).await {
                         Ok(n) => Arc::new(n),
                         Err(err) => {
                             yield Err((String::new(), 0,  err));
@@ -171,7 +187,15 @@ impl Api {
                     }
                 },
                 Self::Tandoor => {
-                    let tandoor = match Tandoor::new(TandoorRecipeClient::new(base_url)).login(credentials).await {
+                    let client = match TandoorRecipeClient::try_new(base_url) {
+                        Ok(c) => c,
+                        Err(err) => {
+                            yield Err((String::new(), 0,  err));
+                            return;
+                        },
+                    };
+
+                    let tandoor = match Tandoor::new(client).login(credentials).await {
                         Ok(t) => Arc::new(t),
                         Err(err) => {
                             yield Err((String::new(), 0,  err));
