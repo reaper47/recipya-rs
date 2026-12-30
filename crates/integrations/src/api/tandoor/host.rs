@@ -1,3 +1,8 @@
+use url::Url;
+
+use crate::{Error, Result};
+
+/// The base URL of the server.
 #[derive(Clone)]
 pub struct Host(String);
 
@@ -12,17 +17,20 @@ impl Host {
     }
 
     /// Assembles the URL to fetch a login token.
-    pub fn login_url(&self) -> String {
-        format!("{}/api-token-auth/", self.0)
+    pub fn login_url(&self) -> Result<Url> {
+        let url = format!("{}/api-token-auth/", self.0);
+        Url::parse(&url).map_err(|_| Error::InvalidUrl(url))
     }
 
     /// Assembles the URL to fetch recipes.
-    pub fn recipes_url(&self) -> String {
-        format!("{}/api/recipe/", self.0)
+    pub fn recipes_url(&self) -> Result<Url> {
+        let url = format!("{}/api/recipe/", self.0);
+        Url::parse(&url).map_err(|_| Error::InvalidUrl(url))
     }
 
     /// Assembles the URL to fetch a recipe.
-    pub fn recipe_url(&self, id: u32) -> String {
-        format!("{}/api/recipe/{}/", self.0, id)
+    pub fn recipe_url(&self, id: u32) -> Result<Url> {
+        let url = format!("{}/api/recipe/{}/", self.0, id);
+        Url::parse(&url).map_err(|_| Error::InvalidUrl(url))
     }
 }

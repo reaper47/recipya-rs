@@ -101,7 +101,7 @@ pub async fn extract_recipe_using_llm_handler(
                 Err((name, err)) => {
                     let elapsed = elapsed_time(start_time);
 
-                    match err {
+                    match *err {
                         Error::Model(models::Error::DuplicateEntityWithID(dup_id)) => {
                             insert_duplicate_report(
                                 &state.mm, &form, &name, dup_id, elapsed, user.id, &messages,

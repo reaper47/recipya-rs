@@ -4,13 +4,15 @@ use std::{
     sync::Arc,
 };
 
+use axum::http::HeaderMap;
 use derive_more::From;
 use itertools::Itertools;
+use serde::Serialize;
 use tokio::net::lookup_host;
 use tracing::error;
 use url::{Host, Url};
 use wreq::{
-    Response,
+    Method, RequestBuilder, Response,
     dns::{Addrs, Resolve, Resolving},
     redirect::Policy,
 };
@@ -21,14 +23,29 @@ use crate::{impl_display_as_debug, time::DEFAULT_HTTP_CONNECTION_TIMEOUT};
 /// Wrapper around an HTTP client that is safe against Server Side Request Forgery (SSRF) attacks.
 //
 // AI usage: Most of the solution has been proposed by Claude Sonnet 5.
+#[derive(Clone)]
 pub struct SsrfSafeClient(wreq::Client);
 
-impl SsrfSafeClient {
-    /// Creates a new HTTP client that is safe against Server Side Request Forgery (SSRF) attacks.
-    pub fn new() -> Result<Self> {
+/// Builds an [`SsrfSafeClient`], an HTTP client that guards against server-side request forgery (SSRF).
+#[derive(Default)]
+pub struct SsrfSafeClientBuilder {
+    default_headers: HeaderMap,
+}
+
+impl SsrfSafeClientBuilder {
+    /// Adds headers to send with every request.
+    #[must_use]
+    pub fn default_headers(mut self, headers: HeaderMap) -> Self {
+        self.default_headers.extend(headers);
+        self
+    }
+
+    /// Creates the [`SsrfSafeClient`].
+    pub fn build(self) -> Result<SsrfSafeClient> {
         let client = wreq::Client::builder()
             .connect_timeout(DEFAULT_HTTP_CONNECTION_TIMEOUT)
             .emulation(Emulation::Chrome149)
+            .default_headers(self.default_headers)
             .dns_resolver(Arc::new(SSrfSafeResolver))
             .no_proxy()
             .redirect(Policy::custom(|attempt| {
@@ -52,14 +69,50 @@ impl SsrfSafeClient {
             .inspect_err(|err| error!(?err, "Failed to create SsrSafeClient"))
             .map_err(|err| Error::ReqwestClient(err.to_string()))?;
 
-        Ok(Self(client))
+        Ok(SsrfSafeClient(client))
+    }
+}
+
+impl SsrfSafeClient {
+    /// Returns a new [`SsrfSafeClientBuilder`] with no default headers.
+    pub fn builder() -> SsrfSafeClientBuilder {
+        SsrfSafeClientBuilder::default()
+    }
+
+    /// Creates a new HTTP client that is safe against Server Side Request Forgery (SSRF) attacks.
+    pub fn new() -> Result<Self> {
+        Self::builder().build()
     }
 
     /// Convenience method to make a GET request to a URI.
     pub async fn get(&self, url: Url) -> Result<Response> {
-        validate_ip(&url)?;
-        let res = self.0.get(url.to_string()).send().await?;
-        Ok(res)
+        Ok(self.request(Method::GET, &url)?.send().await?)
+    }
+
+    /// Convenience method to make a GET request to a URI with a header key/value pair.
+    pub async fn get_with_header(&self, url: Url, header: (&str, &str)) -> Result<Response> {
+        let req = self.request(Method::GET, &url)?.header(header.0, header.1);
+        Ok(req.send().await?)
+    }
+
+    /// Convenience method to make a POST request to a URI.
+    pub async fn post(&self, url: Url) -> Result<Response> {
+        let req = self.request(Method::POST, &url)?;
+        Ok(req.send().await?)
+    }
+
+    /// Convenience method to make a POST request to a URI with a payload.
+    pub async fn post_form<T>(&self, url: Url, form: &T) -> Result<Response>
+    where
+        T: Serialize + ?Sized + Send + Sync,
+    {
+        let req = self.request(Method::POST, &url)?.form(form);
+        Ok(req.send().await?)
+    }
+
+    fn request(&self, method: Method, url: &Url) -> Result<RequestBuilder> {
+        validate_ip(url)?;
+        Ok(self.0.request(method, url.as_str()))
     }
 }
 

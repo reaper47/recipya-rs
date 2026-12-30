@@ -18,6 +18,7 @@ pub enum RequiredField {
 pub enum Error {
     ApiError(String),
     InvalidArchivePath(String),
+    InvalidUrl(String),
     MissingRequiredField(RequiredField),
     Parse(String),
     UnsupportedApi,
@@ -29,13 +30,15 @@ pub enum Error {
     #[from]
     Io(std::io::Error),
     #[from]
+    Net(support::net::Error),
+    #[from]
     Paprika(libpaprika::Error),
     #[from]
     RecipeMD(recipemd::Error),
     #[from]
-    Reqwest(reqwest::Error),
-    #[from]
     Serde(serde_json::Error),
+    #[from]
+    Wreq(wreq::Error),
     #[from]
     Zip(zip::result::ZipError),
 }

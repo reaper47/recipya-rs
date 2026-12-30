@@ -2,8 +2,8 @@ use std::{marker::PhantomData, path::PathBuf};
 
 use async_trait::async_trait;
 use jiff::Span;
-use reqwest::Client;
 use tracing::{error, info};
+use url::Url;
 
 use schema_org::{
     AggregateRating, AtType, DurationOrText, NutritionInformation, Recipe, at_context,
@@ -15,8 +15,8 @@ use schema_org::{
 };
 use support::{
     fs::new_fs_support,
+    net::SsrfSafeClient,
     states::{AuthenticatedState, UnauthenticatedState},
-    time::DEFAULT_HTTP_CONNECTION_TIMEOUT,
 };
 
 use crate::{
@@ -58,6 +58,7 @@ pub trait Authenticated<C: RecipeClient>: Send + Sync {
     async fn fetch_recipe(&self, id: u32) -> std::result::Result<Recipe, (u32, Error)>;
 }
 
+/// A client for interacting with a [Tandoor](https://tandoor.dev) instance.
 #[derive(Clone)]
 pub struct Tandoor<State, C: RecipeClient> {
     recipe_client: C,
@@ -102,34 +103,33 @@ impl<C: RecipeClient + Send> Authenticated<C> for Tandoor<AuthenticatedState, C>
     }
 }
 
+/// The HTTP implementation of [`RecipeClient`] for a Tandoor instance.
 #[derive(Clone)]
 pub struct TandoorRecipeClient {
     host: Host,
-    client: Client,
+    client: SsrfSafeClient,
 }
 
 #[async_trait]
 impl RecipeClient for TandoorRecipeClient {
     async fn login(self, credentials: Credentials) -> Result<Self> {
         let token = self.login_helper(credentials).await?;
+        let headers = assemble_token_header(&AuthType::Bearer, &token)?;
 
         Ok(Self {
             host: self.host,
-            client: Client::builder()
-                .connect_timeout(DEFAULT_HTTP_CONNECTION_TIMEOUT)
-                .default_headers(assemble_token_header(&AuthType::Bearer, &token)?)
-                .build()?,
+            client: SsrfSafeClient::builder().default_headers(headers).build()?,
         })
     }
 
     async fn fetch_recipe_ids(&self) -> Result<Vec<u32>> {
         let mut recipe_ids = Vec::new();
-        let mut next_page = Some(self.host.recipes_url());
+        let mut next_page = Some(self.host.recipes_url()?);
 
         while let Some(page) = next_page {
             let all_recipes = self.fetch_recipes_page(page).await?;
             recipe_ids.extend(all_recipes.results.into_iter().map(|recipe| recipe.id));
-            next_page = all_recipes.next;
+            next_page = all_recipes.next.as_deref().and_then(|s| Url::parse(s).ok());
         }
 
         Ok(recipe_ids)
@@ -148,22 +148,23 @@ impl RecipeClient for TandoorRecipeClient {
 
 impl TandoorRecipeClient {
     /// Creates a new instance of the `TandoorRecipeClient`.
-    pub fn new(base_url: impl Into<String>) -> Self {
-        Self {
+    pub fn try_new(base_url: impl Into<String>) -> Result<Self> {
+        Ok(Self {
             host: Host::new(base_url),
-            client: Client::new(),
-        }
+            client: SsrfSafeClient::new()?,
+        })
     }
 
     async fn login_helper(&self, credentials: Credentials) -> Result<String> {
         let res = self
             .client
-            .post(self.host.login_url())
-            .form(&AuthPayload {
-                username: credentials.username,
-                password: credentials.password,
-            })
-            .send()
+            .post_form(
+                self.host.login_url()?,
+                &AuthPayload {
+                    username: credentials.username,
+                    password: credentials.password,
+                },
+            )
             .await?;
 
         let status = res.status();
@@ -184,8 +185,8 @@ impl TandoorRecipeClient {
         Ok(token.token)
     }
 
-    async fn fetch_recipes_page(&self, page_url: String) -> Result<RecipeList> {
-        let res = self.client.get(page_url).send().await?;
+    async fn fetch_recipes_page(&self, page_url: Url) -> Result<RecipeList> {
+        let res = self.client.get(page_url).await?;
 
         let status = res.status();
         if status.is_client_error() {
@@ -206,7 +207,17 @@ impl TandoorRecipeClient {
         for attempt in 1..=MAX_RETRY_ATTEMPTS {
             let delay = std::time::Duration::from_millis(50 * attempt as u64);
 
-            match self.client.get(self.host.recipe_url(id)).send().await {
+            let url = match self.host.recipe_url(id) {
+                Ok(u) => u,
+                Err(err) => {
+                    return Err((
+                        id,
+                        Error::InvalidUrl(format!("Failed to get recipe url: {err}")),
+                    ));
+                }
+            };
+
+            match self.client.get(url).await {
                 Ok(res) if res.status().is_success() => {
                     let bytes = res
                         .bytes()
@@ -322,8 +333,10 @@ impl TandoorRecipeClient {
             author: Some(recipe.created_by.username)
                 .filter(|s| !s.is_empty())
                 .map_or_default(|s| vec![RecipeAuthorFieldEnum::new_person(&s)]),
-            image: if let Some(image) = recipe.image {
-                (self.fetch_recipe_image(image).await?).map_or_else(Vec::new, |s| {
+            image: if let Some(image) = recipe.image
+                && let Ok(image_url) = Url::parse(&image)
+            {
+                (self.fetch_recipe_image(image_url).await?).map_or_else(Vec::new, |s| {
                     vec![RecipeImageFieldEnum::URL(
                         s.to_str().map_or_default(String::from),
                     )]
@@ -340,13 +353,11 @@ impl TandoorRecipeClient {
         })
     }
 
-    async fn fetch_recipe_image(&self, image_url: String) -> Result<Option<PathBuf>> {
+    async fn fetch_recipe_image(&self, image_url: Url) -> Result<Option<PathBuf>> {
         let fs_support = new_fs_support();
         let res = self
             .client
-            .get(image_url)
-            .header("Accept", "image/webp,image/*,*/*")
-            .send()
+            .get_with_header(image_url, ("Accept", "image/webp,image/*,*/*"))
             .await?;
 
         let content = res.bytes().await?;
