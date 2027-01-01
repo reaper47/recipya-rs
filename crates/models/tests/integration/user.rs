@@ -1,4 +1,5 @@
 use std::assert_matches;
+use std::str::FromStr;
 
 use diesel::prelude::*;
 use diesel_async::RunQueryDsl;
@@ -45,7 +46,7 @@ mod api_providers {
     async fn test_configure_api_provider_with_key_ok() -> Result<()> {
         let state = create_app_state(default_config()).await;
         let user = insert_user(&state.mm).await?;
-        let key = NonEmptyString::try_from(
+        let key = NonEmptyString::from_str(
             "sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQ-XXXXXXXX",
         )?;
         let (_, (num_before, _)) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
@@ -67,7 +68,7 @@ mod api_providers {
     async fn test_configure_api_provider_with_endpoint_ok() -> Result<()> {
         let state = create_app_state(default_config()).await;
         let user = insert_user(&state.mm).await?;
-        let endpoint = NonEmptyString::try_from("http://localhost:14432/api")?;
+        let endpoint = NonEmptyString::from_str("http://localhost:14432/api")?;
         let (_, (num_before, _)) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
 
         user.configure_api_provider_with_endpoint(&mut *state.mm.pool.get().await?, 1, &endpoint)
@@ -82,10 +83,10 @@ mod api_providers {
     async fn test_configure_api_provider_with_key_and_endpoint_ok() -> Result<()> {
         let state = create_app_state(default_config()).await;
         let user = insert_user(&state.mm).await?;
-        let key = NonEmptyString::try_from(
+        let key = NonEmptyString::from_str(
             "sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQ-XXXXXXXX",
         )?;
-        let endpoint = NonEmptyString::try_from("http://localhost:14432/api")?;
+        let endpoint = NonEmptyString::from_str("http://localhost:14432/api")?;
         let (_, (num_before, _)) = user.api_providers(&state.mm, &ProviderCategory::Ai).await?;
 
         user.configure_api_provider_with_key_and_endpoint(
@@ -107,10 +108,10 @@ mod api_providers {
         let state = create_app_state(default_config()).await;
         let user = insert_user(&state.mm).await?;
         let provider_id = 1;
-        let key = NonEmptyString::try_from(
+        let key = NonEmptyString::from_str(
             "sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQ-XXXXXXXX",
         )?;
-        let endpoint = NonEmptyString::try_from("http://localhost:14432/api")?;
+        let endpoint = NonEmptyString::from_str("http://localhost:14432/api")?;
         user.configure_api_provider_with_key_and_endpoint(
             &mut *state.mm.pool.get().await?,
             &state.secrets,
@@ -134,7 +135,7 @@ mod api_providers {
         let state = create_app_state(default_config()).await;
         let user = insert_user(&state.mm).await?;
         let provider_id = 1;
-        let key = NonEmptyString::try_from(
+        let key = NonEmptyString::from_str(
             "sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-AbCdEfGhIjKlMnOpQ-XXXXXXXX",
         )?;
         user.configure_api_provider_with_key(
@@ -396,7 +397,7 @@ async fn test_update_password_ok() -> Result<()> {
     let user = insert_user(&state.mm).await?;
     let password_before = String::from(&user.password_hash);
 
-    user.update_password(&state.mm, Password::try_from("new password").unwrap())
+    user.update_password(&state.mm, Password::from_str("new password").unwrap())
         .await?;
 
     let password_after = User::get_user_by_id(&state.mm, user.id)
@@ -416,7 +417,7 @@ async fn test_update_password_by_user_id_ok() -> Result<()> {
     User::update_password_by_user_id(
         &state.mm,
         user.id,
-        Password::try_from("new password").unwrap(),
+        Password::from_str("new password").unwrap(),
     )
     .await?;
 

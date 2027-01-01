@@ -1,7 +1,9 @@
+use std::str::FromStr;
+
 use axum::http::{Method, StatusCode};
 use url::Url;
 
-use ::ai::provider::AnyProviderCredentials;
+use ::ai::provider::{AnyProviderCredentials, ProviderCategory};
 use config::DemoState;
 use models::{Recipe, settings::UserSettingDetails, theme::Theme, user::User};
 use nutrition::NutritionDataSource;
@@ -606,8 +608,6 @@ mod providers {
     }
 
     mod api_key {
-        use ::ai::provider::ProviderCategory;
-
         use super::*;
 
         fn url(provider_id: i64) -> String {
@@ -625,7 +625,7 @@ mod providers {
             let (server, mut ws_server, state) = build_server_sse(default_config()).await?;
             let mm = &state.mm;
             let user = User::all(mm).await?[0].clone();
-            let key = NonEmptyString::try_from("hello1")?;
+            let key = NonEmptyString::from_str("hello1")?;
             user.configure_api_provider_with_key(
                 &mut *mm.pool.get().await?,
                 &state.secrets,
@@ -653,7 +653,7 @@ mod providers {
             let (server, mut ws_server, state) = build_server_sse(default_config()).await?;
             let mm = &state.mm;
             let user = User::all(mm).await?[0].clone();
-            let key = NonEmptyString::try_from("hello1")?;
+            let key = NonEmptyString::from_str("hello1")?;
             user.configure_api_provider_with_key(
                 &mut *mm.pool.get().await?,
                 &state.secrets,
@@ -699,7 +699,7 @@ mod providers {
             let (server, mut ws_server, state) = build_server_sse(default_config()).await?;
             let mm = &state.mm;
             let user = User::all(mm).await?[0].clone();
-            let key = NonEmptyString::try_from("this-is-a-long-goodbye-hello")?;
+            let key = NonEmptyString::from_str("this-is-a-long-goodbye-hello")?;
             user.configure_api_provider_with_key(
                 &mut *mm.pool.get().await?,
                 &state.secrets,
@@ -740,7 +740,7 @@ mod providers {
             let (server, mut ws_server, state) = build_server_sse(default_config()).await?;
             let mm = &state.mm;
             let user = User::all(mm).await?[0].clone();
-            let endpoint = NonEmptyString::try_from("https://localhost:1434/api")?;
+            let endpoint = NonEmptyString::from_str("https://localhost:1434/api")?;
             user.configure_api_provider_with_endpoint(&mut *mm.pool.get().await?, 1, &endpoint)
                 .await?;
 
@@ -776,8 +776,8 @@ mod providers {
             let (server, mut ws_server, state) = build_server_sse(default_config()).await?;
             let mm = &state.mm;
             let user = User::all(mm).await?[0].clone();
-            let key = NonEmptyString::try_from("this-is-a-long-goodbye-hello")?;
-            let endpoint = NonEmptyString::try_from("https://localhost:1434/api")?;
+            let key = NonEmptyString::from_str("this-is-a-long-goodbye-hello")?;
+            let endpoint = NonEmptyString::from_str("https://localhost:1434/api")?;
             user.configure_api_provider_with_key(
                 &mut *mm.pool.get().await?,
                 &state.secrets,

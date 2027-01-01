@@ -1,4 +1,4 @@
-use std::fmt;
+use std::{fmt, str::FromStr};
 
 use crate::types::Error;
 
@@ -34,10 +34,10 @@ impl<T: fmt::Debug> fmt::Display for NonEmptyVec<T> {
 #[derive(Debug, Clone)]
 pub struct NonEmptyString(String);
 
-impl TryFrom<&str> for NonEmptyString {
-    type Error = Error;
+impl FromStr for NonEmptyString {
+    type Err = Error;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         let v = value.trim();
         if v.is_empty() {
             Err(Error::EmptyInput)
@@ -79,14 +79,14 @@ mod tests {
 
     #[test]
     fn test_string_is_empty() {
-        let got = NonEmptyString::try_from("   ");
+        let got = NonEmptyString::from_str("   ");
 
         assert!(got.is_err());
     }
 
     #[test]
     fn test_string_is_not_empty() {
-        let got = NonEmptyString::try_from("hello josh").unwrap();
+        let got = NonEmptyString::from_str("hello josh").unwrap();
 
         assert_eq!(got.as_ref(), "hello josh");
     }

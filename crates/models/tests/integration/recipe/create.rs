@@ -192,10 +192,7 @@ fn recipe_for_create_to_recipe_with_data(
                 duration: v.duration,
                 content_url: v.content_url,
                 embed_url: v.embed_url,
-                created_at: got
-                    .videos
-                    .get(idx)
-                    .map_or_else(|| Timestamp::MIN, |v| v.created_at),
+                created_at: got.videos.get(idx).map_or(Timestamp::MIN, |v| v.created_at),
             })
             .collect::<Vec<_>>(),
     }

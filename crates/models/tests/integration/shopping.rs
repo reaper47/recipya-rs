@@ -1,4 +1,5 @@
 use std::assert_matches;
+use std::str::FromStr;
 
 use diesel::QueryDsl;
 use diesel_async::RunQueryDsl;
@@ -592,8 +593,8 @@ mod tests_share {
         Ok(User::new(
             mm,
             UserForCreate {
-                email: Email::try_from("another@gmail.com").unwrap(),
-                password_clear: Password::try_from("12345677").unwrap(),
+                email: Email::from_str("another@gmail.com").unwrap(),
+                password_clear: Password::from_str("12345677").unwrap(),
             },
         )
         .await?)

@@ -1,4 +1,4 @@
-use std::collections::BTreeMap;
+use std::{collections::BTreeMap, str::FromStr};
 
 use ai::provider::{
     AnyProviderCredentials, ConfiguredProviders, Provider, ProviderCategory, ProviderCredentials,
@@ -11,7 +11,6 @@ use diesel_async::{AsyncConnection, AsyncPgConnection, RunQueryDsl};
 use jiff::tz::TimeZone;
 use num_traits::ToPrimitive;
 use serde::{Deserialize, Serialize};
-use support::types::nonempty::NonEmptyString;
 use uuid::Uuid;
 
 use auth::{
@@ -20,6 +19,7 @@ use auth::{
 };
 use repository::{ModelManager, schema};
 use secrets::{AppSecrets, EncryptedPayload};
+use support::types::nonempty::NonEmptyString;
 
 use crate::{
     Error, Recipe, Result,
@@ -152,7 +152,7 @@ impl ProviderRow {
         let endpoint = self
             .endpoint_url
             .as_deref()
-            .map(|url| NonEmptyString::try_from(url).map_err(|_| Error::EmptyInput))
+            .map(|url| NonEmptyString::from_str(url).map_err(|_| Error::EmptyInput))
             .transpose()?;
 
         Ok(match (self.encrypted_key(), endpoint) {
@@ -642,8 +642,8 @@ impl User {
 
         let api_key = key.api_key.take().ok_or(Error::EmptyInput)?;
 
-        let endpoint = NonEmptyString::try_from(endpoint.endpoint.as_deref().unwrap_or_default())
-            .unwrap_or_else(|_| NonEmptyString::try_from("*****").unwrap());
+        let endpoint = NonEmptyString::from_str(endpoint.endpoint.as_deref().unwrap_or_default())
+            .unwrap_or_else(|_| NonEmptyString::from_str("*****").unwrap());
 
         Ok(ProviderCredentials::new_api_key_and_endpoint(api_key, &endpoint).into())
     }
@@ -756,8 +756,8 @@ impl User {
             .get_result(conn)
             .await?;
 
-        let endpoint = NonEmptyString::try_from(endpoint.as_str())
-            .unwrap_or_else(|_| NonEmptyString::try_from("*****").unwrap());
+        let endpoint = NonEmptyString::from_str(endpoint.as_str())
+            .unwrap_or_else(|_| NonEmptyString::from_str("*****").unwrap());
         Ok(ProviderCredentials::new_endpoint(&endpoint).into())
     }
 
