@@ -4,7 +4,7 @@ use l10n::Messages;
 use models::{paper::PaperSize, recipe::structs::recipe::Category};
 
 use super::layouts;
-use crate::settings::SEARCH_INPUT_JS;
+use crate::templates::common::SEARCH_INPUT_JS;
 
 /// Renders each of the categories as an option.
 pub fn render_categories_for_datalist(categories: &[Category]) -> Html {

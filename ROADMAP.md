@@ -25,6 +25,10 @@ This document gives you a rough idea of the work planned ahead for Recipya. The 
 
 - [x] Implement i18n
 
+#### Other
+
+- [x] Set app icon from settings
+
 ### Maintenance
 
 - [x] Move function validations to the type system

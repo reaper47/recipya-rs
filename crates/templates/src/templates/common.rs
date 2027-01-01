@@ -1,6 +1,9 @@
 use l10n::Messages;
 use maud::{Html, ToHtml, html};
 
+/// A Hyperscript snippet for filtering table rows.
+pub(super) const SEARCH_INPUT_JS: &str = "on input show <tbody>tr/> in next <table/> when its textContent.toLowerCase() contains my value.toLowerCase()";
+
 /// Renders the markup to cancel a form.
 pub fn cancel_submit_form_actions(
     submit_content: impl ToHtml,

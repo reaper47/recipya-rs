@@ -94,7 +94,7 @@ pub async fn post_recipe_categories_handler(
         return Error::Database.into_response();
     }
 
-    templates::settings::new_recipe_category(&category, &messages).into_response()
+    templates::settings::recipes::new_recipe_category(&category, &messages).into_response()
 }
 
 /// Handles deleting a recipe category from the database.

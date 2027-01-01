@@ -331,7 +331,7 @@ pub(super) async fn render_ai_providers_config(
     (
         StatusCode::OK,
         [(HX_TRIGGER, "providers-changed")],
-        templates::settings::render_ai_providers_config(
+        templates::settings::connections::render_ai_providers_config(
             messages,
             &configured,
             unconfigured,

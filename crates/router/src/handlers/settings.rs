@@ -208,8 +208,12 @@ pub async fn export_data_handler(
         },
     );
 
-    templates::settings::render_export_data_dialog_recipes(&current_url, recipes, &messages)
-        .into_response()
+    templates::settings::dialogs::render_export_data_dialog_recipes(
+        &current_url,
+        recipes,
+        &messages,
+    )
+    .into_response()
 }
 
 /// Handles exporting data for the target user.
@@ -456,7 +460,7 @@ pub async fn providers_api_keys_put_handler(
 
             match any {
                 AnyProviderCredentials::ApiKeyOnly(creds) => {
-                    templates::settings::render_provider_credentials_key_only(
+                    templates::settings::connections::render_provider_credentials_key_only(
                         &messages,
                         id,
                         &creds.api_key.as_ref().unwrap().key_hint,
@@ -464,7 +468,7 @@ pub async fn providers_api_keys_put_handler(
                     .into_response()
                 }
                 AnyProviderCredentials::EndpointOnly(creds) => {
-                    templates::settings::render_provider_credentials_endpoint_only(
+                    templates::settings::connections::render_provider_credentials_endpoint_only(
                         &messages,
                         id,
                         creds.endpoint.as_deref().unwrap(),
@@ -472,7 +476,7 @@ pub async fn providers_api_keys_put_handler(
                     .into_response()
                 }
                 AnyProviderCredentials::ApiKeyAndEndpoint(creds) => {
-                    templates::settings::render_provider_credentials_key_and_endpoint(
+                    templates::settings::connections::render_provider_credentials_key_and_endpoint(
                         &messages,
                         id,
                         &creds.api_key.as_ref().unwrap().key_hint,

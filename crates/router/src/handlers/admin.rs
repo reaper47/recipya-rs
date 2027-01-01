@@ -65,7 +65,7 @@ pub async fn add_user_handler(
         }
     };
 
-    templates::settings::new_user_with_new_row(
+    templates::settings::admin::new_user_with_new_row(
         usize::try_from(num_users)
             .inspect_err(|err| error!(?num_users, ?err, "Failed to cast num users to usize"))
             .unwrap_or_default(),
@@ -122,7 +122,7 @@ pub async fn delete_user_handler(
     };
 
     toast.success(&messages.toast_users_delete_success()).await;
-    templates::settings::render_users_table(&users, true, &messages).into_response()
+    templates::settings::admin::render_users_table(&users, true, &messages).into_response()
 }
 
 /// Renders the form to update the user form from the admin table.
@@ -152,7 +152,8 @@ pub async fn update_user_form_handler(
         }
     };
 
-    templates::settings::edit_user_row(params.row_index, &user, &messages).into_response()
+    templates::settings::admin::render_edit_user_row(params.row_index, &user, &messages)
+        .into_response()
 }
 
 /// Handles updating a user.
@@ -205,7 +206,7 @@ pub async fn update_user_handler(
         .success(&messages.toast_auth_user_password_updated())
         .await;
 
-    templates::settings::user_row(form.row_index, &user, &messages).into_response()
+    templates::settings::admin::render_user_row(form.row_index, &user, &messages).into_response()
 }
 
 /// Renders a user row in the administrator's users panel.
@@ -234,5 +235,5 @@ pub async fn user_row_handler(
         }
     };
 
-    templates::settings::user_row(params.row_index, &user, &messages).into_response()
+    templates::settings::admin::render_user_row(params.row_index, &user, &messages).into_response()
 }
