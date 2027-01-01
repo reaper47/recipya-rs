@@ -1,3 +1,5 @@
+use std::str::FromStr;
+
 use axum::{
     Form,
     body::Body,
@@ -59,7 +61,7 @@ enum ProviderCredentials {
 impl ProviderCredentials {
     fn parse(key: Option<String>, endpoint: Option<String>) -> crate::Result<Self> {
         let non_empty =
-            |s: String| NonEmptyString::try_from(s.as_str()).map_err(|_| Error::InvalidPayload);
+            |s: String| NonEmptyString::from_str(s.as_str()).map_err(|_| Error::InvalidPayload);
 
         match (
             key.map(non_empty).transpose()?,

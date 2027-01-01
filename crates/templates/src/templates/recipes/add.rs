@@ -170,7 +170,7 @@ fn render_description(view: Option<&ViewRecipe>, messages: &Messages) -> Html {
     html! {
         textarea name="description" placeholder=(messages.recipe_page_description_placeholder()) class="textarea textarea-ghost w-full h-full resize-none rounded-none focus:outline-none" {
             (
-                view.map_or_else(|| "", |v| v.recipe_details.recipe.description.as_ref().map_or_else(|| "", |v| v.as_ref()))
+                view.map_or_else(|| "", |v| v.recipe_details.recipe.description.as_ref().map_or("", |v| v.as_ref()))
             )
         }
     }

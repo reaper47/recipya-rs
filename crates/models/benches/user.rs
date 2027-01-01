@@ -118,6 +118,8 @@ mod reads {
 
 #[divan::bench_group]
 mod updates {
+    use std::str::FromStr;
+
     use auth::types::Password;
 
     use super::{Bencher, RUNTIME, SEEDED, User, black_box};
@@ -141,7 +143,7 @@ mod updates {
     fn update_password(bencher: Bencher) {
         let s = &*SEEDED;
         bencher
-            .with_inputs(|| Password::try_from("subway yay").unwrap())
+            .with_inputs(|| Password::from_str("subway yay").unwrap())
             .bench_values(|password| {
                 RUNTIME.block_on(s.user.update_password(&s.state.mm, password))
             });
@@ -151,7 +153,7 @@ mod updates {
     fn update_password_by_user_id(bencher: Bencher) {
         let s = &*SEEDED;
         bencher
-            .with_inputs(|| Password::try_from("subway yay").unwrap())
+            .with_inputs(|| Password::from_str("subway yay").unwrap())
             .bench_values(|password| {
                 RUNTIME.block_on(User::update_password_by_user_id(
                     &s.state.mm,

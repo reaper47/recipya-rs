@@ -1,4 +1,5 @@
 use std::default::Default;
+use std::str::FromStr;
 
 use axum::http::{Method, StatusCode};
 use axum_htmx::HX_REDIRECT;
@@ -35,8 +36,8 @@ mod tests_change_password {
     fn a_change_password_form() -> ChangePasswordForm {
         ChangePasswordForm {
             password: test_user_password(),
-            new_password: Password::try_from("123456789").unwrap(),
-            new_password_confirm: Password::try_from("123456789").unwrap(),
+            new_password: Password::from_str("123456789").unwrap(),
+            new_password_confirm: Password::from_str("123456789").unwrap(),
         }
     }
 
@@ -53,7 +54,7 @@ mod tests_change_password {
             .post(BASE_URI)
             .form(&ChangePasswordForm {
                 password: test_user_password(),
-                new_password: Password::try_from("123456789").unwrap(),
+                new_password: Password::from_str("123456789").unwrap(),
                 new_password_confirm: test_user_password(),
             })
             .await;
@@ -281,7 +282,7 @@ mod tests_forgot_password {
         let res = server
             .post(BASE_URI)
             .form(&ForgotPasswordForm {
-                email: Email::try_from("not@exist.com").unwrap(),
+                email: Email::from_str("not@exist.com").unwrap(),
             })
             .await;
 
@@ -297,7 +298,7 @@ mod tests_forgot_password {
         let res = server
             .post(BASE_URI)
             .form(&ForgotPasswordForm {
-                email: Email::try_from("not@exist.com").unwrap(),
+                email: Email::from_str("not@exist.com").unwrap(),
             })
             .await;
 
@@ -389,7 +390,7 @@ mod tests_forgot_password {
             .form(&ForgotPasswordResetForm {
                 token: entry.token,
                 password: test_user_password(),
-                confirm_password: Password::try_from("123456789").unwrap(),
+                confirm_password: Password::from_str("123456789").unwrap(),
             })
             .await;
 
@@ -590,8 +591,8 @@ mod tests_login {
         let res = server
             .post(BASE_URI)
             .form(&LoginForm {
-                email: Email::try_from("hello@example.com").unwrap(),
-                password: Password::try_from("123456789").unwrap(),
+                email: Email::from_str("hello@example.com").unwrap(),
+                password: Password::from_str("123456789").unwrap(),
                 remember_me: false,
             })
             .await;
@@ -695,9 +696,9 @@ mod tests_register {
 
     fn a_register_form() -> RegisterForm {
         RegisterForm {
-            email: Email::try_from("new_user@example.com").unwrap(),
-            password: Password::try_from("12345678").unwrap(),
-            password_confirm: Password::try_from("12345678").unwrap(),
+            email: Email::from_str("new_user@example.com").unwrap(),
+            password: Password::from_str("12345678").unwrap(),
+            password_confirm: Password::from_str("12345678").unwrap(),
         }
     }
 

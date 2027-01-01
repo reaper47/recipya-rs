@@ -1,3 +1,5 @@
+use std::str::FromStr;
+
 use axum_test::TestServer;
 use reqwest::Method;
 
@@ -140,7 +142,7 @@ mod ai {
             &mut *state.mm.pool.get().await?,
             &state.secrets,
             1,
-            &NonEmptyString::try_from("hello-goobye").unwrap(),
+            &NonEmptyString::from_str("hello-goobye").unwrap(),
         )
         .await?;
 
@@ -178,7 +180,7 @@ mod ai {
                     &mut *state.mm.pool.get().await?,
                     &state.secrets,
                     1,
-                    &NonEmptyString::try_from("hello-goobye").unwrap(),
+                    &NonEmptyString::from_str("hello-goobye").unwrap(),
                 )
                 .await?;
 

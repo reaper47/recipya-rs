@@ -111,7 +111,7 @@ impl ConfiguredProviders {
     }
 
     /// Returns `true` if no providers have been configured.
-    pub fn is_empty(&self) -> bool {
+    pub const fn is_empty(&self) -> bool {
         self.0.is_empty()
     }
 
@@ -121,7 +121,7 @@ impl ConfiguredProviders {
     }
 
     /// Returns the number of providers.
-    pub fn len(&self) -> usize {
+    pub const fn len(&self) -> usize {
         self.0.len()
     }
 
@@ -243,7 +243,7 @@ impl ConfiguredProvidersWithModels {
     }
 
     /// Returns `true` if there are no providers in the collection.
-    pub fn is_empty(&self) -> bool {
+    pub const fn is_empty(&self) -> bool {
         self.0.is_empty()
     }
 
@@ -541,6 +541,7 @@ impl From<ProviderCredentials<ApiKeyAndEndpointState>> for AnyProviderCredential
 #[cfg(test)]
 mod tests {
     use std::assert_matches;
+    use std::str::FromStr;
 
     use super::*;
 
@@ -624,11 +625,11 @@ mod tests {
     }
 
     fn llamacpp_endpoint() -> NonEmptyString {
-        NonEmptyString::try_from("http://localhost:8036/api").unwrap()
+        NonEmptyString::from_str("http://localhost:8036/api").unwrap()
     }
 
     fn ollama_endpoint() -> NonEmptyString {
-        NonEmptyString::try_from("http://localhost:11434").unwrap()
+        NonEmptyString::from_str("http://localhost:11434").unwrap()
     }
 
     #[test]
@@ -718,7 +719,7 @@ mod tests {
 
         #[test]
         fn test_endpoint_only() {
-            let endpoint = NonEmptyString::try_from("http://localhost:11434/api").unwrap();
+            let endpoint = NonEmptyString::from_str("http://localhost:11434/api").unwrap();
 
             let got = ProviderCredentials::new_endpoint(&endpoint);
 
@@ -731,7 +732,7 @@ mod tests {
         #[test]
         fn test_api_key_and_endpoint() {
             let payload = a_payload("hello");
-            let endpoint = NonEmptyString::try_from("http://localhost:11434/api").unwrap();
+            let endpoint = NonEmptyString::from_str("http://localhost:11434/api").unwrap();
 
             let got = ProviderCredentials::new_api_key_and_endpoint(payload.clone(), &endpoint);
 
@@ -747,7 +748,7 @@ mod tests {
 
         #[test]
         fn test_configured_is_not_empty() {
-            let endpoint = NonEmptyString::try_from("http://localhost:11434/api").unwrap();
+            let endpoint = NonEmptyString::from_str("http://localhost:11434/api").unwrap();
             let providers = ConfiguredProviders::new(BTreeMap::from([(
                 Provider::new(1, "Anthropic"),
                 ProviderCredentials::new_endpoint(&endpoint).into(),
@@ -765,7 +766,7 @@ mod tests {
 
         #[test]
         fn test_configured_len() {
-            let endpoint = NonEmptyString::try_from("http://localhost:11434/api").unwrap();
+            let endpoint = NonEmptyString::from_str("http://localhost:11434/api").unwrap();
             let providers = ConfiguredProviders::new(BTreeMap::from([(
                 Provider::new(1, "Anthropic"),
                 ProviderCredentials::new_endpoint(&endpoint).into(),
@@ -778,7 +779,7 @@ mod tests {
 
         #[test]
         fn test_find_encrypted_credentials_not_found() {
-            let endpoint = NonEmptyString::try_from("http://localhost:11434/api").unwrap();
+            let endpoint = NonEmptyString::from_str("http://localhost:11434/api").unwrap();
             let providers = ConfiguredProviders::new(BTreeMap::from([(
                 Provider::new(1, "Anthropic"),
                 ProviderCredentials::new_endpoint(&endpoint).into(),

@@ -609,14 +609,14 @@ fn parse_ingredients_instructions<'s>(
             } else if line.chars().next().is_some_and(|c| c.is_ascii_digit()) {
                 if !s.is_empty() {
                     if s.chars().count() > 45 {
-                        instructions.push(Instruction::Line(Cow::Owned(s)));
+                        instructions.push(Instruction::Line(Cow::Owned(std::mem::take(&mut s))));
                     } else {
                         ingredients.push(Ingredient::Section(Cow::Owned(
                             s.trim_end_matches(':').split_whitespace().join(" "),
                         )));
                     }
 
-                    s = String::new();
+                    s.clear();
                 }
 
                 let line = if count_char(line, '-') > 1 {
@@ -632,14 +632,14 @@ fn parse_ingredients_instructions<'s>(
             } else if line.starts_with('\t') {
                 if !s.is_empty() {
                     if s.chars().count() > 45 {
-                        instructions.push(Instruction::Line(Cow::Owned(s)));
+                        instructions.push(Instruction::Line(Cow::Owned(std::mem::take(&mut s))));
                     } else {
                         ingredients.push(Ingredient::Section(Cow::Owned(
                             s.trim_end_matches(':').split_whitespace().join(" "),
                         )));
                     }
 
-                    s = String::new();
+                    s.clear();
                 }
 
                 let replaced_line = replace_from_back(line, " -", ",", 1);
@@ -657,8 +657,8 @@ fn parse_ingredients_instructions<'s>(
                     ingredients.push(Ingredient::Line(Cow::Owned(replaced_line)));
                 }
             } else if s.ends_with('.') && line.ends_with(':') {
-                instructions.push(Instruction::Line(Cow::Owned(s)));
-                s = String::new();
+                instructions.push(Instruction::Line(Cow::Owned(std::mem::take(&mut s))));
+                s.clear();
                 ingredients.push(Ingredient::Section(Cow::Owned(
                     line.trim_end_matches(':').split_whitespace().join(" "),
                 )));
@@ -706,15 +706,15 @@ fn parse_ingredients_instructions<'s>(
                                 s.trim_end_matches(':').to_string(),
                             )));
                         } else {
-                            elements.push(Instruction::Line(Cow::Owned(s)));
+                            elements.push(Instruction::Line(Cow::Owned(std::mem::take(&mut s))));
                         }
-                        s = String::new();
+                        s.clear();
                     }
                     continue;
                 }
 
                 if !s.is_empty() && line.chars().next().is_some_and(|c| c.is_ascii_digit()) {
-                    elements.push(Instruction::Line(Cow::Owned(s)));
+                    elements.push(Instruction::Line(Cow::Owned(std::mem::take(&mut s))));
                     s = line.to_string();
                     continue;
                 }

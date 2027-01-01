@@ -1,4 +1,4 @@
-use std::fmt;
+use std::{fmt, str::FromStr};
 
 use serde::{Deserialize, Serialize};
 use validator::ValidateEmail;
@@ -25,10 +25,10 @@ impl TryFrom<String> for Email {
 }
 
 /// Validates and wraps a string slice.
-impl TryFrom<&str> for Email {
-    type Error = Error;
+impl FromStr for Email {
+    type Err = Error;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         let email = value.trim();
         if email.validate_email() {
             Ok(Self(email.into()))

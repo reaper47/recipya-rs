@@ -1,6 +1,7 @@
 use std::{
     fs::File,
     io::{Cursor, Read},
+    str::FromStr,
     sync::OnceLock,
 };
 
@@ -33,7 +34,7 @@ pub const TEST_PASSWORD_HASH: &str = "#02#$argon2id$v=19$m=19456,t=2,p=1$bpxlx+8
 ///
 /// Panics if the `TEST_USER_EMAIL` is not a valid email address.
 pub fn test_user_email() -> Email {
-    Email::try_from(TEST_USER_EMAIL).unwrap()
+    Email::from_str(TEST_USER_EMAIL).unwrap()
 }
 
 /// Returns the test user's password as a validated [`Password`].
@@ -42,7 +43,7 @@ pub fn test_user_email() -> Email {
 ///
 /// Panics if the `TEST_USER_PASSWORD` is not a valid password.
 pub fn test_user_password() -> Password {
-    Password::try_from(TEST_USER_PASSWORD).unwrap()
+    Password::from_str(TEST_USER_PASSWORD).unwrap()
 }
 
 /// Uuids of the media files attached to a recipe.
@@ -80,13 +81,13 @@ pub fn get_password_salt() -> Uuid {
 ///
 /// Panics if the user cannot be found after creation.
 pub async fn get_token(mm: ModelManager) -> Result<String> {
-    let email = Email::try_from("confirm@test.com").unwrap();
+    let email = Email::from_str("confirm@test.com").unwrap();
 
     User::new_with_hash(
         &mm,
         UserForCreate {
             email: email.clone(),
-            password_clear: Password::try_from("12345678").unwrap(),
+            password_clear: Password::from_str("12345678").unwrap(),
         },
         get_password_salt(),
         TEST_PASSWORD_HASH.to_string(),
@@ -111,7 +112,7 @@ pub async fn insert_user(mm: &ModelManager) -> Result<User> {
 ///
 /// Panics if the `email` is not a valid email address.
 pub async fn insert_other_user(mm: &ModelManager, email: &str) -> Result<User> {
-    insert_user_helper(mm, Email::try_from(email).unwrap()).await
+    insert_user_helper(mm, Email::from_str(email).unwrap()).await
 }
 
 async fn insert_user_helper(mm: &ModelManager, email: Email) -> Result<User> {

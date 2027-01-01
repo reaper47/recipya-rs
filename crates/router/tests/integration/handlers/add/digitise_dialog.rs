@@ -1,3 +1,5 @@
+use std::str::FromStr;
+
 use models::user::User;
 use reqwest::Method;
 
@@ -39,7 +41,7 @@ async fn test_user_has_configured_providers_ok() -> Result<()> {
         &mut *state.mm.pool.get().await?,
         &state.secrets,
         1,
-        &NonEmptyString::try_from("hellofd").unwrap(),
+        &NonEmptyString::from_str("hellofd").unwrap(),
     )
     .await?;
 

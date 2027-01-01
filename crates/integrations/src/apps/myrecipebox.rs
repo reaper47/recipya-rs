@@ -57,7 +57,7 @@ impl From<CsvRecord<'_>> for Recipe {
     fn from(r: CsvRecord) -> Self {
         let cat = r.categories.unwrap_or_default();
         let parts = cat.split(';').collect_vec();
-        let (category, keywords) = parts.as_slice().split_first().unwrap_or((&"", &[""]));
+        let (category, keywords) = parts.split_first().unwrap_or((&"", &[""]));
 
         let tag = r.tags.unwrap_or_default();
         let mut tags = tag.split(';').collect_vec();

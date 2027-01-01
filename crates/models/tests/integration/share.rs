@@ -1,4 +1,5 @@
 use std::assert_matches;
+use std::str::FromStr;
 
 use uuid::Uuid;
 
@@ -24,8 +25,8 @@ mod test_new {
         Ok(User::new_with_hash(
             mm,
             UserForCreate {
-                email: Email::try_from("another@gmail.com").unwrap(),
-                password_clear: Password::try_from("12345677").unwrap(),
+                email: Email::from_str("another@gmail.com").unwrap(),
+                password_clear: Password::from_str("12345677").unwrap(),
             },
             get_password_salt(),
             TEST_PASSWORD_HASH.into(),
@@ -123,8 +124,8 @@ mod tests_fetch_by_link {
         Ok(User::new(
             mm,
             UserForCreate {
-                email: Email::try_from("thisisit@gmail.com").unwrap(),
-                password_clear: Password::try_from("12345677").unwrap(),
+                email: Email::from_str("thisisit@gmail.com").unwrap(),
+                password_clear: Password::from_str("12345677").unwrap(),
             },
         )
         .await?)

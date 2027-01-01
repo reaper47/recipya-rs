@@ -1,9 +1,12 @@
+use std::str::FromStr;
+
 use axum::http::Method;
 use reqwest::StatusCode;
 use uuid::Uuid;
 
 use auth::types::{Email, Password};
 use models::user::User;
+use router::schemas::admin::UpdatePasswordForm;
 use test_db::default_config;
 use test_fixtures::{insert_other_user, test_user_email};
 use test_harness::{
@@ -43,8 +46,8 @@ mod tests_user {
             .post(BASE_URI)
             .form(&RegisterForm {
                 email: test_user_email(),
-                password: Password::try_from("atremendousloser").unwrap(),
-                password_confirm: Password::try_from("abigbigloser").unwrap(),
+                password: Password::from_str("atremendousloser").unwrap(),
+                password_confirm: Password::from_str("abigbigloser").unwrap(),
             })
             .await;
 
@@ -61,8 +64,8 @@ mod tests_user {
             .post(BASE_URI)
             .form(&RegisterForm {
                 email: test_user_email(),
-                password: Password::try_from("atremendousloser").unwrap(),
-                password_confirm: Password::try_from("atremendousloser").unwrap(),
+                password: Password::from_str("atremendousloser").unwrap(),
+                password_confirm: Password::from_str("atremendousloser").unwrap(),
             })
             .await;
 
@@ -78,14 +81,14 @@ mod tests_user {
         let res = server
             .post(BASE_URI)
             .form(&RegisterForm {
-                email: Email::try_from("trumpisa@loser.com").unwrap(),
-                password: Password::try_from("atremendousloser").unwrap(),
-                password_confirm: Password::try_from("atremendousloser").unwrap(),
+                email: Email::from_str("trumpisa@loser.com").unwrap(),
+                password: Password::from_str("atremendousloser").unwrap(),
+                password_confirm: Password::from_str("atremendousloser").unwrap(),
             })
             .await;
 
         let user =
-            User::get_user_by_email(&state.mm, &Email::try_from("trumpisa@loser.com").unwrap())
+            User::get_user_by_email(&state.mm, &Email::from_str("trumpisa@loser.com").unwrap())
                 .await?
                 .unwrap();
         res.assert_status_ok();
@@ -184,8 +187,6 @@ mod tests_users {
     }
 
     mod tests_patch {
-        use router::schemas::admin::UpdatePasswordForm;
-
         use super::*;
 
         #[tokio::test]
@@ -207,8 +208,8 @@ mod tests_users {
             let res = server
                 .patch(&base_uri(user_id1()))
                 .form(&UpdatePasswordForm {
-                    new_password: Password::try_from("testtesl").unwrap(),
-                    new_password_confirm: Password::try_from("testtest").unwrap(),
+                    new_password: Password::from_str("testtesl").unwrap(),
+                    new_password_confirm: Password::from_str("testtest").unwrap(),
                     row_index: 0,
                 })
                 .await;
@@ -221,7 +222,7 @@ mod tests_users {
         #[tokio::test]
         async fn test_patch_user_does_not_exist_ok() -> Result<()> {
             let (server, mut ws_server, _) = build_server_sse(default_config()).await?;
-            let password = Password::try_from("a big beautiful bill").unwrap();
+            let password = Password::from_str("a big beautiful bill").unwrap();
 
             let res = server
                 .patch(&base_uri(Uuid::new_v4()))
@@ -239,7 +240,7 @@ mod tests_users {
 
         #[tokio::test]
         async fn test_update_success_ok() -> Result<()> {
-            let password = Password::try_from("a big beautiful bill").unwrap();
+            let password = Password::from_str("a big beautiful bill").unwrap();
             let (server, mut ws_server, state) = build_server_sse(default_config()).await?;
             let user2_id = insert_other_user(&state.mm, "slava@ukraini.ua").await?.id;
 
